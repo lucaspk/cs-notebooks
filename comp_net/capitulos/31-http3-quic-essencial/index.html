@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP/3 e QUIC: independência entre streams · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/operations.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="31-http3-quic-essencial" data-practice-mc="mc-ch31">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 31 · EXTENSÃO OPCIONAL</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../30-design-rede-minimo/index.html">← Capítulo 30</a>
+<a href="../../index.html">Voltar ao sumário →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 31 · EXTENSÃO OPCIONAL</p>
+<h1>HTTP/3 e QUIC: independência entre streams</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Comparar bloqueio por perda entre requisições e explicar por que QUIC sobre UDP ainda fornece transporte confiável e controle de congestionamento.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se HTTP/3 usa UDP, uma resposta importante pode simplesmente perder pedaços e ser entregue incompleta como se estivesse correta?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>HTTP/1.1 pode usar conexões separadas; aqui uma única conexão solicita A e só depois B, sem pipelining. HTTP/2 multiplexa streams HTTP numa conexão TCP: um buraco na sequência de bytes do TCP impede entrega dos bytes posteriores, mesmo de outro stream. Esse bloqueio na cabeça da fila é chamado head-of-line blocking. HTTP/3 usa QUIC, transporte sobre UDP que oferece streams confiáveis com ordenação por stream, recuperação de perdas, controle de fluxo e congestionamento, além da integração com TLS. A ordem de A não obriga B a esperar o buraco de A no transporte; ambos ainda compartilham recursos e controle da conexão.</p>
+<p>Conexões já prontas, RTT 40 ms. A tem pedaços previstos em 40 e 41 ms; B está pronto em 42 ms na conexão multiplexada. Se o primeiro pedaço de A só é recuperado 80 ms após o instante previsto, A termina em 120. HTTP/2 também segura B até 120 por causa do buraco TCP. No modelo HTTP/3, B pode ser entregue em 42; A ainda espera até 120. HTTP/1.1 serial só pede B após A terminar, logo B chega em 160. Com duas conexões HTTP/1.1, B já foi solicitado independentemente e termina em 40, usando outro socket. Os números isolam ordenação, sem comparar desempenho global de implementações.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Preveja A e B nos três protocolos com defaults. Desative perda: qual diferença vem da solicitação serial de HTTP/1.1 e qual desaparece entre HTTP/2 e HTTP/3?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Use duas conexões HTTP/1.1 e compare isolamento com HTTP/3. Depois bloqueie UDP: o que ocorre com o caminho HTTP/3 do lab? O fato de B não esperar A garante imunidade a congestionamento?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>HTTP/3 consegue entregar B enquanto falta um pedaço de A neste cenário porque:</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch31" value="a"> QUIC mantém ordenação e recuperação por stream, evitando esse bloqueio de transporte entre A e B, sem eliminar todos os recursos compartilhados.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch31" value="b"> UDP garante sozinho entrega ordenada, retransmissão e autenticação do servidor.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch31" value="c"> HTTP/3 desliga todo controle de congestionamento para acelerar B.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch31" value="d"> A perda em A é ignorada definitivamente, mesmo se os bytes forem necessários à resposta.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Uma aplicação funciona em HTTP/2, mas seu caminho bloqueia UDP. Proponha negociação/fallback observável e métricas de conexão, perda e latência por requisição; avalie custo de múltiplas conexões e dependências da aplicação antes de prometer ganho.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Diferencie stream HTTP e fluxo de bytes TCP. O que QUIC implementa acima de UDP? Por que TLS continua necessário? Cite uma razão para HTTP/3 não melhorar toda requisição.</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Extensão opcional; duas respostas, conexões prontas com identidade validada, sem DNS ou handshake. A tem dois pedaços e B um; perda só no primeiro de A, recuperação configurável. HTTP/1.1 usa um socket serial sem pipelining ou dois sockets independentes; a agenda de B difere explicitamente entre esses modos. HTTP/2/3 usam a mesma agenda de chegada. Sem fila de rede, competição de banda, cwnd, retransmissão real, QPACK bloqueante, prioridades, migração ou 0-RTT. Uma perda pode afetar múltiplos streams num mesmo pacote QUIC e congestionamento pode afetar todos; esses efeitos não estão na conta. UDP bloqueado torna HTTP/3 indisponível aqui; fallback não é executado automaticamente. QUIC não equivale a UDP sem garantias.</p>
+<p>Referências: <a href="https://datatracker.ietf.org/doc/html/rfc9000">RFC 9000</a>, <a href="https://datatracker.ietf.org/doc/html/rfc9114">RFC 9114</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. QUIC fornece streams confiáveis e recupera bytes necessários; UDP é o suporte, sem oferecer essas garantias sozinho.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Com perda: HTTP/1.1 serial A=120/B=160; HTTP/2 A=120/B=120; HTTP/3 A=120/B=42. Sem perda: HTTP/1.1 A=41/B=81; HTTP/2 e HTTP/3 A=41/B=42. A espera serial continua, e o bloqueio adicional por buraco deixa de existir.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Duas conexões HTTP/1.1 isolam perda entre sockets: A=120/B=40 nos defaults, com custo de conexões adicionais. HTTP/3 usa uma conexão com streams independentes na ordenação, A=120/B=42. UDP bloqueado indisponibiliza o caminho HTTP/3, sem fallback simulado. B ainda pode sofrer por banda, congestionamento, dependências de cabeçalhos/aplicação ou perda de seu próprio stream.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>A. B transfere ao UDP garantias implementadas pelo QUIC/TLS; C remove uma função obrigatória de transporte; D confunde independência de streams com desistência de confiabilidade.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Negociar protocolos suportados e permitir alternativa HTTP/2/TCP quando apropriado, medindo seleção, falhas e tempos. Comparar distribuição de latência, conexões e carga com recursos equivalentes. Múltiplas conexões custam handshakes/estado e podem competir de modo diferente; aplicação ou compressão de cabeçalhos também pode introduzir dependências.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Stream HTTP identifica uma troca lógica; TCP entrega bytes ordenados da conexão inteira. QUIC fornece streams, recuperação, controle de fluxo/congestionamento e integra TLS para chaves/identidade/proteção. Sem perdas cruzadas pode não haver ganho; UDP bloqueado, banda, servidor lento, perda no próprio stream ou dependências podem dominar.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../30-design-rede-minimo/index.html">← Capítulo 30</a>
+<a href="../../index.html">Voltar ao sumário →</a>
+</nav>
+</main>
+</body>
+</html>

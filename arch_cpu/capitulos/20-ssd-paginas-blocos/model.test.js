@@ -1,0 +1,3 @@
+'use strict';
+const {test}=require('node:test');const A=require('node:assert/strict');const M=require('./model.js');
+test('flash: páginas vivas copiam e versão sobrescrita nunca precisa copiar',()=>{let r=M.flash('0,1,2,3,0',4);A.equal(r.logicalWrites,5);A.equal(r.physicalWrites,8);A.equal(r.erases,1);A.equal(r.amplification,1.6);r=M.flash('0,0,0,0,0',4);A.equal(r.physicalWrites,5);A.equal(r.erases,1);for(let p=2;p<=8;p++){const seq=Array.from({length:32},(_,i)=>i%p);r=M.flash(seq.join(','),p);A.ok(r.physicalWrites>=32);A.equal(r.erases,32-p);A.equal(r.physicalWrites,p+(32-p)*p);}A.equal(M.flash('',4).amplification,0);});

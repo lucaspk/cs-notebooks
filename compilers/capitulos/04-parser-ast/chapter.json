@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "compilers",
+  "slug": "04-parser-ast",
+  "title": "Parser e árvore de sintaxe",
+  "labType": "table"
+}

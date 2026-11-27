@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAT: endereço público e associações de portas · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/edge.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="22-nat-tabela-conexao" data-practice-mc="mc-ch22">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 22</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../21-dhcp-atribuicao/index.html">← Capítulo 21</a>
+<a href="../23-firewall-estado/index.html">Capítulo 23 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 22</p>
+<h1>NAT: endereço público e associações de portas</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Reconstruir a tradução de IP/porta e explicar por que tráfego de entrada precisa de associação ou encaminhamento explícito.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Dois computadores podem abrir conexões usando a mesma porta local e compartilhar um único IP público? Como o retorno saberia a quem entregar?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>NAT traduz endereços; NAPT também traduz portas de transporte. Aqui dois clientes 192.0.2.10 e .11 enviam UDP da porta 5000 a 203.0.113.8:443. O tradutor usa o endereço externo 198.51.100.7 e guarda associações entre cada IP/porta interno e uma porta pública. UDP/443 é apenas um destino numérico neste exemplo, sem implementar HTTPS ou QUIC. Os blocos de endereços são reservados para documentação; representam papéis internos e externos, sem tráfego real. A tradução não cifra dados e não autentica remetentes.</p>
+<p>No instante 0, .10:5000 vira 198.51.100.7:40000 e .11:5000 vira :40001. O retorno para :40000 é traduzido para .10:5000. Neste modelo cada associação expira após 30 s sem atividade: aos 29 ainda existe, aos 30 não. Uma entrada para :8080 não encontra essas associações. Com encaminhamento estático, :8080 aponta para 192.0.2.50:80, mesmo sem saída anterior. Isso só resolve tradução; rota, firewall e serviço escutando continuam necessários.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Preveja as duas traduções padrão e o destino do retorno após 10 e 30 s. Depois escolha entrada 8080: compare encaminhamento estático desligado e ligado.</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Use quatro clientes e apenas duas portas públicas. Quem recebe associação? Se você aumentar a capacidade, isso protege os dados contra observadores? Explique a função separada de NAT e TLS.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Uma entrada UDP chega à porta pública 8080 sem associação dinâmica nem encaminhamento estático. O que faz este tradutor?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch22" value="a"> Entrega a todos os hosts como broadcast.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch22" value="b"> Escolhe o último cliente que usou a Internet.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch22" value="c"> Descarta porque não conhece o destino interno da tradução.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch22" value="d"> Decifra o datagrama e descobre o usuário pelo conteúdo.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Você quer disponibilizar um serviço interno. Proponha a associação pública/interna, a regra de entrada e as verificações de rota e serviço. Compare com manter um túnel iniciado de dentro, sem supor que NAT sozinho concede acesso.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Quais campos mudam na ida e na volta? Por que duas portas locais iguais não colidem no exemplo? Diferencie ausência de associação, expiração e uma política de bloqueio.</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>NAPT UDP didático, quatro clientes, uma saída por cliente e um retorno; alocação sequencial sem colisão de portas públicas. Associação independente do destino e sem filtro por origem remota: política de firewall fica fora deste modelo. Timeout fixo de 30 s escolhido para o experimento, sem representar valores normativos de UDP; entrada não renova o timer nesta execução. Encaminhamento estático reservado em 8080, fora do pool dinâmico. Sem checksum, ICMP, TCP, hairpin, UPnP, STUN, TURN, CGNAT ou travessia completa. NAT não garante confidencialidade nem substitui firewall.</p>
+<p>Referências: <a href="https://datatracker.ietf.org/doc/html/rfc3022">RFC 3022</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Sim. A associação inclui IP interno e porta, e o tradutor escolhe portas públicas distintas; o retorno consulta essa tabela.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>.10:5000→198.51.100.7:40000; .11:5000→:40001. Aos 10, retorno 40000 vira .10:5000; aos 30, a associação expirou. Entrada 8080 sem encaminhamento é descartada; com encaminhamento vai a .50:80, inclusive após expirar o pool dinâmico.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Os dois primeiros clientes recebem 40000 e 40001; os demais não têm porta disponível e sua saída é descartada. Aumentar pool permite mais associações, sem cifrar conteúdo. TLS protege o canal entre seus pontos de término.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>C. A inventa broadcast de transporte; B não usa uma associação determinística; D inventa decriptação e autenticação que NAPT não fornece.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Exemplo: 198.51.100.7 UDP/8080→192.0.2.50 UDP/80; permitir somente o tráfego necessário no firewall e verificar processo, porta, rota de retorno e endereço estável. Um túnel de saída pode fornecer outro caminho com relé e autenticação próprios; depende de infraestrutura e não é simulado aqui.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Ida altera origem IP/porta; retorno altera destino IP/porta. Portas públicas distintas identificam IPs internos distintos mesmo com mesma porta 5000. Sem associação não há alvo de tradução; expiração remove alvo antes existente; firewall pode negar mesmo quando tradução é possível.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../21-dhcp-atribuicao/index.html">← Capítulo 21</a>
+<a href="../23-firewall-estado/index.html">Capítulo 23 →</a>
+</nav>
+</main>
+</body>
+</html>

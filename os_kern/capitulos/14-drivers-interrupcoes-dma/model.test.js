@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Leitura pelo driver",()=>{const r=M.run({"service": 8, "copy": 4, "method": "dma"});assert.equal(r.cpu,3);assert.equal(r.duration,11);});

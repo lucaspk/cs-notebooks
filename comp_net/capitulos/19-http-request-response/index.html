@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP: da URL à resposta · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/reliability.js" defer>
+</script>
+<script src="../../lib/applications.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="19-http-request-response" data-practice-mc="mc-ch19">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 19</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../18-congestionamento-tcp/index.html">← Capítulo 18</a>
+<a href="../20-dns-resolucao-cache/index.html">Capítulo 20 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 19</p>
+<h1>HTTP: da URL à resposta</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Decompor o tempo de uma requisição HTTP em resolução, conexão, segurança, espera e transferência.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se uma página demora a mostrar o primeiro byte, isso prova que seu corpo é grande? Que etapas podem acontecer antes dele?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>Uma URL como https://aula.example/amostra identifica esquema HTTPS, nome do servidor e caminho. DNS resolve nome em endereço; TCP estabelece transporte; TLS protege a conexão HTTPS; HTTP envia uma requisição e recebe uma resposta. Neste exemplo GET pede /amostra. A resposta possui status e conteúdo: 200 indica sucesso, 404 recurso não encontrado e 503 indisponibilidade do serviço. Receber uma resposta 404 continua sendo uma troca HTTP concluída, embora não satisfaça a intenção de obter o recurso. TLS será aprofundado no capítulo 24.</p>
+<p>Modelo serial de um objeto: DNS 30 ms; RTT 40 ms; processamento 20 ms; corpo 100000 bytes a 10 Mbit/s. Em HTTPS novo: TCP custa 40 ms, TLS custa outros 40 ms, requisição até primeiro byte custa RTT+processamento=60 ms; corpo custa 80 ms. O primeiro byte aparece 170 ms após o início e a transferência termina em 250 ms. Com conexão HTTPS já estabelecida, DNS/TCP/TLS são dispensados: primeiro byte em 60 ms e total 140 ms. DNS em cache, sem conexão pronta, elimina só os 30 ms de resolução.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Calcule primeiro byte e tempo total do cenário padrão antes de executar. Depois dobre somente o corpo: o primeiro byte deveria mudar neste modelo? Repita reutilizando uma conexão compatível.</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare cache DNS com reutilização da conexão. Depois altere apenas processamento de 20 para 200 ms. Qual etapa cresce? Troque só o status de 200 para 404: isso muda automaticamente o custo da rede no lab?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Na execução padrão, reduzir o corpo pela metade mantendo os demais parâmetros tem qual efeito?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch19" value="a"> Reduz pela metade DNS, handshake e tempo de processamento.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch19" value="b"> Elimina TLS, pois respostas pequenas não precisam de proteção.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch19" value="c"> Reduz o tempo de transferência do corpo, preservando o instante do primeiro byte no modelo.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch19" value="d"> Garante que status 503 se converta em 200 porque a rede fica livre.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Uma medição mostra espera pelo primeiro byte alta e transferência do corpo curta. Proponha como separar resolução, conexão, RTT e processamento antes de escolher uma otimização.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Cache DNS é igual a cache HTTP? O que a conexão reutilizada economiza aqui? O que 404 informa e o que não informa sobre conectividade? Como bytes e banda determinam a duração ideal do corpo?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Um único objeto, HTTP sobre TCP, etapas seriais e parâmetros sintéticos. TLS 1.3 novo custa 1 RTT ideal, sem 0-RTT; conexão reutilizada já é compatível com o esquema escolhido. DNS, RTT e banda efetiva são entradas independentes. Sem cache HTTP, renderização, subrecursos, HTTP/2 ou HTTP/3, perdas, slow start, competição, overhead de cabeçalhos ou paralelismo. Mesmo corpo e processamento configurados valem para todos os status. Primeiro byte é medido desde o início desta navegação; ferramentas podem adotar outros marcos de TTFB. Exemplo .example não provoca acesso real.</p>
+<p>Referência: <a href="https://datatracker.ietf.org/doc/html/rfc9110">RFC 9110</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. DNS, abertura TCP/TLS, RTT da requisição e processamento podem ocorrer antes do corpo.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Padrão: primeiro byte 170 ms e total 250 ms. Corpo dobrado: primeiro byte continua 170 e total 330. Com conexão pronta: primeiro byte 60, total 140; com corpo dobrado, total 220.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Cache DNS elimina apenas resolução numa conexão nova. Reuso elimina DNS, TCP e TLS neste cenário. Processamento 200 acrescenta 180 ms à espera e ao total. Só trocar status não altera os parâmetros de custo.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>C. A distribui indevidamente custo do corpo por etapas anteriores; B vincula segurança ao tamanho; D confunde desempenho do transporte com semântica/status de aplicação.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Instrumentar cada etapa e seus marcos, separar reutilização e cache, medir RTT e espera no servidor quando possível. Otimizar corpo não remove custo de abertura ou processamento; investigar a etapa que domina antes de concluir.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>DNS guarda resolução; cache HTTP guarda respostas/representações e não é simulado. Reuso economiza DNS/TCP/TLS. 404 significa resposta HTTP sem recurso encontrado, não falha de transporte. Duração ideal ms=bytes×8/(Mbit/s×1000).</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../18-congestionamento-tcp/index.html">← Capítulo 18</a>
+<a href="../20-dns-resolucao-cache/index.html">Capítulo 20 →</a>
+</nav>
+</main>
+</body>
+</html>

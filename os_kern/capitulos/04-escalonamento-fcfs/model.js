@@ -1,0 +1,1 @@
+(function(root){'use strict';const M=typeof module!=='undefined'&&module.exports?require('../../lib/processes.js'):root.OsProcesses;const api={run:s=>M.schedule(s,false)};root.OsLab=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;})(typeof window!=='undefined'?window:globalThis);

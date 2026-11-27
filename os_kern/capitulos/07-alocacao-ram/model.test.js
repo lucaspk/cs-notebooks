@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Escolha uma região contígua",()=>{const r=M.run({"holes": "8,4,12", "requests": "4,8,6", "policy": "first"});assert.deepEqual(r.holes,[4,4,4]);assert.deepEqual(r.accepted,[true,true,false]);});

@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("O que pode sair da RAM?",()=>{const r=M.run({"ram": 4, "anon": 5, "clean": 2, "swap": 2});assert.equal(r.discard,2);assert.equal(r.swapped,1);assert.equal(r.unmet,0);});

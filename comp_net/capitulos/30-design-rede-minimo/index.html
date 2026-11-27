@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design mínimo: do nome ao processo no contêiner · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/operations.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="30-design-rede-minimo" data-practice-mc="mc-ch30">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 30</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../29-falhas-parciais-retry/index.html">← Capítulo 29</a>
+<a href="../31-http3-quic-essencial/index.html">Capítulo 31 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 30</p>
+<h1>Design mínimo: do nome ao processo no contêiner</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Justificar um caminho de rede e localizar requisitos incompatíveis até o socket de um serviço em contêiner.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Publicar uma porta do host basta para alcançar uma aplicação que escuta somente no loopback do contêiner?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>O projeto tem LAN 192.0.2.0/24, gateway .1 e host do serviço .2, ambos reservados fora do pool de clientes. Um namespace de rede possui interfaces, rotas e loopback próprios. Uma interface virtual em par (veth) liga o contêiner à bridge do host; a bridge funciona como enlace entre seus participantes. api usa 172.18.0.2 e um cliente par usa .3. Na bridge definida pelo usuário, o nome api pode ser resolvido pelo DNS interno. O host publica TCP/8443 para api:443 por tradução de destino; no roteador há outra tradução já configurada, 198.51.100.7:443 para host .2:8443. Publicação, DNS, firewall e socket são condições diferentes.</p>
+<p>Acesso externo: aula.example resolve para 198.51.100.7; roteador encaminha a 192.0.2.2:8443; publicação do host traduz para 172.18.0.2:443; bridge/veth levam ao namespace de api. O serviço deve aceitar na interface do contêiner, por exemplo 0.0.0.0:443. Seu 127.0.0.1 é o loopback dele, não o do host nem do cliente. Um contêiner par na mesma bridge usa api:443 diretamente, sem porta publicada no host. Na LAN /24 há 254 endereços de host; com duas reservas, cabem 252 clientes. Em /29 cabem quatro clientes após reservas; dez clientes já tornam o projeto inviável, ainda que DNS e TLS estejam corretos.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Para dez clientes, /24 e acesso externo, preveja o caminho completo. Depois despublique a porta e observe a falha. Volte ao padrão e escolha loopback interno: por que a tradução não corrige o bind?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Escolha cliente par na bridge, desative publicação e mantenha as outras condições. Por que esse acesso ainda pode funcionar? Remova a bridge comum. Depois compare /29 com quatro e cinco clientes, mantendo as reservas.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Um contêiner cliente na mesma bridge de usuário quer acessar api. O serviço escuta em 0.0.0.0:443 e o nome api resolve. Qual destino usar neste modelo?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch30" value="a"> O loopback 127.0.0.1:8443, pois todos os contêineres compartilham o loopback do host.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch30" value="b"> A porta pública 443 do roteador em todos os casos, mesmo entre pares locais.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch30" value="c"> api:443, usando endereço e porta internos; a publicação no host é necessária para os caminhos via host, não para este par.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch30" value="d"> Qualquer porta disponível, pois DNS também escolhe automaticamente a porta do processo.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Desenhe um projeto para 50 clientes e um serviço HTTPS em contêiner. Reserve endereços, indique nomes, portas em cada trecho, política de entrada, bind e ponto de término TLS. Liste observações que separam falha de nome, tradução, política, socket e aplicação.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Explique namespace, veth, bridge, DNS interno, publicação e loopback. Por que aceitar conexão e validar TLS ainda não prova autorização do usuário nem capacidade suficiente sob carga?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Projeto sintético IPv4, uma LAN, um host Linux e bridge de usuário com dois contêineres; sem executar Docker ou comandos. Prefixos /24–/30, reserva de gateway e host além de rede/broadcast; clientes são endereços LAN adicionais. Topologia e DNAT do roteador são pressupostos; firewall apenas é um requisito booleano, sem regras reais. Caminho peer pressupõe bridge comum para DNS interno e alcance; não modela roteamento entre bridges. Os seletores de publicação e entrada afetam apenas acesso via host; TLS válido assume certificado para o nome acessado. Sem NAT de saída detalhado, discovery dinâmico, IPv6, balanceamento, throughput ou disponibilidade. Todas as verificações são requisitos do projeto; o resultado não é uma medição de entrega real. Kubernetes e operação de múltiplas máquinas ficam na Fase 5.</p>
+<p>Referências: <a href="https://docs.docker.com/engine/network/drivers/bridge/">Docker — bridge de usuário</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Publicação traduz IP/porta até a interface do namespace; socket ligado só a 127.0.0.1 interno não aceita o tráfego destinado a essa interface.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Caminho: DNS público→198.51.100.7:443→192.0.2.2:8443→172.18.0.2:443→socket na interface do contêiner→TLS. /24 comporta dez clientes. Sem publicação falta tradução do host. Com bind loopback a aplicação não aceita naquela interface, mesmo havendo tradução e política permitindo.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Peer usa api:443 diretamente na bridge e não depende de porta publicada. Sem bridge comum, o DNS interno/alcance pressuposto deixa de atender. /29 tem seis endereços de host; duas reservas deixam quatro clientes: quatro cabem, cinco não.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>C. A confunde loopbacks isolados; B impõe desvio externo desnecessário; D atribui ao DNS de endereço escolha automática de porta, que não ocorre aqui.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Exemplo: /26 possui 62 endereços de host; reservar gateway .1 e host .2 deixa 60 para 50 clientes. DNS público aponta à borda, DNAT público443→host8443→api443; liberar só serviço necessário; bind interno em interface alcançável; TLS termina no serviço ou em proxy explicitamente identificado. Observar resposta DNS, rota/tuplas traduzidas, decisões do firewall, socket e resultado HTTP/autorização. Capacidade de endereços não dimensiona banda, CPU ou réplicas.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Namespace separa pilha e loopback; veth liga interfaces virtuais; bridge interliga enlaces; DNS interno resolve participantes na rede apropriada; publicação mapeia porta de host à interna. Aceitar socket/TLS valida caminho/identidade sob hipóteses, sem decidir autorização nem garantir performance.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../29-falhas-parciais-retry/index.html">← Capítulo 29</a>
+<a href="../31-http3-quic-essencial/index.html">Capítulo 31 →</a>
+</nav>
+</main>
+</body>
+</html>

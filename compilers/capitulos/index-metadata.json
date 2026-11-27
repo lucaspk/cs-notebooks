@@ -1,0 +1,156 @@
+[
+  [
+    "01",
+    "01-fonte-tokens",
+    "FASE 2b · Frontend e runtime",
+    "Da fonte aos tokens",
+    "Fronteira entre caracteres, palavras reservadas e identificadores."
+  ],
+  [
+    "02",
+    "02-lexico-erros",
+    "FASE 2b · Frontend e runtime",
+    "Erros léxicos e posições",
+    "Localizar a primeira falha sem confundir token inválido com programa inválido."
+  ],
+  [
+    "03",
+    "03-gramatica-precedencia",
+    "FASE 2b · Frontend e runtime",
+    "Gramática, precedência e associatividade",
+    "Relacionar regras de agrupamento à estrutura e ao resultado de expressões."
+  ],
+  [
+    "04",
+    "04-parser-ast",
+    "FASE 2b · Frontend e runtime",
+    "Parser e árvore de sintaxe",
+    "Construir uma AST e distinguir delimitadores de estrutura semântica."
+  ],
+  [
+    "05",
+    "05-escopos-simbolos",
+    "FASE 2b · Frontend e runtime",
+    "Escopos e tabela de símbolos",
+    "Resolver cada uso à declaração correta e observar sombreamento."
+  ],
+  [
+    "06",
+    "06-tipos-semantica",
+    "FASE 2b · Frontend e runtime",
+    "Tipos e análise semântica",
+    "Rejeitar combinações inválidas antes da execução."
+  ],
+  [
+    "07",
+    "07-interpretacao-runtime",
+    "FASE 2b · Frontend e runtime",
+    "Interpretação e runtime",
+    "Executar a AST com ambientes e efeitos observáveis explícitos."
+  ],
+  [
+    "08",
+    "08-funcoes-chamadas",
+    "FASE 2b · Frontend e runtime",
+    "Funções e pilha de chamadas",
+    "Separar argumentos, frame, continuação e valor retornado."
+  ],
+  [
+    "09",
+    "09-ir-tres-enderecos",
+    "FASE 2b · IR e otimizações",
+    "IR de três endereços",
+    "Decompor expressões em passos preservando a ordem de avaliação."
+  ],
+  [
+    "10",
+    "10-blocos-cfg",
+    "FASE 2b · IR e otimizações",
+    "Blocos básicos e fluxo de controle",
+    "Encontrar líderes e arestas possíveis no código intermediário."
+  ],
+  [
+    "11",
+    "11-analise-fluxo-dados",
+    "FASE 2b · IR e otimizações",
+    "Análise de variáveis vivas",
+    "Resolver equações regressivas até um ponto fixo."
+  ],
+  [
+    "12",
+    "12-propagacao-constantes",
+    "FASE 2b · IR e otimizações",
+    "Propagação e dobramento de constantes",
+    "Substituir valores conhecidos sob uma prova local conservadora."
+  ],
+  [
+    "13",
+    "13-codigo-morto-efeitos",
+    "FASE 2b · IR e otimizações",
+    "Código morto e efeitos",
+    "Distinguir valor não utilizado de instrução removível."
+  ],
+  [
+    "14",
+    "14-lacos-otimizacao",
+    "FASE 2b · IR e otimizações",
+    "Laços e movimento de código",
+    "Mover uma expressão invariante sem introduzir execução indevida."
+  ],
+  [
+    "15",
+    "15-selecao-instrucoes",
+    "FASE 2b · Backend",
+    "Seleção de instruções",
+    "Traduzir IR para uma máquina de pilha e comparar execuções."
+  ],
+  [
+    "16",
+    "16-registradores-spills",
+    "FASE 2b · Backend",
+    "Registradores e spills",
+    "Alocar intervalos conservadores e contabilizar acessos aos slots."
+  ],
+  [
+    "17",
+    "17-convencao-chamada",
+    "FASE 2b · Backend",
+    "Convenção de chamada",
+    "Preservar um temporário vivo respeitando responsabilidades caller/callee."
+  ],
+  [
+    "18",
+    "18-objetos-simbolos",
+    "FASE 2b · Ligação e síntese",
+    "Objetos e símbolos",
+    "Separar conteúdo, definições locais, exportações e referências pendentes."
+  ],
+  [
+    "19",
+    "19-relocacao-linking",
+    "FASE 2b · Ligação e síntese",
+    "Relocação e linking",
+    "Resolver símbolos e aplicar correções de endereço em módulos combinados."
+  ],
+  [
+    "20",
+    "20-linking-dinamico-loader",
+    "FASE 2b · Ligação e síntese",
+    "Linking dinâmico e loader",
+    "Distinguir endereço de carga, resolução indireta e compatibilidade de contrato."
+  ],
+  [
+    "21",
+    "21-erros-diagnosticos",
+    "FASE 2b · Ligação e síntese",
+    "Diagnósticos por fase",
+    "Atribuir uma falha à primeira fase capaz de demonstrá-la."
+  ],
+  [
+    "22",
+    "22-pipeline-integrado",
+    "FASE 2b · Ligação e síntese",
+    "Pipeline integrado",
+    "Comparar interpretação e compilação sob o mesmo contrato semântico."
+  ]
+]

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICMP e diagnóstico · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/routing.js" defer>
+</script>
+<script src="../../lib/transport.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="12-icmp-diagnostico" data-practice-mc="mc-ch12">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 12</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../11-caminho-pacote-hop/index.html">← Capítulo 11</a>
+<a href="../13-udp-portas-demux/index.html">Capítulo 13 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 12</p>
+<h1>ICMP e diagnóstico</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Interpretar respostas ICMP e distinguir evidência recebida de uma causa apenas possível para o silêncio.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se uma solicitação de eco não recebe resposta, isso prova que o computador de destino está desligado? Proponha outra hipótese.</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>ICMP transporta mensagens de controle dentro de IP, sem usar portas UDP ou TCP. Echo Request (tipo 8, código 0) pede uma resposta Echo Reply (tipo 0, código 0). Tempo excedido em trânsito (tipo 11, código 0) informa expiração de TTL em um roteador. Rede inalcançável (tipo 3, código 0) é o diagnóstico escolhido aqui quando R1 não possui rota. TTL limita o número de roteadores que podem encaminhar o pacote: cada um consome uma unidade. Uma resposta precisa também percorrer um caminho de volta.</p>
+<p>Topologia de ida: A → R1 → R2 → B. Enviamos uma solicitação de eco com TTL 2: R1 encaminha com 1 e R2 descarta. Com geração e retorno habilitados, A recebe tempo excedido de R2. Com TTL 3, B recebe e pode devolver Echo Reply. Agora mantenha TTL 3 e retire apenas o caminho de retorno: A observa timeout mesmo que B tenha recebido a solicitação. O lab separa a causa interna conhecida pelo simulador da observação disponível em A.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Com TTL 2 e rota presente, preveja a mensagem e seu emissor. Depois desative só o caminho de retorno: o que A consegue observar?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare TTL 3 sem resposta de eco em B com TTL 3 e caminho de retorno ausente. Os eventos internos são iguais? A observação de A distingue os casos? Em seguida mantenha retorno ativo e retire só a rota em R1.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>A recebe tempo excedido em trânsito enviado por R2 após uma solicitação de eco. Qual inferência é sustentada?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch12" value="a"> B recebeu o pedido e confirmou que sua aplicação está saudável.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch12" value="b"> R2 descartou o pacote por TTL, e essa mensagem retornou até A.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch12" value="c"> Todo timeout seguinte prova que R2 continua descartando por TTL.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch12" value="d"> ICMP retransmitiu automaticamente o pacote original até B.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Planeje três sondagens com TTL 1, 2 e 3, todas com rota e retorno disponíveis. Que evidência cada uma acrescenta? Explique por que uma linha sem resposta em um rastreamento real não prova que o enlace seguinte falhou.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Qual a diferença entre Echo Reply, tempo excedido e rede inalcançável? Uma resposta de eco comprova que um serviço específico está atendendo? Cite duas causas distintas para o mesmo timeout.</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Modelo IPv4 com um pedido de eco por execução, dois roteadores e retorno abstrato. Sem RTT, identificação/validação de respostas, traceroute completo, limitação de taxa, todos os códigos ICMP ou diagnóstico de portas. O controle de feedback suprime a mensagem após sua geração interna; o caminho de retorno representa entrega ou perda dessa mensagem, sem expor sua rota. A escolha de uma causa interna não fornece ao observador informações que ele não recebeu. Regras de supressão de erros ICMP são mais amplas na rede real.</p>
+<p>Referência primária: <a href="https://datatracker.ietf.org/doc/html/rfc792">RFC 792</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Filtragem, perda no caminho de ida ou volta e destino que não responde a eco também podem produzir silêncio. Não aceitar desligamento como conclusão única.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Com TTL 2, R2 descarta e gera tipo 11/código 0; com retorno e feedback ativos A recebe. Sem retorno A só observa timeout, mesmo com erro gerado em R2.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Sem eco, B recebe mas não gera resposta; sem retorno, gera resposta que não chega. A vê o mesmo timeout. Sem rota em R1, com feedback e retorno, recebe tipo 3/código 0 de R1.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>B. Identifica causa e emissor do erro recebido e prova entrega desse diagnóstico a A. A confunde diagnóstico intermediário com saúde da aplicação; C generaliza observação passada para silêncio futuro; D atribui confiabilidade a ICMP.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>TTL 1: tempo excedido de R1; TTL 2: de R2; TTL 3: resposta de B, com as hipóteses do modelo. Silêncio pode ser filtragem ou limitação de diagnósticos/retorno, sem falha de encaminhamento de tráfego normal.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Echo Reply responde ao eco; tempo excedido informa TTL esgotado; inalcançável informa um impedimento relatado pelo emissor. Nenhum eco testa uma aplicação específica. Aceitar perda de retorno e eco desabilitado, ou outras hipóteses coerentes.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../11-caminho-pacote-hop/index.html">← Capítulo 11</a>
+<a href="../13-udp-portas-demux/index.html">Capítulo 13 →</a>
+</nav>
+</main>
+</body>
+</html>

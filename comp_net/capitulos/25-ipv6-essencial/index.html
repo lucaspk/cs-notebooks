@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv6: endereço, próximo salto e vizinhança · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/edge.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="25-ipv6-essencial" data-practice-mc="mc-ch25">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 25</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../24-tls-confidencialidade/index.html">← Capítulo 24</a>
+<a href="../26-wifi-meio-compartilhado/index.html">Capítulo 26 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 25</p>
+<h1>IPv6: endereço, próximo salto e vizinhança</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Escolher próximo salto IPv6 e explicar descoberta de vizinhos sem ARP nem broadcast.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Enviar a um destino fora da LAN exige conhecer o MAC desse destino remoto? Essa pergunta muda quando o endereço passa de IPv4 para IPv6?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>IPv6 usa endereços de 128 bits, escritos em oito grupos hexadecimais de 16 bits. Zeros à esquerda podem ser omitidos e uma sequência de grupos zero pode ser comprimida uma única vez com ::. O host deste lab é 2001:db8:1::10; o prefixo 2001:db8:1::/64 está explicitamente configurado como on-link, isto é, alcançável diretamente no enlace. Destinos fora dele usam o roteador padrão fe80::1, cujo endereço é link-local: só vale neste enlace. Um prefixo atribuído por autoconfiguração não deve ser confundido automaticamente com anúncio de prefixo on-link. O modelo informa essa condição explicitamente.</p>
+<p>Para 2001:db8:1::20, o próximo salto é o próprio destino. Sem cache, Neighbor Discovery (ND), usando ICMPv6, envia Neighbor Solicitation (NS) ao multicast de nó solicitado ff02::1:ff00:0020 e aprende o MAC com Neighbor Advertisement (NA). Para 2001:db8:2::20, o próximo salto é fe80::1, então a NS procura o roteador em ff02::1:ff00:0001, não o host remoto. IPv6 não usa ARP nem broadcast. Hop Limit é reduzido por roteadores; o switch não o reduz. Com um roteador e Hop Limit 1, há descarte mesmo que ND funcione.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Preveja próximo salto e alvo de NS para o destino padrão e para 2001:db8:2::20. Depois retire roteador padrão e repita os dois destinos. Qual envio ainda pode ocorrer?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Sem cache, faça o vizinho parar de responder. Depois use cache utilizável mesmo com resposta de ND desligada: por que o resultado muda neste modelo? Compare Hop Limit 1 em destino local e remoto.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>O destino é 2001:db8:2::20 e o roteador padrão é fe80::1. Sem cache de vizinhos, o host deve:</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch25" value="a"> Fazer ARP por 2001:db8:2::20 em broadcast Ethernet.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch25" value="b"> Descobrir o MAC de fe80::1 por ND e manter o IPv6 remoto como destino do pacote de dados.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch25" value="c"> Trocar o IPv6 de destino do pacote por fe80::1 para que ele termine no roteador.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch25" value="d"> Obrigatoriamente usar NAT para converter todo IPv6 em IPv4.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Uma máquina IPv6 alcança hosts locais, mas não um servidor remoto. Proponha uma sequência curta de observações sobre prefixo on-link, rota padrão, ND e Hop Limit. Explique por que IPv6 ainda precisa de firewall mesmo sem NAT.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Quantos bits tem um IPv6? Qual papel de ::, /64, endereço link-local, NS/NA e Hop Limit? O pacote remoto e o quadro do primeiro enlace têm o mesmo destino lógico?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Um enlace Ethernet, um prefixo global de documentação explicitamente on-link e um roteador padrão; destino remoto pressupõe rota posterior válida e apenas um roteador no caminho. Link-local fe80::/10 é tratado no enlace único, sem identificador de zona. Endereços aceitos apenas em hexadecimal com compressão ::; sem IPv4 embutido, multicast como destino de dados, loopback ou destino igual ao próprio host. Sem RA/SLAAC/DHCPv6 reais, DAD, todos os estados de ND, expiração do cache, segurança de ND, fragmentação ou IPsec. Cache marcado significa MAC já conhecido e utilizável, não uma prova de que vizinho esteja vivo; o seletor de resposta afeta apenas a resolução. Não testa alcançabilidade real nem substitui firewall.</p>
+<p>Referências: <a href="https://datatracker.ietf.org/doc/html/rfc4291">RFC 4291</a>, <a href="https://datatracker.ietf.org/doc/html/rfc4861">RFC 4861</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Resolve-se o endereço de enlace do próximo salto; para destino remoto esse salto é o roteador. A distinção entre destino IP final e próximo salto continua em IPv6.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Local: próximo salto 2001:db8:1::20, NS ff02::1:ff00:0020. Remoto: próximo salto fe80::1, NS ff02::1:ff00:0001. Sem rota padrão, local ainda funciona e remoto para antes de ND. O IP de destino remoto permanece no pacote.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Sem cache e sem resposta, resolução falha e não há envio de dados. Cache utilizável dispensa NS/NA nesta execução; desligar resposta a ND não simula host fisicamente fora do ar. Hop Limit 1 local chega sem roteador; remoto esgota no roteador.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>B. A inventa ARP/broadcast em IPv6; C confunde destino final com próximo salto de enlace; D torna uma tradução entre famílias obrigatória, embora IPv6 possa operar nativamente.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Conferir endereço e prefixo configurado on-link; verificar rota padrão e roteador no enlace; examinar cache/troca NS/NA e Hop Limit suficiente. Depois investigar rotas e política no restante do caminho. Ausência de NAT não autoriza entrada: firewall continua aplicando política por estado, protocolo e endpoints.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>128 bits; :: comprime grupos zero uma vez; /64 identifica prefixo configurado no exemplo; link-local alcança vizinhos no enlace; NS procura vizinho e NA responde; Hop Limit limita roteadores. Pacote conserva IPv6 do destino final e quadro usa MAC do próximo salto, que pode ser roteador.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../24-tls-confidencialidade/index.html">← Capítulo 24</a>
+<a href="../26-wifi-meio-compartilhado/index.html">Capítulo 26 →</a>
+</nav>
+</main>
+</body>
+</html>

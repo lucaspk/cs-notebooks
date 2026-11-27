@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roteamento por prefixo mais longo · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/routing.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="10-tabela-roteamento-lpm" data-practice-mc="mc-ch10">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 10</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../09-sub-rede-roteador/index.html">← Capítulo 09</a>
+<a href="../11-caminho-pacote-hop/index.html">Capítulo 11 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 10</p>
+<h1>Roteamento por prefixo mais longo</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Selecionar a rota correspondente mais específica e distinguir rota padrão de ausência de rota.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se várias entradas incluem o destino, por que a primeira linha da tabela pode ser uma escolha incorreta?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice">
+<h2>Contexto e exemplo trabalhado</h2>
+<p>Uma tabela de encaminhamento relaciona prefixos de destino a saídas ou próximos saltos. Uma rota corresponde quando o IP de destino está no bloco indicado pelo prefixo. Longest prefix match (LPM) escolhe a correspondência com mais bits fixos: /25 é mais específico que /24. A rota padrão 0.0.0.0/0 corresponde a qualquer destino, mas perde para toda correspondência mais específica.</p>
+<p>Para 10.0.1.130, as entradas 0.0.0.0/0 → R-padrão, 10.0.0.0/8 → R-amplo, 10.0.1.0/24 → R-LAN e 10.0.1.128/25 → R-específico correspondem. O maior prefixo é /25. Para 10.0.1.127, a entrada /25 já não corresponde e vence /24. Um destino 192.0.2.20 só corresponde à rota /0 dessa tabela.</p>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Para 10.0.1.130, preveja a saída ao retirar apenas /25. Para 192.0.2.20, preveja o efeito de retirar apenas /0.</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare destinos 10.0.1.127 e 10.0.1.128 sem alterar a tabela. Depois retire /25. Qual fronteira deixou de mudar a saída? Explique por que /8 não ganha de /24.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>A tabela do exemplo está ordenada com /0 primeiro. Para 10.0.1.130, o que decide a rota?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch10" value="a"> A primeira correspondência, /0, porque fica no topo.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch10" value="b"> A rota /8, porque cobre o maior número de destinos.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch10" value="c"> A rota /25 correspondente, por ter mais bits de prefixo.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch10" value="d"> A rota /25 mesmo para 10.0.1.127, pois /25 sempre ganha.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Você precisa enviar toda a rede 10.0.1.0/24 por R-LAN, exceto a metade superior por R-específico. Escreva os dois prefixos necessários e diga o que ocorre para 10.0.2.1 sem outras rotas.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Que informação o LPM usa: destino IP, MAC ou ordem das linhas? Em que situação /0 vence? Se nenhuma entrada corresponde, qual é a decisão local?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>    
+
+        
+
+    <details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Tabela de encaminhamento já instalada; o lab não simula protocolos que constroem rotas, métricas, distância administrativa, ECMP, políticas ou resolução recursiva de gateway. Nomes R-* são saídas abstratas. Rotas empatadas em comprimento ficam com a primeira no modelo, sem pretender representar uma política universal; o lab não oferece esse empate. Prefixos com bits de host são normalizados pelo modelo para o bloco correspondente.</p>
+<p>Referências: <a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632 — CIDR</a> e <a href="https://www.rfc-editor.org/rfc/rfc1812">RFC 1812 — encaminhamento IPv4</a>. Próximo bloco: mensagens ICMP para investigar falhas de entrega.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>A ordem não representa especificidade. Uma rota abrangente no topo pode ocultar uma mais específica se o algoritmo parar cedo.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>10.0.1.130 passa de /25 R-específico para /24 R-LAN. 192.0.2.20 fica sem rota e é descartado ao remover /0.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>127 pertence a 10.0.1.0/24, mas não a 10.0.1.128/25; 128 pertence a ambas e vence /25. Sem /25 os dois usam /24. /8 tem menos bits fixos.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>C. A confunde ordem com LPM; B confunde maior bloco com maior prefixo; D esquece que a entrada precisa corresponder antes de competir.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>10.0.1.0/24 → R-LAN e 10.0.1.128/25 → R-específico. Sem outras rotas, 10.0.2.1 não corresponde e é descartado.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Usa IP de destino e comprimento dos prefixos correspondentes. /0 vence quando não existe correspondência mais específica. Sem correspondência não há encaminhamento; ICMP é assunto do próximo bloco, não prova de entrega de erro.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../09-sub-rede-roteador/index.html">← Capítulo 09</a>
+<a href="../11-caminho-pacote-hop/index.html">Capítulo 11 →</a>
+</nav>
+</main>
+</body>
+</html>

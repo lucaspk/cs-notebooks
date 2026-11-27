@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Caminho e autorização",()=>{const r=M.run({"identity": "group", "srv": "750", "data": "750", "file": "640", "op": "read"});assert.equal(r.allowed,true);});

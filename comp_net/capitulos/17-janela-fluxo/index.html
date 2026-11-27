@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janela de fluxo e buffer receptor · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/reliability.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="17-janela-fluxo" data-practice-mc="mc-ch17">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 17</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../16-retransmissao-rtt/index.html">← Capítulo 16</a>
+<a href="../18-congestionamento-tcp/index.html">Capítulo 18 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 17</p>
+<h1>Janela de fluxo e buffer receptor</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Explicar como a leitura da aplicação receptora controla a janela anunciada e a quantidade de dados que pode ser enviada.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Uma conexão pode parar de enviar sem perda na rede se a aplicação receptora deixar de ler? Explique sua hipótese.</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>O receptor TCP tem um buffer: espaço para bytes que chegaram, mas ainda não foram lidos pela aplicação. rwnd é a janela de recepção anunciada; no modelo, espaço livre nesse buffer. ACK e janela dizem coisas diferentes: um byte pode estar confirmado pelo TCP e ainda ocupar o buffer. O emissor também obedece à janela de congestionamento cwnd, apresentada aqui como limite separado. Um limite didático de novos bytes é max(0,min(rwnd,cwnd)−bytes em voo), com janelas em bytes e limites já conhecidos pelo emissor.</p>
+<p>Buffer de 8 bytes, aplicação lê 2 por rodada, 24 bytes aguardam envio. Cada rodada começa com leitura do que já estava no buffer e anúncio imediato de espaço; o emissor usa o espaço, os dados chegam e são confirmados na mesma rodada. Na primeira rodada, não há nada para ler e chegam 8 bytes. Na segunda, a aplicação lê 2 e o emissor pode enviar mais 2. Sem leitura, os 8 bytes continuam ocupando o buffer mesmo após o ACK e a janela cai a zero. Para isolar fluxo, cwnd fica em 64 bytes e não limita esse buffer de até 16.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Com buffer 8, leitura 0 e 24 bytes a enviar, preveja o total enviado após quatro rodadas e o ACK. Depois altere apenas leitura para 2: quanto sai na segunda rodada?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Mantenha leitura 0 e compare buffers 4 e 8. Aumentar o buffer elimina uma aplicação que nunca lê? Depois use leitura 2 e compare o espaço anunciado antes e depois do envio.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>O receptor confirmou 8 bytes, mas a aplicação ainda não os leu e o buffer de 8 bytes está cheio. O que o ACK implica?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch17" value="a"> A aplicação concluiu o processamento dos 8 bytes e pode aceitar outros 8.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch17" value="b"> O emissor deve aumentar cwnd, ignorando a janela de recepção zero.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch17" value="c"> O buffer foi liberado assim que o ACK saiu, sem depender de leitura.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch17" value="d"> O transporte recebeu os bytes; a janela pode continuar zero até a aplicação liberar espaço.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Um serviço recebe dados rapidamente e os processa lentamente. Proponha como observar ocupação do buffer e ritmo de leitura para distinguir pressão no receptor de congestionamento da rede.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Quem anuncia rwnd e quem mantém cwnd? ACK comprova consumo da aplicação? Com rwnd=8, cwnd=6 e 4 bytes em voo, quantos bytes novos cabem pelo limite apresentado?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Rodadas abstratas com leitura primeiro, atualização de janela e chegada/ACK instantâneos; não representam RTT, throughput real ou bytes em voo entre rodadas. Sem perdas, buffer fora de ordem, janela escalada, persist timer ou perda de anúncio. Buffer 0 permanece sem espaço. TCP real pode enviar sondagens de janela zero; zero aqui significa nenhum novo dado normal. A fórmula é ilustrativa: o lab usa apenas voo zero após confirmação imediata e não modela todos os detalhes de bordas da janela.</p>
+<p>Referência: <a href="https://datatracker.ietf.org/doc/html/rfc9293">RFC 9293</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Sim. Se o buffer enche e o receptor anuncia zero, envio normal fica limitado mesmo em um caminho sem perda.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Leitura 0: envia 8 na primeira rodada e zero nas seguintes, ACK 1008. Leitura 2: libera 2 no início da segunda rodada e envia mais 2.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Buffers 4 e 8 permitem um primeiro lote maior ou menor; depois ambos param sem leitura. Antes do envio há espaço recém-liberado; após preencher, o espaço anunciado volta a zero.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>D. A confunde confirmação TCP com processamento da aplicação; B ignora o limite imposto pelo receptor; C confunde ACK com leitura e liberação do buffer.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Medir bytes recebidos/confirmados, ocupação, janela anunciada, taxa de leitura e tempo de processamento; comparar com perdas/RTT sem concluir que todo atraso é congestionamento. Aplicar limites de fila e ritmo de consumo compatíveis, sem usar crescimento ilimitado de buffer como solução.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Receptor anuncia rwnd; emissor mantém cwnd. ACK não prova consumo. max(0,min(8,6)−4)=2 bytes novos.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../16-retransmissao-rtt/index.html">← Capítulo 16</a>
+<a href="../18-congestionamento-tcp/index.html">Capítulo 18 →</a>
+</nav>
+</main>
+</body>
+</html>

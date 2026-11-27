@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sub-rede e roteador · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/routing.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="09-sub-rede-roteador" data-practice-mc="mc-ch09">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 09</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../08-switch-tabela-mac/index.html">← Capítulo 08</a>
+<a href="../10-tabela-roteamento-lpm/index.html">Capítulo 10 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 09</p>
+<h1>Sub-rede e roteador</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Aplicar uma máscara IPv4 para escolher entre entrega direta e próximo salto pelo gateway.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Dois endereços que começam com 10 pertencem necessariamente à mesma sub-rede? Que informação falta?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice">
+<h2>Contexto e exemplo trabalhado</h2>
+<p>Um endereço IPv4 tem 32 bits, escritos em quatro octetos de 0 a 255. O prefixo /n reserva os n bits iniciais para identificar a rede. Zerar os bits depois do prefixo produz o endereço da rede; a máscara tem n bits 1 seguidos de bits 0. Por exemplo, /25 fixa o primeiro bit do último octeto: 130 em binário é 10000010; zerando os sete bits finais resulta 128 (10000000). Aplicar a mesma máscara à origem e ao destino permite ao host decidir se tenta entrega direta no enlace. Gateway é o roteador vizinho usado para alcançar destinos fora dessa rede. ARP consulta o endereço MAC (identificador de interface usado no quadro Ethernet) de um IP vizinho; essa consulta não atravessa roteadores. Um switch L2 encaminha quadros dentro do enlace, sem escolher a rota IP.</p>
+<p>A = 10.0.0.10/24, gateway = 10.0.0.1 e B = 10.0.1.20. A máscara /24 é 255.255.255.0: as redes são 10.0.0.0 e 10.0.1.0. A consulta ARP deve procurar o MAC de 10.0.0.1. O pacote continua destinado ao IP de B. Se só o prefixo mudar para /16, as duas redes calculadas passam a ser 10.0.0.0 e a decisão passa a ser entrega direta.</p>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Mantenha A e B do exemplo. Antes de mudar /24 para /16, preveja a rede calculada e o IP consultado por ARP em cada caso.</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare /24 e /16 para o mesmo par. Depois mantenha /24 e troque só o gateway para 10.0.2.1. Por que isso não cria um enlace até o gateway?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>A usa 10.0.0.10/24 e gateway 10.0.0.1 para enviar a 10.0.1.20. Qual par descreve o pacote IP e a consulta ARP?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch09" value="a"> IP destino 10.0.0.1; ARP de 10.0.0.1.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch09" value="b"> IP destino 10.0.1.20; ARP de 10.0.0.1.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch09" value="c"> IP destino 10.0.1.20; ARP de 10.0.1.20 no enlace de A.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch09" value="d"> O switch altera a máscara de A antes de encaminhar.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Dois hosts estão no mesmo switch, mas configurados em sub-redes /24 distintas. Proponha uma configuração mínima com roteador e explique por que trocar só a tabela MAC do switch não basta.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Explique a diferença entre IP de destino e IP do próximo salto. Calcule rede e máscara de 10.0.1.130/25. Um gateway fora da rede local resolve o envio remoto?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>    
+
+        
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Decisão de um host com uma interface, uma rota conectada e um gateway padrão. Sem rotas adicionais, proxy ARP, VLANs, NAT ou teste de presença física do vizinho. O lab calcula blocos /0–/32; não atribui endereços utilizáveis nem implementa as regras especiais de broadcast e enlaces /31. Para envio, use endereços unicast de hosts distintos. Colocar IPs na mesma rede calculada não garante conectividade física.</p>
+<p>Referências: <a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632 — CIDR</a> e <a href="https://www.rfc-editor.org/rfc/rfc1812">RFC 1812 — encaminhamento IPv4</a>. Próximo bloco: mensagens ICMP para investigar falhas de entrega.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Falta o prefixo/máscara; endereçamento classless não permite deduzir a rede apenas do primeiro octeto.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Com /24: redes 10.0.0.0 e 10.0.1.0, próximo salto 10.0.0.1. Com /16: ambas 10.0.0.0, próximo salto 10.0.1.20. O IP de destino não muda.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>/16 amplia o conjunto considerado local, mas não cria conectividade. Gateway 10.0.2.1 fora da rede /24 não é diretamente alcançável no modelo.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>B. A troca o destino Ethernet para o gateway, preservando o destino IP. A confunde próximo salto com destino final; C pede ARP remoto; D atribui decisão IP ao switch L2.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Roteador com uma interface em cada sub-rede e gateways locais nos hosts; switches só encaminham quadros dentro do enlace. Aceitar redes ligadas por interfaces/VLANs separadas, sem exigir VLAN para o caso mínimo.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Destino final permanece 10.0.1.20; próximo salto é vizinho. 10.0.1.130/25 tem rede 10.0.1.128 e máscara 255.255.255.128. Gateway remoto não serve sem outra rota que o torne alcançável.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../08-switch-tabela-mac/index.html">← Capítulo 08</a>
+<a href="../10-tabela-roteamento-lpm/index.html">Capítulo 10 →</a>
+</nav>
+</main>
+</body>
+</html>

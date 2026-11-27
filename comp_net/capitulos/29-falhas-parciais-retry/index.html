@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falhas parciais: timeout, retry e efeitos repetidos · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/operations.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="29-falhas-parciais-retry" data-practice-mc="mc-ch29">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 29</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../28-cdn-cache-proximidade/index.html">← Capítulo 28</a>
+<a href="../30-design-rede-minimo/index.html">Capítulo 30 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 29</p>
+<h1>Falhas parciais: timeout, retry e efeitos repetidos</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Explicar por que timeout não revela se uma operação remota executou e quando retry pode repetir seus efeitos.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">O cliente não recebeu resposta de uma operação de incremento. Isso prova que o contador do servidor permaneceu igual?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>Falha parcial significa que partes do sistema ou direções da comunicação podem continuar funcionando enquanto outras falham. Timeout é o fim de um prazo local; não é uma prova de que a operação remota não executou. Retry repete a tentativa e pode repetir efeitos de uma operação não idempotente, como incrementar um contador. Uma chave de idempotência identifica a mesma operação lógica. O servidor do lab só evita novo efeito quando deduplica essa chave com o efeito em um registro atômico e persistente no horizonte do experimento; uma chave nova representa outra operação. Um método ou cliente dizer que vai repetir não cria essa garantia sozinho.</p>
+<p>Prazo 50 ms, sem backoff: tentativa 1 executa em 10, mas a resposta se perde. Em 50 o cliente expira e envia tentativa 2; ela executa em 60 e responde em 70. Sem deduplicação, são dois incrementos. Com deduplicação e mesma chave, a segunda encontra resultado guardado: um efeito, confirmação em 70. Se o primeiro pedido se perde antes de executar, apenas a segunda aplica o efeito. Se o caminho de respostas fica indisponível, o servidor pode aplicar todas as tentativas sem que o cliente descubra o resultado.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Para resposta perdida após executar, duas tentativas e prazo 50, preveja quantidade de efeitos com deduplicação desligada e ligada. Depois mantenha deduplicação, mas use uma chave nova por tentativa.</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare pedido perdido antes de executar com execução atrasada: no segundo caso o timeout cancela o trabalho? Use uma tentativa só. Depois use caminho de respostas indisponível e quatro tentativas; o que muda ao esperar 100 ms de backoff?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>O cliente atingiu timeout após enviar uma operação não idempotente. Qual conclusão é sustentada?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch29" value="a"> A operação certamente não executou e repetir sempre é seguro.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch29" value="b"> O servidor inteiro está fora do ar, em todas as rotas e serviços.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch29" value="c"> Aumentar o número de tentativas garante exatamente um efeito.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch29" value="d"> O resultado ainda é desconhecido; a operação pode ter executado e uma repetição exige política para efeitos duplicados.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Uma API cria uma cobrança. Defenda uma política com prazo, orçamento de tentativas, backoff, chave estável, retenção do resultado e consulta de estado. Diga por que registro de chave separado do efeito pode falhar.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Diferencie perda de pedido e perda de resposta. O que torna uma operação idempotente? Backoff oferece deduplicação? Ausência de confirmação é o mesmo que ausência de efeito?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Incremento sintético, até quatro tentativas, sem threads ou rede reais. Execução normal custa 10 ms e resposta chega em 20 ms após envio; prazo mínimo 30 ms. Falha before/after/delayed afeta só tentativa 1, por isso a execução pode encerrar antes do máximo; return-down afeta todas as respostas. Em delayed a tentativa 1 executa em timeout+10 e responde em timeout+20; cliente ignora sua resposta após o prazo, inclusive durante backoff. Trabalho remoto não é cancelado. Backoff constante sem jitter, carga ou congestionamento. Deduplicação ideal com mesmo payload, chave estável e efeito atômico, sem crashes/expiração do registro. Isso não implementa exatamente uma vez em uma rede real; recuperação e persistência serão aprofundadas em bancos e sistemas distribuídos.</p>
+<p>Referências: <a href="https://datatracker.ietf.org/doc/html/rfc9110">RFC 9110 — semântica e idempotência</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Pedido pode ter chegado e executado, mas a resposta pode ter sido perdida ou atrasada. O cliente não sabe apenas a partir do timeout.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Sem deduplicação: execuções 10 e 60, dois efeitos, confirmação 70. Com deduplicação/chave op-1: um efeito, segunda execução reutiliza resultado e confirma 70. Chave diferente por tentativa produz dois efeitos mesmo com deduplicação habilitada.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Before com uma tentativa produz zero efeitos, sem confirmação; delayed com uma tentativa ainda executa em 60 após timeout 50, produz um efeito e ignora resposta 70. Com return-down/quatro tentativas há quatro efeitos sem deduplicação, um com chave estável/deduplicação; nenhum confirmado. Backoff 100 espaça envios, mas não muda esses números nem restaura o caminho de respostas.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>D. A confunde prazo local com execução remota; B generaliza falha parcial para indisponibilidade global; C transforma mais tentativas em uma garantia que não fornecem.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Orçamento finito, timeout adequado, backoff com jitter em produção e chave estável por operação. Servidor precisa coordenar atomicamente efeito e registro/resultado, reter pelo horizonte de retry e rejeitar reutilização com outro payload. Consulta de estado e reconciliação permitem tratar resultado desconhecido. Falha entre aplicar efeito e gravar chave, se separados, permite duplicação posterior.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Pedido perdido pode não executar; resposta perdida pode ocultar execução. Idempotência mantém o efeito pretendido ao repetir a mesma operação; incremento puro não tem essa propriedade. Backoff espaça carga, sem impedir efeito repetido. Sem confirmação, o efeito continua desconhecido.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../28-cdn-cache-proximidade/index.html">← Capítulo 28</a>
+<a href="../30-design-rede-minimo/index.html">Capítulo 30 →</a>
+</nav>
+</main>
+</body>
+</html>

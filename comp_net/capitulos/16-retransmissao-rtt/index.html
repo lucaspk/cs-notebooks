@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retransmissão, RTT e temporizador · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/reliability.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="16-retransmissao-rtt" data-practice-mc="mc-ch16">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 16</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../15-seg-ack-ordem/index.html">← Capítulo 15</a>
+<a href="../17-janela-fluxo/index.html">Capítulo 17 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 16</p>
+<h1>Retransmissão, RTT e temporizador</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Relacionar amostras de RTT ao RTO e distinguir retransmissão necessária de retransmissão prematura.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se um temporizador expira, isso prova que o segmento original se perdeu? O que mais pode atrasar a confirmação?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>RTT é o tempo de ida até o receptor e volta da confirmação. RTO é o prazo do temporizador de retransmissão; não é uma medição de RTT. O estimador mantém SRTT (média suavizada) e RTTVAR (variação suavizada). Na primeira amostra R: SRTT=R e RTTVAR=R/2. Nas seguintes: primeiro RTTVAR=0,75×RTTVAR+0,25×|SRTT−R|, usando SRTT antigo; depois SRTT=0,875×SRTT+0,125×R. Aqui RTO=max(1000, SRTT+max(1,4×RTTVAR)), em ms, com granularidade de 1 ms e piso de 1 s.</p>
+<p>Histórico de amostras válidas 100,120,80 ms: a primeira gera SRTT 100, RTTVAR 50 e RTO 1000 ms após o piso. Na segunda, RTTVAR 42,5 e SRTT 102,5. Considere agora um novo segmento: se seu RTT real é 1500 ms e não há perda, o timeout de 1000 ms dispara antes do ACK original. A cópia foi desnecessária para a entrega, embora o emissor ainda não soubesse disso. Se o original se perde, a mesma retransmissão permite obter o ACK no instante RTO+RTT real.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Com histórico 100 120 80 e RTT real 1500 ms, preveja timeout e instante do primeiro ACK com e sem perda do original. Depois altere apenas RTT real para 500 ms, sem perda.</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare um histórico 100 100 100 com 100 1900 100. Como a variação afeta o RTO? Um prazo mais longo reduz disparos prematuros, mas qual custo traz quando o original realmente se perde?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>O original chega ao receptor, mas o ACK só volta depois do RTO. Qual descrição é correta?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch16" value="a"> Pode haver retransmissão prematura; o receptor evita duplicar bytes e a amostra RTT após retransmissão pode ser ambígua.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch16" value="b"> A expiração comprova perda do original e permite medir RTT a partir da cópia sem ambiguidade.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch16" value="c"> RTO deve sempre ser igual ao último RTT para evitar qualquer espera.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch16" value="d"> TCP entrega uma segunda cópia de cada byte à aplicação para ela decidir qual usar.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Você precisa medir latência de rede sem confundir atrasos com perda. Diga quais eventos instrumentaria e por que usaria amostras de transmissões não retransmitidas no estimador.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Qual a diferença entre SRTT e RTO? Por que dobrar RTO após timeout? Por que a regra de Karn evita atualizar RTT com confirmação ambígua?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Histórico de até 12 amostras válidas, seguido de um único segmento e no máximo uma cópia. RTT real de 1–2000 ms, sem perda da cópia nem do ACK; piso RTO de 1000 ms garante que o ACK chega antes de outro timeout nesse intervalo. Em empate ACK/prazo, processa ACK primeiro. Não implementa timestamps TCP, ACK atrasado, fast retransmit, todos os reinícios de timer ou política completa de tentativas. A nova confirmação é exibida, mas o estimador histórico não é atualizado; após retransmissão a amostra seria ignorada por Karn sem timestamps.</p>
+<p>Referência: <a href="https://datatracker.ietf.org/doc/html/rfc6298">RFC 6298</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. ACK atrasado, fila e variação do RTT podem ultrapassar o prazo mesmo quando o original chegou.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>RTO 1000 ms: sem perda, retransmite em 1000 e ACK original chega em 1500; com perda, ACK da cópia chega em 2500. Sem perda e RTT 500, ACK em 500 sem retransmitir.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>O segundo histórico tem maior variação e pode elevar RTO acima do piso, enquanto o estável fica em 1000 ms. Esperar mais evita cópias prematuras, mas adia a recuperação de perda real.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>A. B toma timeout como prova e ignora qual cópia gerou ACK; C elimina margem para variação; D transfere indevidamente deduplicação de bytes do TCP para a aplicação.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Instantes de envio inicial, retransmissão, recepção do ACK e, quando possível, chegada no receptor; correlacionar por sequência. Depois de retransmitir, sem timestamps, não se sabe qual envio causou o ACK. Separar estatística de RTT de contagem de timeouts e perda observada.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>SRTT estima RTT médio suavizado; RTO inclui variação e limites. Dobrar prazo reduz repetição agressiva diante de persistência do atraso/perda. Karn evita atribuir o ACK à cópia errada e contaminar o estimador.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../15-seg-ack-ordem/index.html">← Capítulo 15</a>
+<a href="../17-janela-fluxo/index.html">Capítulo 17 →</a>
+</nav>
+</main>
+</body>
+</html>

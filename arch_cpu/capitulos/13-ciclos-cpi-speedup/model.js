@@ -1,0 +1,1 @@
+(function(root){'use strict';const api=typeof module!=='undefined'&&module.exports?require('../../lib/machine.js'):root.ArchModels;root.ArchLab=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;})(typeof window!=='undefined'?window:globalThis);

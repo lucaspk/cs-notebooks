@@ -1,0 +1,1 @@
+(function(root){'use strict';const M=typeof module!=='undefined'&&module.exports?require('../../lib/memory.js'):root.OsMemory;const api={run:s=>M.allocation(s)};root.OsLab=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;})(typeof window!=='undefined'?window:globalThis);

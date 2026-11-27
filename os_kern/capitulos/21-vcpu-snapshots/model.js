@@ -1,0 +1,1 @@
+(function(root){'use strict';const M=typeof module!=='undefined'&&module.exports?require('../../lib/isolation.js'):root.OsIsolation;const api={run:s=>M.capacity(s)};root.OsLab=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;})(typeof window!=='undefined'?window:globalThis);

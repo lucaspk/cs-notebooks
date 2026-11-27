@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Orçamento não é reserva",()=>{const r=M.run({"parent": 60, "child": 40, "work": 90, "limit": 8, "memory": 10});assert.equal(r.quota,40);assert.equal(r.elapsed,210);assert.equal(r.oom,true);});

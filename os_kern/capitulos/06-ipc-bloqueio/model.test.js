@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Pipe limitado",()=>{const r=M.run({"capacity": 1, "events": "W1,W2,R,R"});assert.deepEqual(r.buffer,[]);assert.equal(r.writer,null);assert.equal(r.reader,false);});

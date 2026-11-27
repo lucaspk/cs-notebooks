@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sequência, ACK e ordem · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/reliability.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="15-seg-ack-ordem" data-practice-mc="mc-ch15">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 15</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../14-tcp-handshake-estados/index.html">← Capítulo 14</a>
+<a href="../16-retransmissao-rtt/index.html">Capítulo 16 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 15</p>
+<h1>Sequência, ACK e ordem</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Calcular o próximo byte esperado e distinguir bytes recebidos fora de ordem de bytes liberados à aplicação.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se chegam os dados do meio de uma transferência antes do começo, o receptor já pode liberar todo o conteúdo em ordem?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>TCP oferece um fluxo de bytes, não mensagens com as fronteiras dos envios. O número de sequência identifica a posição do primeiro byte de um segmento. ACK cumulativo informa o próximo byte esperado: ACK 1100 reconhece todos os bytes anteriores a 1100 nessa transferência. Um receptor pode guardar dados fora de ordem, mas um buraco impede a liberação ordenada dos bytes posteriores. Uma cópia repetida não deve aparecer novamente no fluxo da aplicação.</p>
+<p>Há quatro segmentos de 100 bytes: 1 cobre [1000,1100), 2 cobre [1100,1200), 3 cobre [1200,1300), 4 cobre [1300,1400). O extremo direito não pertence ao intervalo. Chegada 2,3,1: os dois primeiros eventos mantêm ACK 1000; ao chegar 1, o buraco fecha e ACK avança para 1300, liberando 300 bytes contíguos. Outra cópia de 2 mantém ACK 1300 e libera zero bytes. O laboratório aceita uma lista de chegadas, permitindo omitir ou repetir identificadores.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Para a lista 2 3 1 2 4, preveja o ACK e a quantidade de novos bytes liberados em cada evento antes de executar.</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare 1 3 4 com 1 3 4 2. Depois compare 1 2 3 4 com 1 2 2 3 4. Qual evento libera mais de 100 bytes? Qual não acrescenta nenhum byte novo?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Após as chegadas 1,3,4, sem o segmento 2, qual ACK cumulativo o receptor envia?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch15" value="a"> ACK 1400, pois é o fim do maior segmento recebido.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch15" value="b"> ACK 1300, pois chegaram três segmentos.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch15" value="c"> ACK 1100, pois o próximo byte ausente está no segmento 2.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch15" value="d"> ACK 1000, pois só pode confirmar quando os quatro segmentos chegam.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Uma aplicação quer transmitir dois registros por TCP. Proponha um enquadramento mínimo que permita recuperar seus limites sem depender da divisão dos segmentos de rede.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">ACK confirma leitura da aplicação ou recepção pelo transporte? Uma cópia repetida deve criar bytes repetidos no fluxo? Por que TCP não preserva necessariamente o limite de cada envio?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Quatro segmentos fixos, receptor com espaço suficiente que guarda todos os dados fora de ordem, ACK imediato por evento e números sem wrap de 32 bits. Sem SYN/FIN, SACK, janela, ACK atrasado ou retransmissão automática. Omitir um segmento representa ausência de chegada no rastro; não identifica a causa. ACK do transporte não comprova leitura ou processamento pela aplicação.</p>
+<p>Referência: <a href="https://datatracker.ietf.org/doc/html/rfc9293">RFC 9293</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Dados posteriores a um buraco podem ser guardados, mas a interface de fluxo em ordem não os libera antes dos bytes faltantes.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>ACKs: 1000,1000,1300,1300,1400. Novos bytes liberados: 0,0,300,0,100. A cópia de 2 não é entregue novamente.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>1 3 4 termina com ACK 1100 e 100 bytes liberados; acrescentar 2 avança ACK a 1400 e libera mais 300. A segunda cópia de 2 na lista ordenada não acrescenta bytes.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>C. A usa maior posição observada apesar do buraco; B conta segmentos em vez de bytes contíguos; D ignora a confirmação cumulativa do prefixo já recebido.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Prefixo de comprimento e depois o corpo de cada registro, com parser acumulando bytes até completar o tamanho; aceitar delimitador com escape bem definido. Não assumir um receive por send.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Confirma recepção contígua no transporte, não leitura da aplicação. Duplicatas de segmentos não duplicam bytes do fluxo. Segmentação, junção de leituras e tamanhos de buffer podem alterar as fronteiras visíveis.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../14-tcp-handshake-estados/index.html">← Capítulo 14</a>
+<a href="../16-retransmissao-rtt/index.html">Capítulo 16 →</a>
+</nav>
+</main>
+</body>
+</html>

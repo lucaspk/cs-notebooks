@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCP: handshake e estados locais · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/routing.js" defer>
+</script>
+<script src="../../lib/transport.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="14-tcp-handshake-estados" data-practice-mc="mc-ch14">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 14</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../13-udp-portas-demux/index.html">← Capítulo 13</a>
+<a href="../15-seg-ack-ordem/index.html">Capítulo 15 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 14</p>
+<h1>TCP: handshake e estados locais</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Rastrear o estabelecimento TCP e explicar divergência temporária de estados após perda do ACK final.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Receber uma resposta de rede comprova que as duas pontas já mantêm uma conexão TCP estabelecida? Justifique sua hipótese.</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>TCP mantém estado em cada ponta de uma conexão, identificada pelos dois pares IP:porta. SYN inicia a sincronização; ACK confirma até o próximo número de sequência esperado. O handshake usual envia SYN, SYN+ACK e ACK. SYN consome uma posição de sequência. O cliente passa de CLOSED para SYN-SENT e, ao receber SYN+ACK válido, ESTABLISHED. Um servidor que escuta está em LISTEN, passa a SYN-RECEIVED após SYN e a ESTABLISHED após o ACK final. Esses nomes descrevem estados locais; uma ponta não observa instantaneamente o estado da outra.</p>
+<p>Cliente usa sequência inicial 100; servidor, 500. SYN seq=100; SYN+ACK seq=500 ack=101; ACK seq=101 ack=501. Se só o último ACK se perde, o cliente já está ESTABLISHED, mas o servidor permanece SYN-RECEIVED. O servidor pode retransmitir SYN+ACK; um novo ACK válido do cliente completa o estabelecimento. O lab permite uma recuperação por timeout didático, sem dados. Uma porta TCP sem listener retorna RST neste cenário, encerrando a tentativa; isso é diferente de um segmento perdido sem resposta.</p>
+<p>No fechamento ordenado opcional, FIN fecha apenas uma direção e também consome uma posição de sequência. Cliente envia FIN seq=101, entra em FIN-WAIT-1; servidor confirma ack=102 e fica CLOSE-WAIT até sua aplicação fechar. Após receber esse ACK, cliente fica FIN-WAIT-2. Servidor envia FIN seq=501 e fica LAST-ACK; cliente confirma ack=502 e entra em TIME-WAIT. Ao receber ACK, servidor fecha; cliente espera 2×MSL (vida máxima de segmento) antes de fechar. A espera ajuda a tratar segmentos antigos e eventual retransmissão de FIN. O lab comprime essa espera em um evento, sem representar segundos.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Escolha perda apenas do ACK final e desative recuperação. Preveja os estados finais de cliente e servidor. Depois habilite recuperação: qual segmento é retransmitido e qual resposta falta chegar?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare perda de SYN com perda de SYN+ACK, sem recuperação. Qual ponta chegou a SYN-RECEIVED? Depois compare porta sem listener com SYN perdido: recusa explícita e silêncio têm a mesma evidência?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>O cliente recebeu SYN+ACK válido e enviou o ACK final, que foi perdido. Sem dados ou retransmissões posteriores, qual é o par de estados?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch14" value="a"> Cliente ESTABLISHED; servidor SYN-RECEIVED.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch14" value="b"> Cliente SYN-SENT; servidor ESTABLISHED.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch14" value="c"> Ambos ESTABLISHED, porque o envio do ACK altera instantaneamente o servidor.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch14" value="d"> Ambos CLOSED, porque TCP detecta imediatamente toda perda.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Um painel operacional quer mostrar “TCP conectado” como prova de que a aplicação servidora terminou uma tarefa. Explique o limite dessa inferência e proponha uma confirmação na camada da aplicação.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Por que os ACKs do exemplo são 101 e 501? Qual ponta retransmite no caso de ACK final perdido do lab? No fechamento ordenado, receber FIN impede a outra direção de continuar enviando? Por que aparece TIME-WAIT?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Modelo de um cliente, um servidor, números iniciais fixos, um segmento perdido na primeira transmissão e uma única recuperação opcional. Sem payload, relógio real, RTO/backoff, limite de tentativas, SYN cookies, abertura simultânea ou resets em conexão estabelecida. A opção de fechamento só atua quando o handshake terminou nas duas pontas. Se não há listener, não se envia SYN+ACK nem ACK final do handshake; selecionar perda desses segmentos não tem efeito nessa tentativa recusada. Com perdas e sem recuperação, o modelo para antes dos timeouts futuros; não afirma espera infinita. Abertura pendente não é a definição RFC de conexão half-open, em que uma ponta estabelecida perdeu o estado ou fechou sem a outra saber.</p>
+<p>Referência primária: <a href="https://datatracker.ietf.org/doc/html/rfc9293">RFC 9293</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. ICMP, um SYN+ACK e uma conexão concluída são evidências diferentes. É preciso considerar o protocolo e o estado local de cada ponta.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Sem recuperação: cliente ESTABLISHED, servidor SYN-RECEIVED. Com recuperação: servidor retransmite SYN+ACK seq=500 ack=101; cliente responde ACK seq=101 ack=501 e servidor passa a ESTABLISHED.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>SYN perdido: cliente SYN-SENT e servidor LISTEN. SYN+ACK perdido: cliente SYN-SENT e servidor SYN-RECEIVED. Sem listener e SYN recebido, RST encerra tentativa; com SYN perdido não existe essa resposta explícita.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>A. B troca os momentos de transição; C atribui ao envio a garantia de recepção remota; D confunde detecção por timeout com conhecimento instantâneo da perda.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Estabelecimento do transporte não comprova execução ou sucesso de uma operação. Exigir resposta de aplicação com identificador e resultado após concluir a tarefa; correlacionar com a requisição, sem inferir sucesso pelo estado TCP.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>SYN consome uma posição: ACK espera 101 e 501. Servidor retransmite SYN+ACK; cliente confirma novamente. FIN fecha uma direção: servidor em CLOSE-WAIT ainda pode enviar. TIME-WAIT mantém estado por 2×MSL para tratar segmentos antigos e permitir novo ACK a FIN retransmitido; o lab apenas resume a espera.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../13-udp-portas-demux/index.html">← Capítulo 13</a>
+<a href="../15-seg-ack-ordem/index.html">Capítulo 15 →</a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Onde a escrita sobrevive?",()=>{const r=M.run({"stage": 1});assert.equal(r.durable,7);assert.equal(r.visible,9);});

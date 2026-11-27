@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "arch_cpu",
+  "slug": "25-privilegio-excecoes",
+  "title": "Privilégio, exceções e syscalls",
+  "labType": "table"
+}

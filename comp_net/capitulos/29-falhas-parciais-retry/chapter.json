@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "comp_net",
+  "slug": "29-falhas-parciais-retry",
+  "title": "Falhas parciais: timeout, retry e efeitos repetidos",
+  "labType": "table"
+}

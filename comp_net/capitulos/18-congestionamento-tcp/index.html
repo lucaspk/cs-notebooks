@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Congestionamento e janela de envio · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/reliability.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="18-congestionamento-tcp" data-practice-mc="mc-ch18">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 18</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../17-janela-fluxo/index.html">← Capítulo 17</a>
+<a href="../19-http-request-response/index.html">Capítulo 19 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 18</p>
+<h1>Congestionamento e janela de envio</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Relacionar crescimento da janela de congestionamento, perda por excesso de envio e redução após timeout em um modelo por rodadas.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se o receptor tem espaço livre, o emissor pode aumentar o envio indefinidamente sem afetar a rede?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>cwnd é o limite de bytes em voo mantido pelo emissor para reagir às condições da rede; rwnd protege o receptor. Para simplificar, este lab mede cwnd em segmentos de tamanho fixo e deixa rwnd amplo. ssthresh separa duas fases: slow start idealizado dobra a janela por rodada de sucesso até o limiar; congestion avoidance idealizado soma um segmento por rodada. Aqui uma rodada aceita até um orçamento de segmentos; excedentes são perdidos. Ao detectar esse evento como timeout, o modelo define ssthresh=max(2,piso(segmentos em voo/2)) e reinicia cwnd em 1.</p>
+<p>Comece cwnd=1 e ssthresh=8, com orçamento de 6 segmentos por rodada. As três primeiras rodadas enviam 1,2,4 sem perdas e deixam a próxima janela em 8. Na quarta, envia 8, aceita 6 e perde 2. A reação modelada é ssthresh=4 e próxima cwnd=1. Ela volta a 2, depois 4; ao alcançar o limiar, passa a crescer de 1 em 1. Esse rastro evidencia aumento e recuo; não reproduz os tempos nem o estado completo de uma implementação TCP.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Com orçamento 6 e limiar 8, preveja a primeira rodada com perda e as janelas antes e depois dela. Depois mude apenas o limiar inicial para 2: o crescimento segue dobrando?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare orçamento 4 e 8 com o mesmo limiar. Depois mantenha orçamento 6 e reduza só o limiar para 2. Diferencie a transição normal de fase da redução por perda.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Após um timeout de perda no modelo, a janela é reduzida. Qual justificativa corresponde ao controle de congestionamento?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch18" value="a"> A redução muda o tamanho do buffer que a aplicação receptora alocou.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch18" value="b"> O emissor reduz a pressão na rede; rwnd continua sendo um limite independente do receptor.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch18" value="c"> ACK cumulativo deixa de valer e a aplicação passa a receber bytes fora de ordem.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch18" value="d"> Todo timeout prova que um roteador estava congestionado, independentemente do caminho.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Diante de lentidão, você observa rwnd ampla e perdas. Proponha outras medições para investigar congestionamento sem concluir que toda perda tem essa causa.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Qual diferença entre rwnd e cwnd? Qual a próxima cwnd e o novo limiar se 8 segmentos em voo sofrem timeout no modelo? Por que o crescimento mais lento após o limiar pode reduzir ultrapassagens?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Modelo agregado de um emissor saturado, segmentos fixos e rodadas independentes, sem fila persistente: cada rodada começa após a anterior ser resolvida. Orçamento representa aceitação por rodada, não capacidade física medida em Mbit/s. Não retransmite segmentos específicos nem calcula goodput, RTT, fairness ou tempo total. Toda perda simulada decorre do orçamento e dispara a reação de timeout. Não é implementação Reno completa nem algoritmo padrão universal: faltam fast retransmit/recovery, ACKs individuais, CUBIC, BBR, ECN e políticas reais. Perda real também pode ser erro de enlace ou outra causa.</p>
+<p>Referência: <a href="https://datatracker.ietf.org/doc/html/rfc5681">RFC 5681</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Espaço no receptor não mede capacidade de enlaces, filas ou competição no caminho.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Primeira perda na rodada 4: envia 8, aceita 6, perde 2; próxima cwnd 1 e limiar 4. Com limiar 2, após alcançar 2 a janela cresce de 1 em 1, não dobra indefinidamente.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Orçamento maior tolera janelas maiores antes da perda. Reduzir limiar antecipa crescimento aditivo; transição de fase por sucesso não reinicia cwnd, enquanto perda/timeout a reinicia em 1 no modelo.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>B. A confunde cwnd com memória do receptor; C troca controle de envio por semântica de ordenação; D transforma sintoma em prova exclusiva de causa.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Medir RTT e variação sob carga, ocupação de filas quando disponível, taxa oferecida, utilização dos enlaces, competição e erros de interface; contrastar perda com pressão de fila e com outras causas possíveis.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>rwnd limita recepção; cwnd limita pressão do emissor sobre a rede. Para 8 em voo, limiar max(2,4)=4 e cwnd 1. Crescimento aditivo testa aumentos menores; não garante ausência de perda.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../17-janela-fluxo/index.html">← Capítulo 17</a>
+<a href="../19-http-request-response/index.html">Capítulo 19 →</a>
+</nav>
+</main>
+</body>
+</html>

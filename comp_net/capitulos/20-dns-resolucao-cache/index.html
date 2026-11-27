@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNS: resolução, cache e falhas · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/reliability.js" defer>
+</script>
+<script src="../../lib/applications.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="20-dns-resolucao-cache" data-practice-mc="mc-ch20">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 20</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../19-http-request-response/index.html">← Capítulo 19</a>
+<a href="../21-dhcp-atribuicao/index.html">Capítulo 21 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 20</p>
+<h1>DNS: resolução, cache e falhas</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Prever uso e expiração de cache DNS e distinguir resposta negativa de falha na resolução.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se o nome de um serviço continua apontando para um endereço antigo logo após uma alteração, isso prova que a autoridade não foi atualizada?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>O stub resolver é o cliente DNS da máquina; ele consulta um resolvedor recursivo. Em um cache miss, o recursivo pode seguir indicações da raiz ao TLD (domínio de topo) e à autoridade responsável pela zona. Um registro A fornece um IPv4. SOA é um registro de metadados da zona; seu TTL e seu campo MINIMUM limitam a retenção de respostas negativas usadas neste lab. IN identifica a classe Internet da consulta. TTL DNS é tempo de retenção em cache em segundos, não o contador de saltos de IP. NXDOMAIN indica nome inexistente; NODATA é NOERROR sem registro do tipo solicitado; SERVFAIL relata falha para resolver, sem provar inexistência. Uma consulta sem resposta pode terminar em timeout. Falhas de resolução também são cacheadas para evitar consultas repetidas: o lab usa 5 s fixos para SERVFAIL/timeout, sem backoff. Isso não transforma falha temporária em prova de inexistência.</p>
+<p>Consultas fixas para aula.example, tipo A, classe IN. Com TTL positivo 60 e primeira consulta no instante 0, o recursor guarda 192.0.2.20 até 60: em 20 usa cache com 40 s restantes; em 60 a entrada expirou. Se a autoridade muda para 192.0.2.21 no instante 30, o cache antigo pode continuar válido até 60. Para NXDOMAIN/NODATA, o TTL negativo deste lab é min(SOA TTL=120, SOA.MINIMUM configurado). Com MINIMUM=30, o resultado negativo do instante 0 expira em 30, mesmo sem um IP para armazenar.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Com instantes 0 20 60 61, TTL 60 e mudança da autoridade em 30, preveja respostas e consultas externas. Depois use resposta inicial NXDOMAIN com MINIMUM 30 e a mesma mudança: quando uma nova consulta pode descobrir o nome corrigido?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare NXDOMAIN e SERVFAIL para consultas 0 20, sem mudança da autoridade. Os dois resultados significam nome inexistente? Depois desative apenas o recursor: como isso difere de timeout entre recursor e autoridade?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Uma resposta positiva foi guardada no instante 0 com TTL 60. A autoridade muda o IP no instante 30; o cliente consulta no instante 40. Qual é o comportamento do modelo?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch20" value="a"> O recursor pode responder com o IP antigo e TTL restante 20, sem consultar a autoridade.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch20" value="b"> A alteração remota invalida instantaneamente todos os caches, independentemente do TTL.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch20" value="c"> O TTL DNS cai em um a cada roteador e chega a zero se houver 60 saltos.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch20" value="d"> Cache só pode armazenar respostas positivas; nomes inexistentes nunca podem ter retenção.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Você precisa migrar um serviço para outro IP. Explique por que reduzir TTL apenas no instante da troca não encurta entradas já guardadas e proponha uma preparação que respeite o TTL anterior.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Quem é autoridade e quem é recursor? Compare NXDOMAIN, NODATA, SERVFAIL e timeout. Uma entrada expirada é reutilizada aqui? O que distingue TTL DNS de TTL IP?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Um nome/tipo/classe e cache do recursor inicialmente vazio em cada execução. Instantes inteiros, consulta/resposta instantâneas, TTL inicia no instante da consulta; entrada é válida apenas antes da expiração. Sem cache de delegações: cada miss percorre raiz/TLD/autoridade no rastro. Cache de falhas SERVFAIL/timeout fixo em 5 s; sem backoff, tentativas com múltiplos servidores, serve-stale, DNSSEC, CNAME, AAAA, balanceamento, TTLs por RRset ou cache do stub. A RFC 9520 exige cache de falhas; o valor fixo e a resolução instantânea daqui não reproduzem sua política completa. Mudança opcional aos 30 s publica A novo, inclusive corrigindo resposta negativa/falha inicial. Sem consultas reais.</p>
+<p>Referência: <a href="https://datatracker.ietf.org/doc/html/rfc2308">RFC 2308</a>, <a href="https://datatracker.ietf.org/doc/html/rfc1034">RFC 1034</a> e <a href="https://datatracker.ietf.org/doc/html/rfc9520">RFC 9520</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Cache com TTL ainda válido pode manter IP anterior mesmo após a autoridade publicar o novo.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Positivo: em 0 consulta externa retorna .20 com TTL 60; em 20 cache .20/restante 40; em 60 novo miss retorna .21/60; em 61 cache .21/59. NXDOMAIN com negativo 30: em 0 guarda negativo; em 20 ainda negativo/restante 10; próxima consulta da lista em 60 encontra .21. Consulta adicional em 30 já poderia descobrir a correção.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>NXDOMAIN é inexistência e pode ser cacheado por TTL negativo; SERVFAIL é falha de resolução e fica em cache por 5 s neste modelo. Em 20 s, esse cache de falha já expirou e há nova tentativa externa; em 2 s, ainda seria reutilizado. A retenção não prova inexistência. Recursor indisponível impede consulta à hierarquia; timeout na autoridade ocorre após tentar o caminho externo.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>A. B supõe invalidação global automática; C confunde unidades e função dos dois TTLs; D ignora cache negativo de respostas autoritativas apropriadas.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Publicar TTL menor com antecedência suficiente para expirar entradas do TTL antigo, observar recursivos e manter serviço antigo compatível durante a transição. Reduzir TTL na autoridade não reescreve a expiração de cópias já armazenadas.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Autoridade publica dados da zona; recursor busca e mantém cache para clientes. NXDOMAIN: nome não existe; NODATA: nome sem aquele tipo; SERVFAIL: falha para resolver; timeout: sem resposta no prazo. Aqui expirado não é reutilizado. TTL DNS mede segundos de retenção, TTL IP limita encaminhamento/saltos.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../19-http-request-response/index.html">← Capítulo 19</a>
+<a href="../21-dhcp-atribuicao/index.html">Capítulo 21 →</a>
+</nav>
+</main>
+</body>
+</html>

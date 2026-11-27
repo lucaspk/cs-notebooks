@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Fila FCFS",()=>{const r=M.run({"tasks": "0:5,1:2,2:1"});assert.equal(r.time,8);assert.equal(r.metrics.C.wait,5);});

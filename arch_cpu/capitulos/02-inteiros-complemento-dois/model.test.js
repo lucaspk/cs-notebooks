@@ -1,0 +1,3 @@
+'use strict';
+const {test}=require('node:test');const A=require('node:assert/strict');const M=require('./model.js');
+test('inteiros: todos pares2..8bits contra BigInt.asIntN e faixa matemática',()=>{for(let w=2;w<=8;w++)for(let a=-(2**(w-1));a<2**(w-1);a++)for(let b=-(2**(w-1));b<2**(w-1);b++){const r=M.integers(a,b,w);A.equal(r.signed,Number(BigInt.asIntN(w,BigInt(a+b))));A.equal(r.overflow,a+b<-(2**(w-1))||a+b>=2**(w-1));A.equal(r.carry,Number(BigInt.asUintN(w,BigInt(a)))+Number(BigInt.asUintN(w,BigInt(b)))>=2**w);}A.equal(M.integers(7,1,4).carry,false);A.equal(M.integers(-1,1,4).overflow,false);});

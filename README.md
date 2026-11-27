@@ -10,7 +10,7 @@ Mais prática do que teoria. Pouquinho de teoria e muita prática e assim vou.
 
 Cada livro do repositório (por tema) segue o mesmo molde de capítulo descrito abaixo. O **README do livro** guarda o roteiro daquele assunto; este arquivo guarda o **molde pedagógico** comum e o **mapa de fundamentos**. Catálogo de livros, slugs e scaffolding: [LIVROS.md](LIVROS.md).
 
-**Livros hoje:** [prog_conc/](prog_conc/README.md) (29) · [comp_net/](comp_net/README.md) (8/31) · fase 0: [paradigms/](paradigms/) · [math_disc/](math_disc/) · [vv_eng/](vv_eng/). Progresso canônico: [WORKBOARD.md](WORKBOARD.md). Sumário: [index.html](index.html) — site **estático** (sem backend, sem build no deploy). Publicável em [GitHub Pages](#publicação-github-pages); links são todos **relativos** (`prog_conc/…`, `capitulos/…`). O preview de HTML **dentro do editor** costuma não navegar; use o navegador (arquivo local ou a URL publicada).
+**Livros hoje:** [prog_conc/](prog_conc/README.md) (29) · [comp_net/](comp_net/README.md) (31/31) · fase 0: [paradigms/](paradigms/) · [math_disc/](math_disc/) · [vv_eng/](vv_eng/). Progresso canônico: [WORKBOARD.md](WORKBOARD.md). Sumário: [index.html](index.html) — site **estático** (sem backend, sem build no deploy). Publicável em [GitHub Pages](#publicação-github-pages); links são todos **relativos** (`prog_conc/…`, `capitulos/…`). O preview de HTML **dentro do editor** costuma não navegar; use o navegador (arquivo local ou a URL publicada).
 
 **Novo livro / manutenção:** só o **agente** (ver [AGENTS.md](AGENTS.md) e quadro compartilhado [WORKBOARD.md](WORKBOARD.md)). Você abre `index.html` e estuda; gabarito no fim de cada capítulo (**Gabarito +**).
 
@@ -51,9 +51,9 @@ Base sólida como rocha: prática guiada por experimento, não enciclopédia. A 
 | **Estruturas de dados e algoritmos** | Escolher estrutura e complexidade; **grafos** (representação, busca, caminhos, árvores geradoras, ordenação topológica, fluxo intro); prever custo e trade-offs | [`dsa`](dsa/) (59/59 publicados; estruturas, ordenação e grafos concluídos) |
 | **Matemática discreta e lógica** | Lógica, conjuntos, relações, indução; grafos como objeto matemático (vocabulário) — algoritmos de grafo ficam em `dsa` | [`math_disc`](math_disc/) |
 | **Teoria da computação** | Saber o que é decidível; reduzir problemas; intuição P/NP sem dogma | `th_cs` (planejado) |
-| **Arquitetura de computadores** | Explicar CPU/pipeline, registradores, cache, RAM, HDD/SSD e hierarquia de memória/armazenamento; suporte à memória virtual e virtualização | `arch_cpu` (planejado) |
-| **Sistemas operacionais** | Processos/threads, escalonamento, gerenciamento de RAM, paginação/swap, arquivos, drivers/I/O, proteção, boot/loader, VMs e contêineres/Docker | `os_kern` (planejado) |
-| **Compiladores** | Seguir token → AST → IR; ligar erro de sintaxe a fase do compilador | `compilers` (planejado) |
+| **Arquitetura de computadores** | Explicar CPU/pipeline, registradores, cache, RAM, HDD/SSD e hierarquia de memória/armazenamento; suporte à memória virtual e virtualização | [`arch_cpu`](arch_cpu/) — Fase 2 concluída |
+| **Sistemas operacionais** | Processos/threads, escalonamento, gerenciamento de RAM, paginação/swap, arquivos, drivers/I/O, proteção, boot/loader, VMs e contêineres/Docker | [`os_kern`](os_kern/) — Fase 2 concluída |
+| **Compiladores** | Seguir token → AST → IR; ligar erro de sintaxe a fase do compilador | [`compilers`](compilers/) — Fase 2 concluída |
 | **Paradigmas de linguagens** | Escolher estilo (imperativo, FP, OO, concorrente) por expressividade e risco | [`paradigms`](paradigms/) |
 
 ### Sistemas, dados e rede
@@ -111,7 +111,7 @@ Não é trilha única obrigatória — é a sequência que **menos quebra workin
 | | 8b | `soft_eng` | `paradigms`, `vv_eng` | Design e mudança sustentável (contínuo) |
 | | 8c | `th_cs` | `math_disc`, `dsa` | Autômatos/NP ficam mais leves com indução e complexidade |
 
-**Já publicado / em andamento:** você pode seguir **`prog_conc`** e **`comp_net`** agora; quando bater em limite (threads, fila, isolamento), volte à fase 2–3 acima ou leve em paralelo os caps. de `os_kern` / `dsa` conforme a lacuna.
+**Fases 0–3 concluídas no escopo aprovado.** A Fase 2 reúne 83 capítulos de arquitetura, compiladores e SO, com [aceite integrado e evidências](LIVROS.md#fase-2-curricular--concluída-e-revisada). A [Fase 3 está concluída](LIVROS.md#fase-3-curricular--concluída): `prog_conc` 29/29 e `comp_net` 31/31, incluindo a extensão HTTP/3. Próxima fase curricular: bancos de dados (`db_sys`) e performance (`perf_eng`), ainda planejados.
 
 **Paralelos seguros (se a base da fase já estiver ok):**
 

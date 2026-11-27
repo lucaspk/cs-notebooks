@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "arch_cpu",
+  "slug": "08-isa-load-store",
+  "title": "ISA: registradores e load/store",
+  "labType": "table"
+}

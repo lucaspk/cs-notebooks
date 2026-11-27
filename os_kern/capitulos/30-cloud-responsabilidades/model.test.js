@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Quem administra qual camada?",()=>{const r=M.run({"service": "iaas"});assert.deepEqual(r.duties,['provedor','cliente','cliente','cliente','cliente']);});

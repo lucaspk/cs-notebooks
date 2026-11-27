@@ -1,0 +1,5 @@
+'use strict';
+const {test}=require('node:test');const A=require('node:assert/strict');const M=require('./model.js');
+function sequences(alphabet,max,fn,a=[]){fn(a);if(a.length===max)return;for(const v of alphabet)sequences(alphabet,max,fn,a.concat(v));}
+function cacheReference(a,line,sets,ways,policy){const bags=Array.from({length:sets},()=>[]);let hits=0;for(const address of a){const block=Math.floor(address/line),bag=bags[block%sets],at=bag.indexOf(block);if(at>=0){hits++;if(policy==='lru'){bag.splice(at,1);bag.push(block);}}else{if(bag.length===ways)bag.shift();bag.push(block);}}return hits;}
+test('cache: traces enumerados contra filas de blocos independentes; LRU/FIFO e índices',()=>{sequences([0,1,2,4],5,a=>{for(const policy of ['fifo','lru'])for(const [line,sets,ways]of[[1,1,2],[2,2,1],[1,2,2]]){const r=M.cache(a.join(','),line,sets,ways,policy);A.equal(r.hits,cacheReference(a,line,sets,ways,policy));A.equal(r.hits+r.misses,a.length);}});A.equal(M.cache('0,1,0,2,0',1,1,2,'lru').hits,2);A.equal(M.cache('0,1,0,2,0',1,1,2,'fifo').hits,1);A.equal(M.cache('0,1,4,0,8',4,2,1).hits,2);});

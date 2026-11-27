@@ -316,3 +316,14 @@ Concluídos os 24 capítulos: matemática discreta 9/9, V&V 7/7 e paradigmas 8/8
 - Persistência compartilhada nos 24; lógica matemática reutilizada via lib; apps novos usam componentes. Gabarito somente no collapse final.
 - Validação final: 138 testes Node, maintain-all e validação estática dos 24 capítulos verdes. Nenhum teste real de navegador.
 Limites conscientes: banco, threads e checagem estática real não são executados; ranking de paradigma e custos de testes são heurísticos didáticos. Testes de propriedades usam casos escolhidos, sem gerador automático. Esses limites constam nas páginas e no WORKBOARD.
+
+
+## Aplicação do padrão em Redes — fechamento 2026-11-27
+
+- [x] Roteiro curricular de `comp_net` concluído: 31/31 capítulos, distinto das fases técnicas de infraestrutura deste plano.
+- [x] Capítulos 26–31 usam biblioteca pura `lib/operations.js`, componentes compartilhados e gabaritos sincronizados; modelos e apps compatíveis com scripts clássicos.
+- [x] Corrigidos quatro IDs de controles dos capítulos 11/12/20/23 que violavam o contrato do componente; regressão valida os campos dos 23 labs por componentes com a implementação real em Node/VM.
+- [x] Gabaritos legados 01–08 reposicionados após limites; todos os 31 únicos e fechados, sem reescrever critérios.
+- [x] Fechamento: 100 testes de Redes/infra, 541 testes e 25 suítes na regressão dos nove livros; maintain-all e manutenção idempotente verdes.
+
+Testes reais de navegador continuam excluídos por preferência do usuário; publicação/commit/push não executados. Próxima fase curricular é dados/performance, registrada em LIVROS.md e WORKBOARD.md.

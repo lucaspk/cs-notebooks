@@ -63,7 +63,7 @@ Visão operacional (também em [README.md § Ordem sugerida](README.md#ordem-sug
 6. **Fase 5:** `dist_sys` → `dist_res` + `dist_cons` + `dist_ops` (ou um livro só no início)  
 7. **Fase 6:** `sec_eng`, `soft_eng` (contínuo), `th_cs`
 
-**Estado do repositório:** fases 3–4 parcialmente cobertas por **`prog_conc`** (publicado) e **`comp_net`** (em progresso). Se algo “não encaixa”, consulte a fase acima em vez de pular capítulos dentro do livro.
+**Estado do repositório:** Fases 0–3 curriculares concluídas no escopo aprovado. A Fase 3 reúne **`prog_conc`** (29/29) e **`comp_net`** (31/31), incluindo extensão HTTP/3, com [aceite abaixo](#fase-3-curricular--concluída). As fases posteriores permanecem planejadas. Consulte as dependências acima ao escolher a sequência.
 
 ```mermaid
 flowchart TB
@@ -179,6 +179,71 @@ Fechamento: problemas mistos sem rótulo e condução de uma resolução de entr
 
 Estrutura de `dsa` criada em 2026-11-26: [README](dsa/README.md) e [roteiro canônico de 59 capítulos](dsa/capitulos/MAPEAMENTO.md). As quatro ondas e o aceite da Fase 1 curricular estão concluídos: 59/59 publicados e revisados, incluindo núcleo de grafos, 17 grupos de coding patterns, problemas mistos e resolução de entrevista. Evidências e limites em [dsa/README.md](dsa/README.md#aceite-curricular--2026-11-26). Não confundir com as fases técnicas de infraestrutura do `plan.md`, já entregues.
 
+## Fase 2 curricular — concluída e revisada
+
+**83/83 capítulos publicados e revisados em 2026-11-26:** `arch_cpu` (30/30), `compilers` (22/22) e `os_kern` (31/31), produzidos em paralelo por três agentes e integrados pelo revisor central. Os roteiros canônicos registram os slugs, dependências e experimentos: [arch_cpu](arch_cpu/capitulos/MAPEAMENTO.md), [compilers](compilers/capitulos/MAPEAMENTO.md) e [os_kern](os_kern/capitulos/MAPEAMENTO.md). A ordem de estudo continua arquitetura → compiladores (flexível entre estes dois) → SO, mesmo com autoria simultânea.
+
+O revisor central revisou os capítulos ouro, conceitos, exemplos, modelos e entregas seguintes, exigindo correções antes da aprovação. O aceite aplicado ao conjunto exige:
+
+- Cobertura dos blocos obrigatórios abaixo, com ligação explícita entre mecanismos de hardware, tradução do código e políticas do SO.
+- Conceitos e exemplo antes da previsão, laboratório específico com entradas manipuláveis, evidência de execução, comparação, alternativas plausíveis e gabarito completo por capítulo.
+- Modelos com contratos e limites, casos adversos e referências independentes quando aplicáveis; testes Node e carregamento como scripts clássicos sem dependência de Node no navegador.
+- Publicação estática coerente: navegação, recursos locais, sumários, catálogo e um único gabarito fechado ao fim de cada capítulo.
+- Registro das evidências e dos limites em cada README e no WORKBOARD. Roteiro ou contagem de páginas isolados não concluem a fase.
+
+Testes reais de navegador e chamadas pagas de geração ficam excluídos por preferência do usuário. Simulações de CPU, compilação, SO e Docker devem declarar o que executam e suas limitações; não equivalem a execução de hardware, kernel ou contêiner reais.
+
+### Evidências do aceite integrado — 2026-11-26
+
+| Verificação | Resultado |
+| --- | --- |
+| Cobertura | 30 + 22 + 31 capítulos, com todos os slugs do roteiro publicados; nenhum capítulo obrigatório apenas planejado. |
+| Autoria e revisão | Três autores em pastas exclusivas; revisor central corrigiu execução, publicação, questões e conceitos, incluindo pipeline, journal parcial e durabilidade versus recriação. |
+| Suíte integrada | **475 testes Node, 25 suítes, zero falhas**, em 216 arquivos dos nove livros, infraestrutura e referência do template. |
+| Labs em scripts clássicos | 83 apps carregados em VM sem require no browser; auditoria adicional realizou 420 avaliações de defaults e variações de controles, sem falhas pendentes. |
+| Publicação | 83 gabaritos únicos, fechados e após limites; navegação entre vizinhos, recursos locais, metadados e exemplos antes das previsões conferidos. |
+| Manutenção | maintain-all nos nove livros passou sem reescrever gabaritos; manutenção dos três novos livros idempotente e diff sem erros de whitespace. |
+
+Comando reproduzível da suíte integrada, executado pelo agente:
+
+```sh
+node --test _tools/*.test.mjs _shared/*.cjs _template-livro/lab-examples/model.test.cjs \
+  comp_net/lib/*.test.js comp_net/capitulos/*/model.test.js \
+  prog_conc/capitulos/*/model.test.js paradigms/capitulos/*/model.test.js \
+  math_disc/lib/*.test.js math_disc/capitulos/*/model.test.js \
+  vv_eng/lib/*.test.js vv_eng/capitulos/*/model.test.js \
+  dsa/lib/*.test.js dsa/capitulos/*/model.test.js \
+  arch_cpu/lib/*.test.js arch_cpu/capitulos/*/model.test.js \
+  compilers/lib/*.test.js compilers/capitulos/*/model.test.js \
+  os_kern/lib/*.test.js os_kern/capitulos/*/model.test.js
+```
+
+Detalhes de autoria e limites: [Arquitetura](arch_cpu/README.md), [Compiladores](compilers/README.md) e [Sistemas operacionais](os_kern/README.md). O aceite é curricular e estático/Node: não inclui inspeção visual nem execução real de hardware, compilador nativo, kernel, Docker, navegador ou nuvem. Em compiladores, a linguagem restrita e os modelos separados de funções/ABI/linking estão explicitados; os cadernos não compartilham um formato binário executável.
+
+### Conexões entre os três cadernos
+
+Os modelos são independentes e didáticos; os livros não compartilham uma ISA, ABI ou formato de executável real. A sequência abaixo conecta os conceitos, sem pressupor que a saída de um laboratório seja entrada binária do seguinte.
+
+| Mecanismo / artefato | Tradução / administração |
+| --- | --- |
+| [Chamadas e pilha em arquitetura](arch_cpu/capitulos/10-chamadas-pilha/index.html) | [Frames de funções](compilers/capitulos/08-funcoes-chamadas/index.html) e [convenção de chamada](compilers/capitulos/17-convencao-chamada/index.html) explicam responsabilidades do código. |
+| [Objetos](compilers/capitulos/18-objetos-simbolos/index.html), [relocação](compilers/capitulos/19-relocacao-linking/index.html) e [linking dinâmico](compilers/capitulos/20-linking-dinamico-loader/index.html) | [Loader de SO](os_kern/capitulos/18-loader-bibliotecas/index.html) prepara mapeamentos e entrada do processo. |
+| [MMU](arch_cpu/capitulos/23-mmu-paginas-protecao/index.html) e [TLB](arch_cpu/capitulos/24-tlb-falta-pagina/index.html) | [Paginação](os_kern/capitulos/08-paginacao-espacos/index.html), [substituição](os_kern/capitulos/09-substituicao-paginas/index.html) e [swap](os_kern/capitulos/10-swap-pressao/index.html) distinguem tradução, residência e política. |
+| [Cache de CPU](arch_cpu/capitulos/16-cache-mapeamento-localidade/index.html), [HDD](arch_cpu/capitulos/19-hdd-busca-rotacao/index.html) e [SSD](arch_cpu/capitulos/20-ssd-paginas-blocos/index.html) | [Cache de páginas](os_kern/capitulos/13-cache-paginas/index.html) e [durabilidade](os_kern/capitulos/15-escrita-durabilidade/index.html) separam cópias em RAM, I/O e persistência. |
+| [Interrupções e DMA](arch_cpu/capitulos/22-polling-interrupcoes-dma/index.html) | [Drivers e bloqueio de tarefas](os_kern/capitulos/14-drivers-interrupcoes-dma/index.html) conectam conclusão do dispositivo à tarefa pronta. |
+| [Reset, firmware e boot](arch_cpu/capitulos/26-boot-firmware/index.html) | [Boot e serviços de SO](os_kern/capitulos/19-boot-servicos/index.html) distinguem máquina inicializada de aplicação pronta. |
+| [Tradução aninhada e virtualização](arch_cpu/capitulos/30-virtualizacao-traducao-aninhada/index.html) | [VMs e hipervisores](os_kern/capitulos/20-vms-hipervisores/index.html), [namespaces](os_kern/capitulos/22-namespaces-container/index.html) e [limites de recursos](os_kern/capitulos/23-cgroups-limites/index.html) distinguem mecanismos e fronteiras. |
+
+## Fase 3 curricular — concluída
+
+Em 2026-11-27, **60/60 capítulos publicados no escopo aprovado**: concorrência `prog_conc` 29/29 e redes `comp_net` 31/31, incluindo extensões previstas. Redes conclui fundamentos de enlace/IP/transporte, HTTP/DNS, DHCP/NAT/firewall, TLS/IPv6, Wi-Fi/STP, CDN, falhas/retry e design com rede de contêineres. HTTP/3/QUIC encerra o livro como extensão opcional. [Aceite e limites de Redes](comp_net/README.md#aceite-curricular--livro-concluído).
+
+A validação de fechamento passou com **541 testes Node, 25 suítes, zero falhas**, cobrindo os nove livros e a infraestrutura; o recorte Redes + infraestrutura contém **100 testes (89 do livro)**. Os 23 labs de Redes que usam componentes foram avaliados como scripts clássicos em VM com campos aceitos pelo componente real; quatro IDs de controles incompatíveis foram corrigidos com adaptadores que preservam chamadas anteriores dos modelos. Os 31 gabaritos de Redes são únicos, fechados e posteriores aos limites; navegação, recursos, metadados e manutenção idempotente conferidos. maintain-all passou nos nove livros sem reescrever gabaritos. Sem navegador ou rede reais, conforme preferência do usuário.
+
+Modelos permanecem didáticos: não executam switches, rádio, Docker ou QUIC reais; timers, filas e políticas simplificadas têm contratos nas páginas. A conclusão se refere ao roteiro curricular aprovado e à verificação automatizada disponível, sem afirmar inspeção visual ou operação real. Não há capítulos de Redes apenas planejados.
+
+Próxima fase: **Fase 4 — `db_sys` → `perf_eng`**. Primeiro detalhar roteiro e critérios de bancos (modelo relacional, consultas/SQL, índices/planos, isolamento e WAL/recuperação), criar livro e capítulo ouro; depois performance usa a base de redes, arquitetura e dados. Esses livros ainda não foram criados. Sistemas distribuídos, cloud completo e orquestração seguem na Fase 5.
+
 ## Livros no repositório
 
 | Fase | Slug | Título (UI) | Status |
@@ -187,12 +252,15 @@ Estrutura de `dsa` criada em 2026-11-26: [README](dsa/README.md) e [roteiro can�
 | 0b | `math_disc` | Matemática discreta | **9 capítulos** publicados |
 | 1 | `dsa` | Estruturas de dados e algoritmos | **59/59** capítulos publicados; estruturas, ordenação e grafos concluídos |
 | 0c | `paradigms` | Paradigmas de linguagens | **8 capítulos** publicados |
-| 3 | `prog_conc` | Programação concorrente | **29 capítulos** publicados |
-| 3 | `comp_net` | Redes de computadores | **8 capítulos** publicados; roteiro 31 |
+| 2a | `arch_cpu` | Arquitetura de computadores | **30/30** capítulos publicados e revisados |
+| 2b | `compilers` | Compiladores | **22/22** capítulos publicados e revisados |
+| 2c | `os_kern` | Sistemas operacionais | **31/31** capítulos publicados e revisados |
+| 3 | `prog_conc` | Programação concorrente | **29/29** capítulos publicados |
+| 3 | `comp_net` | Redes de computadores | **31/31** capítulos publicados; roteiro concluído |
 
-## Roadmap de livros (planejados)
+## Escopos dos livros publicados e planejados
 
-Cada linha = um livro interativo futuro. Tópicos entre parênteses viram **caps.** ou blocos no README do livro — não precisam ser livros separados no início.
+Cada linha descreve o escopo de um caderno, publicado ou futuro. Tópicos entre parênteses viram capítulos ou blocos no README do livro; o status de publicação aparece na tabela anterior e no WORKBOARD.
 
 | Slug proposto | Foco do caderno | Tópicos centrais (não exaustivo) |
 | --- | --- | --- |
@@ -217,7 +285,7 @@ Livros `dist_*` podem fundir-se num único `dist_sys` grosso e só depois fatiar
 
 ## Fase 2 — memória, armazenamento e dispositivos
 
-Cobertura obrigatória do roteiro futuro. `arch_cpu` apresenta os componentes e mecanismos; `os_kern` retoma essa base para explicar sua administração pelo sistema operacional. Os livros ainda estão planejados; os blocos abaixo deverão ser desdobrados em slugs no MAPEAMENTO antes da autoria.
+Cobertura curricular obrigatória, implementada e revisada. `arch_cpu` apresenta os componentes e mecanismos; `os_kern` retoma essa base para explicar sua administração pelo sistema operacional. Os três livros foram implementados em paralelo; os blocos abaixo orientaram os roteiros canônicos e o aceite integrado registrado acima.
 
 | Ordem em `arch_cpu` | Bloco | Experimento / evidência esperada |
 | --- | --- | --- |
@@ -241,7 +309,7 @@ Critério de cobertura: RAM, HDD e SSD devem aparecer explicitamente nos capítu
 
 ## Fase 2 — fundamentos de execução a explicitar
 
-Complemento obrigatório ao bloco de memória e dispositivos. Ainda é planejamento; os capítulos e slugs serão definidos ao criar cada livro.
+Complemento obrigatório ao bloco de memória e dispositivos. Os roteiros de `arch_cpu`, `compilers` e `os_kern` desdobram estes requisitos; todos os capítulos obrigatórios estão publicados e revisados.
 
 | Ordem de dependência | Livro responsável | Cobertura / experimento esperado |
 | --- | --- | --- |
@@ -264,7 +332,7 @@ A base pertence à Fase 2; uso de contêineres em uma máquina não depende de c
 | `os_kern` — Fase 2 | VMs, host/convidado, hipervisores tipo 1/2, vCPU, memória e dispositivos virtuais; introdução a snapshots e limites de isolamento. | Mostrar dois kernels convidados e recursos compartilhados do host; distinguir snapshot, backup e persistência da aplicação. |
 | `os_kern` — Fase 2 | Contêineres Linux: processos, namespaces, cgroups, capabilities e filtros de syscalls (seccomp); comparar VM e contêiner. | Variar visibilidade de processos e limites de CPU/memória em modelo; mostrar compartilhamento do kernel e distinguir isolamento, limitação de recursos e fronteira de segurança. |
 | `os_kern` — Fase 2, após processos/arquivos/rede básica | Docker: imagem versus contêiner, camadas e camada gravável, build/Dockerfile, registry, volumes/bind mounts, variáveis de ambiente, processo principal, sinais e encerramento. Compose para composição local. | Rastrear build → imagem → instância; recriar instância e comparar dados na camada gravável e volume; distinguir término, reinício e recriação. Exemplos estáticos/simulados devem declarar que não executam Docker no navegador. |
-| `comp_net` — Fase 3, após IP/roteamento/portas | Rede de contêineres: namespaces de rede, interfaces virtuais, bridge, NAT, DNS e publicação de portas. | Rastrear cliente → porta publicada → processo no contêiner; distinguir porta interna, porta do host e endereço de loopback em cada namespace. |
+| `comp_net` — Fase 3, após IP/roteamento/portas | Rede de contêineres: namespaces de rede, interfaces virtuais, bridge, NAT, DNS e publicação de portas — [design integrado no cap. 30](comp_net/capitulos/30-design-rede-minimo/index.html). | Rastrear cliente → porta publicada → processo no contêiner; distinguir porta interna, porta do host e endereço de loopback em cada namespace. |
 | `dist_ops` — Fase 5 | Deploy de imagens, configuração/segredos, health checks, limites, logs, versões/rollback e orquestração; Kubernetes como estudo de caso com pods, serviços, scheduling e rollouts. | Comparar falha de processo, contêiner e nó; observar reposição e atualização sob hipóteses explícitas. Distinguir composição local de agendamento em cluster e armazenamento local de persistência distribuída. |
 | `sec_eng` — Fase 6, com princípios antecipados em SO | Menor privilégio, execução sem root, riscos de mounts/socket do runtime, procedência de imagens e isolamento de workloads. | Analisar permissões e fronteiras de confiança; explicar por que contêiner não garante segurança absoluta. |
 

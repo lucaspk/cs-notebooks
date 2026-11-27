@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Cache de páginas, não cache da CPU",()=>{const r=M.run({"events": "R0,R0,W1,R1,F1", "device": "hdd"});assert.equal(r.reads,1);assert.equal(r.writes,1);assert.equal(r.cost,20);assert.deepEqual(r.dirty,[]);});

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDN: proximidade, frescor e revalidação · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/operations.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="28-cdn-cache-proximidade" data-practice-mc="mc-ch28">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 28</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../27-loop-l2-stp/index.html">← Capítulo 27</a>
+<a href="../29-falhas-parciais-retry/index.html">Capítulo 29 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 28</p>
+<h1>CDN: proximidade, frescor e revalidação</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Prever latência e versão entregue em cache hit, miss e revalidação, separando proximidade de frescor.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Uma CDN perto do cliente elimina todas as consultas ao servidor de origem? Uma cópia rápida é necessariamente a mais recente?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>Uma CDN pode servir um objeto a partir de uma borda próxima, mantendo a origem como fonte do conteúdo. HIT usa uma cópia armazenada fresca; MISS busca o corpo na origem; uma cópia vencida pode ser revalidada usando um identificador de versão, aqui um ETag. Se não mudou, a origem responde 304 e a borda reutiliza o corpo; se mudou, responde 200 com corpo novo. max-age define frescor em segundos no cenário. Respostas private não são guardadas neste cache compartilhado; no-store impede armazenamento. O lab trata um único objeto público ou uma resposta fora do cache da borda, sem cache privado do navegador.</p>
+<p>Com borda 20 ms, origem 100 ms, processamento 10 ms e corpo de 100000 bytes a 10 Mbit/s, cada trecho de corpo custa 80 ms. MISS serial custa 20+100+10+80+80=290 ms. HIT custa 20+80=100 ms. Revalidação 304 custa 20+100+10+80=210 ms, pois ainda consulta a origem e envia o corpo guardado ao cliente. Consulta em 0 guarda v1 com frescor até 60; em 20 usa v1. Mesmo que a origem mude em 30, a borda pode usar v1 até expirar. Consulta em 60 revalida: recebe 200/v2 se mudou, ou 304/v1 se não mudou.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Preveja HIT/MISS/revalidação, versão e custo nas consultas 0 20 60 61, com e sem mudança aos 30. Quantas consultas à origem ocorrem?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Mantenha a lista e escolha private ou no-store. Por que a borda não reutiliza corpo nesses caminhos? Depois reduza apenas RTT da borda: isso elimina a ida à origem numa revalidação?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>A origem mudou em 30 s, mas a cópia guardada em 0 continua fresca até 60 s. Uma consulta em 40 pode:</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch28" value="a"> Receber v1 da borda sem ida à origem, conforme a política de frescor do modelo.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch28" value="b"> Obrigar invalidação instantânea de todas as bordas porque o arquivo mudou.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch28" value="c"> Receber v2 apenas porque o RTT até a borda é menor.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch28" value="d"> Reutilizar livremente no cache compartilhado qualquer resposta marcada private.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Você publica arquivos versionados e uma resposta de perfil de usuário. Proponha políticas distintas e explique o custo de frescor longo, URL com versão, revalidação e prevenção de compartilhamento indevido.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Diferencie frescor, invalidação, validação de versão e proximidade. Um 304 evita quais transferências aqui? O que private e no-store mudam neste lab?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Um objeto/variante e cache da borda vazio por execução; consulta e preenchimento são logicamente instantâneos no instante fornecido, enquanto custo é uma estimativa separada. Sem sobreposição de requisições, idade de trânsito, Age, Vary, credenciais, s-maxage, invalidação/purge, stale-while-revalidate ou cache do navegador. Todos os corpos são 100000 bytes e o modelo serializa recebimento e reenvio a 10 Mbit/s; CDNs reais podem fazer streaming. private e no-store ambos causam bypass da borda aqui, mas não têm a mesma semântica para caches privados. TTL zero guarda cópia já vencida e exige validação em toda consulta. ETag abstraído por v1/v2; sem rede real.</p>
+<p>Referências: <a href="https://datatracker.ietf.org/doc/html/rfc9111">RFC 9111</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Miss e revalidação podem consultar origem. A cópia pode continuar fresca pela política durante algum tempo após atualização; proximidade e atualidade são dimensões diferentes.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Sem mudança: 0 MISS/v1/290, 20 HIT/v1/100, 60 revalidação 304/v1/210, 61 HIT/v1/100. Com mudança: 0 e 20 iguais; 60 recebe 200/v2/290 e 61 HIT/v2/100. Nos dois casos há duas consultas à origem.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>private/no-store não permitem armazenamento neste cache compartilhado, portanto quatro consultas à origem e 290 ms cada nos defaults. private ainda pode permitir cache privado; no-store proíbe armazenar. Reduzir RTT até borda reduz componente local, sem retirar a verificação da versão na origem.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>A. B supõe invalidação global automática; C confunde distância com atualização da cópia; D viola restrição de armazenamento compartilhado de private.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Arquivos imutáveis com URL versionada podem usar frescor longo, desde que referências apontem à nova versão e versão antiga continue disponível durante transição. Perfil exige política cuidadosa, por exemplo private/no-store conforme sensibilidade e necessidade. TTL longo reduz consultas mas prolonga cópias antigas sem invalidação; revalidação paga origem, podendo evitar transferência do corpo entre origem e borda.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Frescor é permissão temporal de reutilização; invalidação remove cópia antes do prazo; revalidação consulta condição de versão; proximidade reduz caminho. 304 evita corpo origem→borda, sem evitar consulta nem envio borda→cliente. private/no-store fazem bypass da borda; o lab não representa cache privado.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../27-loop-l2-stp/index.html">← Capítulo 27</a>
+<a href="../29-falhas-parciais-retry/index.html">Capítulo 29 →</a>
+</nav>
+</main>
+</body>
+</html>

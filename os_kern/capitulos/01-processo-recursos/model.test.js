@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Quem observa a escrita?",()=>{const r=M.run({"mode": "fork", "writes": 2});assert.equal(r.parent,7);assert.equal(r.child,9);assert.equal(r.offset,2);});

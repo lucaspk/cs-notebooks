@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UDP, portas e demultiplexação · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/routing.js" defer>
+</script>
+<script src="../../lib/transport.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="13-udp-portas-demux" data-practice-mc="mc-ch13">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 13</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../12-icmp-diagnostico/index.html">← Capítulo 12</a>
+<a href="../14-tcp-handshake-estados/index.html">Capítulo 14 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 13</p>
+<h1>UDP, portas e demultiplexação</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Determinar qual socket recebe cada datagrama e separar entrega por porta de garantias de ordem e confiabilidade.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se dois programas em máquinas diferentes usam a porta 9000, isso cria necessariamente um conflito? Que endereço também importa?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>UDP envia datagramas: mensagens com limites preservados e cabeçalho com portas de origem e destino. IP escolhe a máquina; uma porta identifica um ponto de entrega do transporte nessa máquina. Um socket é o ponto local usado pela aplicação para enviar ou receber. Demultiplexar é selecionar o socket receptor. Neste modelo todos os sockets são UDP não conectados, vinculados a um IP local e uma porta, sem compartilhamento de vínculo. Assim o par IP de destino + porta de destino basta para selecionar entre eles; não é regra universal para todo tipo de socket.</p>
+<p>Tabela fixa: 192.0.2.20:9000 → Telemetria A; 192.0.2.20:9001 → Métricas A; 192.0.2.21:9000 → Telemetria B. A origem é 10.0.0.10:40000. Enviamos amostra-1, amostra-2 e amostra-3, nessa ordem, para 192.0.2.20:9000. Se a rede entrega 3, 2, 1, Telemetria A recebe três mensagens separadas nessa ordem. UDP não reorganiza os dados nem confirma sua entrega. Um número no conteúdo pode ajudar a aplicação a detectar lacunas ou duplicatas; ele não acrescenta confiabilidade ao UDP sozinho.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Preveja o receptor ao mudar só a porta de 9000 para 9001 em 192.0.2.20. Depois volte a 9000 e escolha ordem invertida com perda do datagrama 2: quais mensagens a aplicação recebe?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare 192.0.2.20:9000 e 192.0.2.21:9000. Depois mantenha o primeiro destino e escolha duplicação. UDP remove o datagrama 2 repetido? Por fim use porta 9002: chegar ao host equivale a entregar a uma aplicação?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>A rede entrega os datagramas 3 e 1 a um socket UDP, enquanto o 2 foi perdido. Sem lógica adicional na aplicação, o que acontece?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch13" value="a"> UDP aguarda o 2 antes de liberar o 3.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch13" value="b"> UDP pede retransmissão do 2 e elimina toda duplicata.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch13" value="c"> UDP concatena as mensagens e entrega apenas depois de fechar uma conexão.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch13" value="d"> A aplicação pode receber 3 e 1 separadamente, nessa ordem, sem recuperação automática do 2.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Um coletor precisa ignorar amostras repetidas e detectar lacunas por emissor. Proponha campos e estado mínimos na aplicação. Distingua detectar perda de recuperar dados e explique por que trocar só a porta não resolve isso.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Que campos selecionam o receptor neste modelo? Porta de origem 40000 é a porta do servidor? UDP oferece entrega, ordem ou ausência de duplicatas garantidas? O que ocorre sem socket correspondente?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Três mensagens pequenas, IPv4, origem fixa e agenda determinística de entregas. A perda selecionada remove todas as cópias daquele identificador antes da entrega; a duplicação é um comportamento da rede simulada. IP e porta válidos sem socket não entregam dados à aplicação. Sem checksum, fragmentação, filas de recepção, sockets conectados, wildcard/reuseport, multicast, NAT, resposta ICMP ou protocolo de aplicação confiável. Porta de destino limitada a 1–65535; porta zero e origem opcional não são exploradas.</p>
+<p>Referência primária: <a href="https://datatracker.ietf.org/doc/html/rfc768">RFC 768</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. A porta pertence ao contexto de endereço local e protocolo; IPs diferentes podem usar o mesmo número. O modelo não representa dois sockets concorrendo pelo mesmo vínculo.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Trocar só 9000 por 9001 seleciona Métricas A. Com 9000, ordem 3,2,1 e perda de 2, Telemetria A recebe amostra-3 e amostra-1, como datagramas separados.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>IPs diferentes selecionam Telemetria A ou B mesmo com porta 9000. Agenda duplicada entrega 2,1,2,3; as duas cópias de 2 chegam. Porta 9002 não encontra socket: host alcançado não significa aplicação receptora.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>D. A transfere para UDP ordenação que ele não garante; B inventa retransmissão e deduplicação; C confunde datagramas com fluxo de bytes orientado a conexão.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Identificador de emissor, número de sequência e, se necessário, época de reinício; guardar janela/conjunto recente e lacunas por emissor. Detectar não recupera: exigir retenção e retransmissão/ACK ou outra política se o requisito pedir recuperação. Tratar reordenação antes de declarar perda definitiva; uma nova porta só muda o destino.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>IP local de destino e porta UDP, nas hipóteses declaradas. 40000 identifica o ponto de origem; servidor recebe em 9000 ou 9001. As três garantias não existem no UDP básico. Sem socket, nenhum dado chega à aplicação; diagnóstico ICMP não é garantido nem simulado.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../12-icmp-diagnostico/index.html">← Capítulo 12</a>
+<a href="../14-tcp-handshake-estados/index.html">Capítulo 14 →</a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Artefato, cache e referência",()=>{const r=M.run({"changed": "source", "retag": true, "pinned": false});assert.equal(r.rebuilt,2);assert.equal(r.resolved,'sha256:'+'b'.repeat(64));});

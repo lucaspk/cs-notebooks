@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Menor privilégio em camadas",()=>{const r=M.run({"op": "raw", "root": false, "cap": false, "filter": true, "resource": true});assert.equal(r.allowed,false);});

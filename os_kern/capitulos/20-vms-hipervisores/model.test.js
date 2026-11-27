@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Qual kernel falhou?",()=>{const r=M.run({"mode": "type1", "failure": "guest-a"});assert.equal(r.a,false);assert.equal(r.b,true);});

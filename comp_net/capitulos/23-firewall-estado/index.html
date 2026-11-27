@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firewall: regras e estado de tráfego · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/edge.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="23-firewall-estado" data-practice-mc="mc-ch23">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 23</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../22-nat-tabela-conexao/index.html">← Capítulo 22</a>
+<a href="../24-tls-confidencialidade/index.html">Capítulo 24 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 23</p>
+<h1>Firewall: regras e estado de tráfego</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Prever decisões de um firewall com estado e distinguir correspondência de tráfego de autenticação de aplicação.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Se a política bloqueia entradas novas, respostas a uma solicitação de dentro também precisam ser bloqueadas? Como o equipamento poderia distinguir os casos?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>Um firewall aplica uma política a pacotes. A tupla usada aqui contém protocolo, IP e porta de origem, IP e porta de destino. Rastreamento de conexões (conntrack) mantém informação temporária sobre tráfego permitido; UDP não tem handshake, mas pode ser acompanhado por tuplas e timers. A política do lab permite saída UDP configurável, permite entrada que corresponda à tupla reversa ainda ativa e nega demais entradas, exceto uma regra opcional para UDP/8080. Não há NAT neste laboratório: os endereços permanecem iguais. ACCEPT e DROP significam permitir e descartar.</p>
+<p>Uma saída UDP de 192.0.2.10:5000 para 203.0.113.8:443, permitida em 0, cria estado por 30 s. Uma entrada de 203.0.113.8:443 para .10:5000 aos 10 corresponde à tupla reversa e passa. Entrada de 203.0.113.9:443 não corresponde. Aos 30 s o estado expira antes da comparação. Uma entrada para .10:8080 não é resposta dessa saída: só passa pela regra explícita opcional. Um pacote que passa não ganhou identidade de usuário nem prova de conteúdo seguro.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Preveja o retorno padrão em 10 s, a entrada antecipada para 5000 e o retorno em 30 s. Depois troque apenas o IP remoto do retorno: o estado existente basta?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Negue saída e habilite entrada UDP/8080. Compare a decisão para a porta 5000 com a porta 8080. Depois habilite saída sem regra 8080: por que a regra de retorno não abre todas as portas?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Há estado ativo para UDP .10:5000 ↔ 203.0.113.8:443. Uma entrada de 203.0.113.9:443 para .10:5000 deve:</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch23" value="a"> Ser descartada neste modelo por não corresponder à tupla reversa nem a outra regra.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch23" value="b"> Passar porque qualquer IP pode usar uma porta com estado.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch23" value="c"> Passar porque UDP autentica o servidor no cabeçalho.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch23" value="d"> Criar automaticamente uma regra permanente para toda a rede.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Uma aplicação precisa receber solicitações novas em UDP/8080. Descreva uma exceção mínima, limites de origem quando conhecidos e autenticação na aplicação. Que evidência registraria para distinguir bloqueio de falha do serviço?</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Diferencie resposta correspondente, entrada nova, estado expirado e regra explícita. Por que aceitar um pacote não prova identidade? Firewall implica NAT?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Um fluxo UDP e uma entrada de serviço, com política fixa e timeout didático de 30 s; não é um valor universal de conntrack. Sem atualização de timer por respostas, reordenação, RELATED, ICMP, fragmentos, TCP/flags, múltiplas cadeias ou sintaxe de sistemas reais. A ordem conceitual é correspondência de estado, exceção 8080, política padrão; 8080 nunca coincide com a porta local 5000. Uma origem falsificada com a tupla correta não é detectada pelo modelo. ACCEPT não garante entrega posterior, serviço saudável, autenticação ou autorização.</p>
+<p>Referências: <a href="https://wiki.nftables.org/wiki-nftables/index.php/Connection_Tracking_System">Netfilter: connection tracking</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não necessariamente. O firewall pode aceitar a tupla reversa de uma saída permitida enquanto seu estado estiver ativo, mantendo bloqueio de outras entradas.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Padrão: retorno aos 10 passa. Entrada antecipada para 5000 é descartada sem estado. Aos 30 o estado expira e o retorno é descartado. Outro IP remoto não corresponde e também é descartado, mesmo aos 10.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Saída negada não cria estado; entrada 5000 é descartada, mas 8080 passa pela exceção. Saída permitida cria apenas a tupla específica; retorno correspondente passa, enquanto 8080 continua bloqueada sem regra própria.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>A. B ignora os campos remotos da tupla; C confunde protocolo de datagramas com autenticação criptográfica; D inventa regra permanente e abrangente.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Permitir protocolo/porta e destinos internos exatos; restringir origens quando houver requisito, mantendo política padrão. Autenticar e autorizar requisições na aplicação, idealmente com proteção criptográfica apropriada. Observar decisão e tupla no firewall, presença do pacote no destino e estado do serviço, sem concluir causa só por timeout.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Resposta corresponde à tupla reversa ativa; entrada nova precisa de regra; estado expirado deixa de autorizar; exceção permite o serviço independentemente de saída anterior. Tupla não é credencial nem valida conteúdo. Firewall pode funcionar sem NAT, inclusive em IPv6.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../22-nat-tabela-conexao/index.html">← Capítulo 22</a>
+<a href="../24-tls-confidencialidade/index.html">Capítulo 24 →</a>
+</nav>
+</main>
+</body>
+</html>

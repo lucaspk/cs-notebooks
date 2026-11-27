@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Persistência tem dono",()=>{const r=M.run({"type": "volume", "readonly": false, "value": 9, "action": "recreate"});assert.equal(r.written,true);assert.equal(r.value,9);});

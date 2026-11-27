@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Quem vê qual PID?",()=>{const r=M.run({"viewer": "A", "shared": false});assert.deepEqual(r.pids,[1,2]);});

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wi-Fi: tempo no ar e espera compartilhada · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/operations.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="26-wifi-meio-compartilhado" data-practice-mc="mc-ch26">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 26</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../25-ipv6-essencial/index.html">← Capítulo 25</a>
+<a href="../27-loop-l2-stp/index.html">Capítulo 27 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 26</p>
+<h1>Wi-Fi: tempo no ar e espera compartilhada</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Relacionar duração das transmissões e ocupação do canal à espera de outros clientes no mesmo meio.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Uma estação que demora mais para transmitir um quadro do mesmo tamanho pode aumentar a espera dos demais clientes?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>Airtime é o tempo de uso do canal de rádio. Em um canal compartilhado, uma transmissão ocupa oportunidades que outros clientes também precisam. Quadros de mesmo tamanho podem consumir durações diferentes conforme as condições e a taxa física. Acesso ao meio, mensagens de controle e espera também custam tempo. Wi-Fi usa mecanismos de contenção para disputar o canal; o lab substitui a disputa por uma ordem determinística E1, E2, E3. Essa ordem facilita somar tempos e não representa uma garantia de justiça do protocolo. O modo com fio pressupõe enlaces independentes e nenhum gargalo comum no switch ou no destino.</p>
+<p>Cada quadro tem 1200 bytes úteis. Tempos 1 4 1 ms, um quadro por estação e overhead de 1 ms: E1 ocupa 0–2, E2 ocupa 2–7 e E3 ocupa 7–9. E3 espera 7 ms embora transmita seus dados em 1 ms. A carga total de 3600 bytes termina em 9 ms: goodput agregado 3,2 Mbit/s. No modo com fio os três enlaces podem operar desde 0 e a carga termina em 4 ms. Tráfego externo de 50% dobra os intervalos Wi-Fi neste modelo de disponibilidade média; não muda os enlaces com fio.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Use um quadro por estação e tempos 1 4 1. Preveja início e fim de E3 com overhead 1 e depois com ocupação externa de 50%. Em seguida use tempos 1 1 1: a espera de E3 diminui quanto?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Compare Wi-Fi com fio para três quadros por estação. O overhead e a ocupação externa têm efeito no modo com fio? Por que dobrar a banda de Internet não reduz necessariamente essa espera no canal local?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>E3 transmite seus dados rapidamente, mas espera enquanto E2 usa o mesmo canal. Qual explicação se aplica?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch26" value="a"> O endereço IP de E3 tem mais bits e isso reduz sua prioridade.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch26" value="b"> Todo atraso de Wi-Fi prova perda de pacotes no servidor.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch26" value="c"> O meio é compartilhado e a transmissão longa de E2 ocupa tempo que E3 também precisa.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch26" value="d"> O switch reduz o TTL IP e transforma isso em espera de rádio.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Uma sala tem boa conexão externa, mas atrasos altos quando muitos clientes usam o mesmo canal. Proponha duas observações para separar airtime, fila no uplink e processamento do servidor; avalie mover carga para cabo ou outro canal.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Diferencie taxa física, tempo no ar, espera e goodput. Por que o lab não prova que toda estação recebe a mesma fração de tempo? Que hipótese torna os enlaces com fio independentes?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Até seis estações e seis quadros de 1200 bytes por estação, todos enfileirados em 0. Wi-Fi por rodízio determinístico de quadros, sem perdas, colisões, backoff aleatório, hidden nodes, ACK por quadro detalhado, agregação, OFDMA ou MIMO. Overhead constante por quadro; ocupação externa é fração média uniforme, não agenda real de transmissões. No fio não há overhead configurável nem gargalo comum. Tempos são didáticos, não medição de hardware; o modelo demonstra compartilhamento, sem prometer justiça ou desempenho de uma versão Wi-Fi.</p>
+<p>Referências: <a href="https://www.cisco.com/c/dam/en/us/td/docs/wireless/controller/technotes/8-5/cisco-enterprise-mobility-design-guide-8-5.pdf">Cisco — desenho de mobilidade</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Sim. Se os demais precisam do mesmo canal, uma transmissão mais longa pode consumir oportunidades e aumentar espera, mesmo sem perdas ou limitação de banda externa.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Com 1 4 1, overhead 1 e ocupação 0: E1 0–2, E2 2–7, E3 7–9. Com ocupação 50%: E1 0–4, E2 4–14, E3 14–18. Com 1 1 1, sem ocupação: E3 4–6, espera 3 ms menor que os 7 ms anteriores.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Wi-Fi padrão termina em 27 ms; fio em 12 ms. No fio o overhead e a ocupação externa do canal de rádio não se aplicam. A banda de Internet não elimina disputa local, tempo de propagação ou custo do servidor.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>C. A inventa prioridade por comprimento do IP; B conclui perda remota só pela espera; D atribui redução de TTL ao switch e mistura encaminhamento IP com acesso ao meio.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Observar ocupação do canal, tempos/taxas por cliente e latência até o gateway; comparar com latência no uplink e tempo de resposta do servidor sob carga controlada. Cabo ou canal não sobreposto pode retirar carga daquele domínio de airtime, mas exige cobertura/capacidade e não corrige gargalo remoto.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Taxa física descreve transmissão no enlace; airtime é duração de uso do rádio; espera é tempo até conseguir transmitir; goodput conta apenas dados úteis por tempo total. Rodízio foi uma regra artificial, não justiça real. Fio pressupõe links separados sem uplink ou servidor compartilhado limitante.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../25-ipv6-essencial/index.html">← Capítulo 25</a>
+<a href="../27-loop-l2-stp/index.html">Capítulo 27 →</a>
+</nav>
+</main>
+</body>
+</html>

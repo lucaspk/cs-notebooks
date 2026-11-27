@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Isolar antes de corrigir",()=>{const r=M.run({"cpu": 40, "work": 90, "memory": 10, "limit": 8, "volume": false, "sync": false});assert.equal(r.elapsed,210);assert.equal(r.issues.length,4);assert.equal(r.dataAfterRecreate,7);});

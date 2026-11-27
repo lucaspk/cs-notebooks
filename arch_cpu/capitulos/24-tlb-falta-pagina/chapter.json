@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "arch_cpu",
+  "slug": "24-tlb-falta-pagina",
+  "title": "TLB miss e falta de página",
+  "labType": "table"
+}

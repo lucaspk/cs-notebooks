@@ -37,3 +37,13 @@ Numeração canônica. Cada linha = pasta `capitulos/NN-slug/` com `index.html` 
 | 31 | `31-http3-quic-essencial` | HTTP/3 e QUIC (essencial) | 15 (opcional) |
 
 Navegação: cada capítulo tem `chapter-navigation` com link anterior/próximo conforme a tabela. O cap. **31** é opcional (sumário pode marcá-lo como extensão); o cap. 30 aponta para o 31 e o 31 fecha sem capítulo seguinte obrigatório.
+
+**Publicação:** 01–31 implementados; roteiro concluído (31 continua extensão opcional). A onda 09–11 liga LAN/ARP/switch à interpretação de ICMP e ao transporte em 12–14. Evidências e limites no README do livro.
+
+Onda 12–14 publicada: ICMP/retorno, UDP/demultiplexação e handshake/fechamento TCP; prepara sequência, retransmissão e fluxo em 15–17.
+
+Onda 15–20 publicada: fluxo confiável TCP, RTT/RTO, pressão no receptor e na rede, síntese HTTP e resolução/cache DNS. Prepara configuração DHCP, NAT e firewall com estado em 21–23.
+
+Onda 21–25 publicada: DHCP/lease, NAPT/associações, firewall/tuplas, TLS/identidade e IPv6/ND. Prepara meio Wi-Fi, loops L2, CDN e síntese operacional em 26–30; 31 é extensão opcional.
+
+Onda final 26–31 publicada: airtime e compartilhamento, árvore STP, cache de borda/revalidação, falhas parciais e retry, design integrado com namespaces/bridge/DNS/publicação de portas e comparação HTTP/1.1–2–3. Fase 3 concluída no escopo aprovado; próximos livros de dados/performance pertencem à Fase 4.

@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Commit antes de replay",()=>{const r=M.run({"stage": 2});assert.deepEqual(r.recovered,[9,9]);assert.deepEqual(r.home,[7,7]);assert.equal(r.committed,true);});

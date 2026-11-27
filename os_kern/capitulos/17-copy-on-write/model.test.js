@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Árvore nova, raiz antiga",()=>{const r=M.run({"stage": 2});assert.equal(r.value,7);assert.equal(r.root,'antiga');});

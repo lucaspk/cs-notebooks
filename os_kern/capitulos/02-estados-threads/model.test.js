@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("CPU, espera e prontidão",()=>{const r=M.run({"events": "run:A,io:A,run:B,wake:A,preempt:B,run:A"});assert.deepEqual(r.state,{A:'executando',B:'pronto'});});

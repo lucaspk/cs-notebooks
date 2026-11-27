@@ -1,0 +1,212 @@
+[
+  [
+    "01",
+    "01-bases-binario-hexadecimal",
+    "FASE 2a · Representação",
+    "Bases: binário e hexadecimal",
+    "Decompor uma palavra sem sinal em potências de dois e reagrupar os bits em hexadecimal."
+  ],
+  [
+    "02",
+    "02-inteiros-complemento-dois",
+    "FASE 2a · Representação",
+    "Inteiros e complemento de dois",
+    "Interpretar o resultado de uma soma finita e distinguir carry de overflow com sinal."
+  ],
+  [
+    "03",
+    "03-ponto-flutuante",
+    "FASE 2a · Representação",
+    "Ponto flutuante e arredondamento",
+    "Observar perda de precisão na conversão para float32 sem confundir arredondamento com overflow."
+  ],
+  [
+    "04",
+    "04-bytes-endianness-alinhamento",
+    "FASE 2a · Representação",
+    "Bytes, endianness e alinhamento",
+    "Relacionar um valor de 32 bits aos bytes na memória e verificar alinhamento separado da endianness."
+  ],
+  [
+    "05",
+    "05-portas-logicas-alu",
+    "FASE 2a · Lógica e execução",
+    "Portas lógicas e ALU",
+    "Construir o resultado de uma ALU por operações de bits e carry entre posições."
+  ],
+  [
+    "06",
+    "06-registradores-clock",
+    "FASE 2a · Lógica e execução",
+    "Registradores e bordas de clock",
+    "Rastrear estado de um registrador com captura habilitada na borda do clock."
+  ],
+  [
+    "07",
+    "07-ciclo-instrucao",
+    "FASE 2a · Lógica e execução",
+    "Ciclo buscar–decodificar–executar",
+    "Rastrear PC, instrução e registradores num ciclo de execução sequencial."
+  ],
+  [
+    "08",
+    "08-isa-load-store",
+    "FASE 2a · Lógica e execução",
+    "ISA: registradores e load/store",
+    "Distinguir registradores e memória numa ISA load/store com endereços explícitos."
+  ],
+  [
+    "09",
+    "09-desvios-lacos",
+    "FASE 2a · Lógica e execução",
+    "Desvios e laços",
+    "Explicar término e contagem de um laço a partir do desvio condicional."
+  ],
+  [
+    "10",
+    "10-chamadas-pilha",
+    "FASE 2a · Lógica e execução",
+    "Chamadas, pilha e retornos",
+    "Preservar endereços de retorno em chamadas aninhadas e separar convenção de chamada de ISA."
+  ],
+  [
+    "11",
+    "11-pipeline-dependencias",
+    "FASE 2a · Pipeline e custo",
+    "Pipeline e dependências de dados",
+    "Contar bolhas de uma dependência RAW sob um contrato explícito de forwarding."
+  ],
+  [
+    "12",
+    "12-desvios-pipeline",
+    "FASE 2a · Pipeline e custo",
+    "Desvios e penalidades no pipeline",
+    "Estimar custo de desvios mal previstos separando frequência, erro e penalidade."
+  ],
+  [
+    "13",
+    "13-ciclos-cpi-speedup",
+    "FASE 2a · Pipeline e custo",
+    "Ciclos, CPI e tempo de execução",
+    "Comparar tempo de execução usando instruções, CPI e frequência com unidades coerentes."
+  ],
+  [
+    "14",
+    "14-hierarquia-latencia-banda",
+    "FASE 2a · Memória e dispositivos",
+    "Hierarquia: latência e banda",
+    "Separar latência por requisição de custo de transferência na hierarquia."
+  ],
+  [
+    "15",
+    "15-ram-enderecos-conteudo",
+    "FASE 2a · Memória e dispositivos",
+    "RAM: endereço e conteúdo",
+    "Usar endereço como índice e preservar células não escritas de uma RAM didática."
+  ],
+  [
+    "16",
+    "16-cache-mapeamento-localidade",
+    "FASE 2a · Memória e dispositivos",
+    "Cache: mapeamento e localidade",
+    "Decompor endereço em bloco, conjunto, tag e deslocamento para explicar hits por localidade."
+  ],
+  [
+    "17",
+    "17-cache-associatividade-substituicao",
+    "FASE 2a · Memória e dispositivos",
+    "Cache: associatividade e substituição",
+    "Comparar conflitos e vítimas de cache com associatividade, LRU e FIFO."
+  ],
+  [
+    "18",
+    "18-cache-escrita",
+    "FASE 2a · Memória e dispositivos",
+    "Políticas de escrita da cache",
+    "Rastrear dirty bits e tráfego de escrita sob write-back/through e write-allocate."
+  ],
+  [
+    "19",
+    "19-hdd-busca-rotacao",
+    "FASE 2a · Memória e dispositivos",
+    "HDD: busca e rotação",
+    "Separar busca mecânica, rotação média e transferência numa sequência de leituras HDD."
+  ],
+  [
+    "20",
+    "20-ssd-paginas-blocos",
+    "FASE 2a · Memória e dispositivos",
+    "SSD: páginas, blocos e amplificação",
+    "Observar atualização fora do lugar e cópia de páginas vivas na coleta de lixo de uma flash didática."
+  ],
+  [
+    "21",
+    "21-barramentos-controladores",
+    "FASE 2a · Memória e dispositivos",
+    "Barramentos e controladores",
+    "Calcular ocupação serial de um barramento com custo fixo de transação e banda."
+  ],
+  [
+    "22",
+    "22-polling-interrupcoes-dma",
+    "FASE 2a · Memória e dispositivos",
+    "Polling, interrupções e DMA",
+    "Separar espera de conclusão e trabalho da CPU em polling, interrupção e DMA."
+  ],
+  [
+    "23",
+    "23-mmu-paginas-protecao",
+    "FASE 2a · Proteção e virtualização",
+    "MMU: páginas e proteção",
+    "Traduzir endereço virtual por página e distinguir ausência de página de violação de permissão."
+  ],
+  [
+    "24",
+    "24-tlb-falta-pagina",
+    "FASE 2a · Proteção e virtualização",
+    "TLB miss e falta de página",
+    "Separar um TLB miss de uma falta de página usando traduções residentes e ausentes."
+  ],
+  [
+    "25",
+    "25-privilegio-excecoes",
+    "FASE 2a · Proteção e virtualização",
+    "Privilégio, exceções e syscalls",
+    "Classificar entrada no kernel e distinguir chamada comum, syscall, exceção e interrupção."
+  ],
+  [
+    "26",
+    "26-boot-firmware",
+    "FASE 2a · Proteção e virtualização",
+    "Boot: firmware ao kernel",
+    "Ordenar as responsabilidades do boot sem confundir carregamento de kernel e de aplicativo."
+  ],
+  [
+    "27",
+    "27-multicore-amdahl",
+    "FASE 2a · Paralelismo e síntese",
+    "Multicore e lei de Amdahl",
+    "Calcular limite de aceleração por múltiplos núcleos e separar paralelismo de interleaving."
+  ],
+  [
+    "28",
+    "28-simd-vetorizacao",
+    "FASE 2a · Paralelismo e síntese",
+    "SIMD e caudas vetoriais",
+    "Rastrear grupos de lanes SIMD e tratar a cauda sem inventar elementos."
+  ],
+  [
+    "29",
+    "29-coerencia-memoria",
+    "FASE 2a · Paralelismo e síntese",
+    "Coerência de caches e ordenação",
+    "Preservar coerência de uma linha compartilhada sem inferir ordenação global de memória."
+  ],
+  [
+    "30",
+    "30-virtualizacao-traducao-aninhada",
+    "FASE 2a · Paralelismo e síntese",
+    "Virtualização e tradução aninhada",
+    "Traduzir GVA→GPA→HPA e separar virtualização, memória virtual e emulação."
+  ]
+]

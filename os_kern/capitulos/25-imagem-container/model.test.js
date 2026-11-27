@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Mesma imagem, outra instância",()=>{const r=M.run({"events": "W9,restart,recreate"});assert.equal(r.value,7);assert.equal(r.image,7);assert.equal(r.instances,2);});

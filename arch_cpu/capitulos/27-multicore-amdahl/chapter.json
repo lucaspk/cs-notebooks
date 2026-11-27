@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "arch_cpu",
+  "slug": "27-multicore-amdahl",
+  "title": "Multicore e lei de Amdahl",
+  "labType": "table"
+}

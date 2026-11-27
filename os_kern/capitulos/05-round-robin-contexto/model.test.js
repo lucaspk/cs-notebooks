@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Quantum e custo de contexto",()=>{const r=M.run({"tasks": "0:5,1:2,2:1", "quantum": 2, "cost": 0});assert.equal(r.time,8);assert.equal(r.dispatches,5);assert.equal(r.useful,8);});

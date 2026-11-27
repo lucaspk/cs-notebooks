@@ -1,0 +1,3 @@
+'use strict';
+const {test}=require('node:test');const A=require('node:assert/strict');const M=require('./model.js');
+test('ALU4bits: todos pares e cada saída de full adder preserva identidade local',()=>{for(let a=0;a<16;a++)for(let b=0;b<16;b++){const r=M.alu(a,b,4,'add');A.equal(r.result,(a+b)%16);A.equal(Number(r.carry),Math.floor((a+b)/16));for(const op of ['and','or','xor']){const expected=Array.from({length:4},(_,i)=>{const x=Math.floor(a/2**i)%2,y=Math.floor(b/2**i)%2;return(op==='and'?x*y:op==='or'?Math.max(x,y):Math.abs(x-y))*2**i;}).reduce((s,x)=>s+x,0);A.equal(M.alu(a,b,4,op).result,expected);}}});

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop em camada 2 e árvore de encaminhamento · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/operations.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="27-loop-l2-stp" data-practice-mc="mc-ch27">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 27</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../26-wifi-meio-compartilhado/index.html">← Capítulo 26</a>
+<a href="../28-cdn-cache-proximidade/index.html">Capítulo 28 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 27</p>
+<h1>Loop em camada 2 e árvore de encaminhamento</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Explicar por que broadcast circula num loop Ethernet e como bloquear um caminho redundante preserva conectividade.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Um quadro broadcast atravessa três switches ligados em triângulo. O TTL do pacote IP dentro dele garante que o quadro pare de circular?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>Um switch encaminha broadcast por portas do mesmo domínio, exceto a porta de chegada. Um triângulo A–B, A–C e B–C oferece caminhos redundantes, mas permite que cópias voltem. Ethernet não fornece um contador de saltos equivalente ao TTL IP; o switch não decrementa o TTL do pacote encapsulado. STP troca informações de controle, elege uma ponte raiz (root bridge) e seleciona uma árvore sem ciclos para encaminhar dados. Algumas portas ficam bloqueadas para dados e podem ser usadas após reconvergência. Aqui a eleição já ocorreu e cada enlace tem custo 1.</p>
+<p>Com root A e todos os enlaces ativos, AB e AC encaminham; a porta de C no enlace BC bloqueia dados. O host injeta broadcast em A: A envia a B e C; eles não têm outra saída da árvore e o flood termina. Sem STP, B e C encaminham entre si e as cópias voltam a A, que as envia novamente por outra porta. No triângulo simples o número de cópias em circulação se mantém em duas por onda: basta continuar indefinidamente para consumir recursos; não é necessário crescimento exponencial. Com AC indisponível antes da convergência, AB e BC formam a árvore conectada.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Com root A, seis ondas e STP ligado, preveja enlaces de dados e fim do flood. Desligue STP e registre por que ainda restam cópias. Depois retire AC e ligue STP: como C é alcançado?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Mude a raiz para B e depois C. Qual enlace redundante bloqueia dados em cada caso? Sem STP, retire um enlace: por que o flood pode terminar mesmo sem proteção ativa?</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Por que o TTL IP não impede a circulação deste broadcast no triângulo de switches?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch27" value="a"> Porque cada switch zera e recria automaticamente o TTL.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch27" value="b"> Porque TTL IP só diminui no encaminhamento por roteadores; o flood Ethernet do exemplo ocorre em camada 2.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch27" value="c"> Porque broadcast tem autorização permanente para atravessar qualquer roteador.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch27" value="d"> Porque STP aumenta a velocidade do enlace até eliminar quadros repetidos.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Você precisa de redundância física entre switches. Explique como manter um caminho alternativo sem encaminhar dados por todos os caminhos ao mesmo tempo e que evidências observaria após uma falha.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Diferencie redundância física, árvore lógica e reconvergência. Um enlace bloqueado está fisicamente quebrado? O que o limite de ondas do lab significa?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Triângulo fixo com custos unitários; raiz selecionada é assumida como já eleita. Todos os enlaces presentes estão ativos antes do cálculo da árvore; não há BPDUs reais, timers, VLANs, RSTP/MSTP ou falhas durante a execução. Entre não raízes com custo igual, a menor identidade A&lt;B&lt;C fica designada e a outra ponta bloqueia; o enlace é tratado como indisponível para dados. Com uma falha física a árvore é recalculada instantaneamente. Um broadcast, sem aprendizado MAC ou capacidade de buffers; o limite de ondas interrompe observação, sem representar TTL. Com poucas ondas, cópias pendentes também podem existir numa árvore até completar a propagação.</p>
+<p>Referências: <a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/28943-170.html">Cisco — diagnóstico de STP</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. Switch não decrementa TTL IP e Ethernet não contém esse limite de saltos; uma cópia pode retornar por outro enlace.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Root A: AB/AC ativos, BC bloqueado em C; após processar ondas 0 e 1 não restam cópias. Sem STP e com triângulo completo, duas cópias persistem ao fim das seis ondas. Sem AC, caminho A–B–C continua e o flood termina após alcançar C.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Root B bloqueia AC em C; root C bloqueia AB em B. Retirar qualquer enlace elimina o ciclo físico do triângulo; a topologia vira caminho conectado e broadcast não circula indefinidamente, mesmo sem STP.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>B. A inventa reescrita do TTL pelos switches; C supõe roteamento irrestrito de broadcast; D transforma prevenção de ciclos em aumento de banda, sem explicar seleção de caminhos.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Manter links físicos redundantes com árvore de encaminhamento e portas de dados bloqueadas onde necessário; acompanhar raiz, papéis/estados, caminhos e contadores de broadcast após falha. Reconvergência real custa tempo e pode causar interrupção; o lab assume término instantâneo.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>Redundância é ter caminhos físicos alternativos; árvore lógica usa subconjunto sem ciclos; reconvergência adapta os papéis quando muda a topologia. Porta bloqueada pode estar saudável e receber controle. Ondas só limitam observação; não removem quadros na rede real.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../26-wifi-meio-compartilhado/index.html">← Capítulo 26</a>
+<a href="../28-cdn-cache-proximidade/index.html">Capítulo 28 →</a>
+</nav>
+</main>
+</body>
+</html>

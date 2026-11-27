@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Parar com tempo para concluir",()=>{const r=M.run({"forward": true, "cleanup": 4, "timeout": 6});assert.equal(r.graceful,true);assert.equal(r.ended,4);});

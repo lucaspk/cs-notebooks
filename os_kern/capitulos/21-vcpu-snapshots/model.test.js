@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Recursos virtuais e cópias",()=>{const r=M.run({"cores": 2, "a": 2, "b": 2, "ram": 8, "mem": 12, "diskFail": true, "backup": false});assert.equal(r.ratio,2);assert.equal(r.memoryDeficit,4);assert.equal(r.recovered,false);});

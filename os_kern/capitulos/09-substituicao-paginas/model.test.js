@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Residência sob capacidade limitada",()=>{const r=M.run({"refs": "1,2,3,4,1,2,5,1,2,3,4,5", "capacity": 3, "policy": "fifo"});assert.equal(r.faults,9);assert.equal(r.hits,3);});

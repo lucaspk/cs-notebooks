@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Do executável ao processo",()=>{const r=M.run({"base": 256, "library": true});assert.equal(r.ok,true);assert.equal(r.target,288);});

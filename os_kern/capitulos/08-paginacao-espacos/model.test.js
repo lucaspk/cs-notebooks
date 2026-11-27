@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Endereço virtual não é conteúdo",()=>{const r=M.run({"process": "A", "size": 16, "address": 3, "op": "read"});assert.equal(r.physical,35);assert.equal(r.page,0);assert.equal(r.offset,3);});

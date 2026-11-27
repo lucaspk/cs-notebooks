@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Criado não significa pronto",()=>{const r=M.run({"ready": 5, "condition": "started", "request": 1, "connected": true});assert.equal(r.app,0);assert.equal(r.requestTime,1);assert.equal(r.success,false);});

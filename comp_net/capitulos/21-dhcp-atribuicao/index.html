@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DHCP: adquirir e renovar um endereço · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/edge.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="21-dhcp-atribuicao" data-practice-mc="mc-ch21">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 21</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../20-dns-resolucao-cache/index.html">← Capítulo 20</a>
+<a href="../22-nat-tabela-conexao/index.html">Capítulo 22 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 21</p>
+<h1>DHCP: adquirir e renovar um endereço</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Prever quando um cliente pode usar um IPv4 e quando precisa renová-lo ou abandoná-lo.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Receber uma proposta de endereço já permite usá-lo para navegar? O que você esperaria se o servidor sumisse depois da configuração?</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="context-title">
+<div class="practice-heading">
+<h2 id="context-title">Contexto e exemplo trabalhado</h2>
+</div>
+<div class="practice-stack">
+<p>DHCP distribui configuração IPv4 por um período chamado lease. O cliente ainda sem IP pode usar 0.0.0.0 e broadcast na LAN; portas UDP 68 no cliente e 67 no servidor. Na aquisição inicial, DISCOVER procura servidores, OFFER propõe configuração, REQUEST seleciona uma oferta e ACK confirma o lease. A oferta sozinha não autoriza uso. O cliente verifica conflito no endereço antes de usá-lo; se detectar ocupação, envia DECLINE e volta ao início. IP, máscara, gateway e DNS são parâmetros distintos: receber IP não prova acesso à Internet. Gateway é o próximo roteador; DNS resolve nomes.</p>
+<p>Neste cenário, o servidor confirma 192.0.2.100/24, gateway 192.0.2.1 e DNS 192.0.2.53 no instante 0. Lease de 80 s: T1=40 s inicia renovação unicast ao servidor original; T2=70 s inicia rebinding por broadcast se não houve ACK. Sem renovação, em 80 s o cliente deve cessar uso. Um ACK recebido em 40 s concede outro lease de 80 s, agora até 120 s. A ausência de ACK em T1 não invalida imediatamente o lease antigo.</p>
+</div>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Com lease 80, preveja estados, mensagens e vencimento nas três opções de alcance após aquisição. Ative conflito: o endereço pode ser usado mesmo com ACK?</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Mantenha lease 80 e compare só broadcast responde com nenhum servidor responde. Em que instante os caminhos divergem? Depois use lease 160 e recalcule T1, T2 e expiração.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>O servidor original não responde ao pedido em T1=40; o lease inicial termina em 80 e ainda não houve ACK novo. Qual afirmação vale neste cenário?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch21" value="a"> A falta de ACK em 40 torna o endereço inválido imediatamente.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch21" value="b"> O cliente pode manter o lease original e tentar rebinding em 70; deve parar em 80 se não houver renovação.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch21" value="c"> A proposta OFFER permite manter o endereço para sempre.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch21" value="d"> O DNS passa a renovar o endereço do cliente automaticamente.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Uma LAN tem poucos endereços disponíveis e clientes que entram e saem. Discuta o custo de leases curtos e longos e como investigar IP válido com falha apenas de nomes, sem concluir que DHCP falhou.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Diferencie OFFER e ACK, renovação e rebinding, validade do lease e conectividade. O que fazer ao detectar conflito ou ao atingir expiração sem ACK?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>
+<details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Um cliente, um endereço e aquisição inicial sempre respondida; o seletor de alcance só afeta renovação. T1=50% e T2=87,5% do lease, sem jitter; uma tentativa em cada marco, ACK instantâneo e execução encerrada após renovar uma vez ou expirar. Conflito é um resultado fornecido ao modelo, sem ARP real; DECLINE interrompe a execução antes de nova aquisição. Sem relay, múltiplas ofertas, NAK, DHCPv6, persistência ou validação de servidores. Servidores devem ter autoridade apropriada para renovar o lease; broadcast não garante resposta.</p>
+<p>Referências: <a href="https://datatracker.ietf.org/doc/html/rfc2131">RFC 2131</a>.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. OFFER é proposta; REQUEST e ACK confirmam a concessão, seguida de verificação de conflito. Servidor ausente após aquisição não invalida lease ainda vigente.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>Com alcance completo: T1=40, ACK e vencimento 120. Só broadcast: T1 sem ACK, T2=70 com ACK, vencimento 150. Sem servidores: T1 e T2 sem ACK, expira em 80 e cessa uso. Conflito: DECLINE no instante 0, sem uso do IP.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>Os dois mantêm lease após T1; em T2 apenas o cenário broadcast recebe ACK. Lease 160 dá T1=80, T2=140; vencimentos 240 após renovar em T1, 300 após T2 ou 160 sem renovação.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>B. A confunde falha da tentativa com vencimento; C confunde proposta com concessão e ignora prazo; D atribui ao DNS uma função de DHCP.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Leases curtos reciclam endereços mais cedo, mas aumentam renovações e dependência da disponibilidade do servidor; longos reduzem esse tráfego e mantêm endereços ocupados por mais tempo. Examinar IP/máscara/rota e concessão, separar teste por IP de consulta ao DNS configurado.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>OFFER propõe; ACK confirma. Renovação procura servidor original por unicast; rebinding pode procurar outro apto por broadcast. Lease válido permite uso local configurado, sem provar rota, DNS ou serviço. Conflito: DECLINE e não usar endereço. Expiração sem ACK: cessar uso e reiniciar aquisição.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do livro">
+<a href="../20-dns-resolucao-cache/index.html">← Capítulo 20</a>
+<a href="../22-nat-tabela-conexao/index.html">Capítulo 22 →</a>
+</nav>
+</main>
+</body>
+</html>

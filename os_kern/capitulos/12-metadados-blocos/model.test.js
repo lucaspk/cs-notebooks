@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Do nome aos blocos",()=>{const r=M.run({"block": 4, "size": 10, "offset": 3, "length": 6, "links": 2, "unlink": true});assert.deepEqual(r.touched,[0,1,2]);assert.equal(r.allocated,3);assert.equal(r.after,1);});

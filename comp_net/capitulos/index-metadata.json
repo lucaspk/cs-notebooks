@@ -60,160 +60,160 @@
     "09-sub-rede-roteador",
     "",
     "Sub-rede e roteador",
-    "Mesma LAN vs atravessar gateway."
+    "Máscara, entrega direta e gateway local."
   ],
   [
     "10",
     "10-tabela-roteamento-lpm",
     "",
     "Roteamento (LPM)",
-    "Longest prefix match."
+    "Prefixos sobrepostos, rota padrão e ausência de rota."
   ],
   [
     "11",
     "11-caminho-pacote-hop",
     "",
     "Caminho pacote a pacote",
-    "Salto a salto entre nós."
+    "MAC por enlace, IP final e TTL entre roteadores."
   ],
   [
     "12",
     "12-icmp-diagnostico",
     "",
     "ICMP e diagnóstico",
-    "Eco, inalcançável, tempo."
+    "Eco, TTL, inalcançável e silêncio ambíguo."
   ],
   [
     "13",
     "13-udp-portas-demux",
     "",
     "UDP, portas e demux",
-    "Datagrama e multiplexação."
+    "Sockets por IP/porta; perda, ordem e duplicatas."
   ],
   [
     "14",
     "14-tcp-handshake-estados",
     "",
     "TCP: handshake e estados",
-    "SYN, ACK, meia abertura."
+    "Estados locais, handshake perdido e fechamento por direção."
   ],
   [
     "15",
     "15-seg-ack-ordem",
     "",
     "Sequência, ACK e ordem",
-    "Byte stream confiável."
+    "Buracos, ACK cumulativo e duplicatas no fluxo de bytes."
   ],
   [
     "16",
     "16-retransmissao-rtt",
     "",
     "Retransmissão e RTT",
-    "Timeout e reenvio."
+    "SRTT/RTTVAR, RTO e retransmissão prematura."
   ],
   [
     "17",
     "17-janela-fluxo",
     "",
     "Janela de fluxo",
-    "Receptor limita envio."
+    "Leitura da aplicação, buffer e janela anunciada."
   ],
   [
     "18",
     "18-congestionamento-tcp",
     "",
     "Congestionamento (TCP)",
-    "Perda reduz taxa."
+    "Crescimento da janela e redução após perda por excesso."
   ],
   [
     "19",
     "19-http-request-response",
     "",
     "HTTP request/response",
-    "Waterfall de uma página."
+    "DNS, conexão, espera e corpo em uma cronologia."
   ],
   [
     "20",
     "20-dns-resolucao-cache",
     "",
     "DNS, cache e TTL",
-    "Nome → endereço."
+    "Cache positivo, negativo e de falhas; autoridade e TTL."
   ],
   [
     "21",
     "21-dhcp-atribuicao",
     "",
     "DHCP",
-    "IP e gateway na LAN."
+    "Prever quando um cliente pode usar um IPv4 e quando precisa renová-lo ou abandoná-lo."
   ],
   [
     "22",
     "22-nat-tabela-conexao",
     "",
     "NAT e tabela de conexão",
-    "Traduz saída; atravessa entrada."
+    "Reconstruir a tradução de IP/porta e explicar por que tráfego de entrada precisa de associação ou encaminhamento explícito."
   ],
   [
     "23",
     "23-firewall-estado",
     "",
     "Firewall com estado",
-    "Pacote órfão vs fluxo iniciado."
+    "Prever decisões de um firewall com estado e distinguir correspondência de tráfego de autenticação de aplicação."
   ],
   [
     "24",
     "24-tls-confidencialidade",
     "",
     "TLS: o que garante",
-    "Canal, integridade, servidor."
+    "Separar confidencialidade, integridade e autenticação do servidor, identificando o que um canal TLS não garante."
   ],
   [
     "25",
     "25-ipv6-essencial",
     "",
     "IPv6 essencial",
-    "Endereço e vizinho."
+    "Escolher próximo salto IPv6 e explicar descoberta de vizinhos sem ARP nem broadcast."
   ],
   [
     "26",
     "26-wifi-meio-compartilhado",
     "",
     "Wi‑Fi e meio compartilhado",
-    "Contenção no ar."
+    "Relacionar duração das transmissões e ocupação do canal à espera de outros clientes no mesmo meio."
   ],
   [
     "27",
     "27-loop-l2-stp",
     "",
     "Loop em L2 e STP",
-    "Tempestade e bloqueio de porta."
+    "Explicar por que broadcast circula num loop Ethernet e como bloquear um caminho redundante preserva conectividade."
   ],
   [
     "28",
     "28-cdn-cache-proximidade",
     "",
     "CDN e cache",
-    "Perto do cliente."
+    "Prever latência e versão entregue em cache hit, miss e revalidação, separando proximidade de frescor."
   ],
   [
     "29",
     "29-falhas-parciais-retry",
     "",
     "Falhas parciais e retry",
-    "Timeout e idempotência."
+    "Explicar por que timeout não revela se uma operação remota executou e quando retry pode repetir seus efeitos."
   ],
   [
     "30",
     "30-design-rede-minimo",
     "",
     "Design mínimo de rede",
-    "Requisitos → topologia."
+    "Justificar um caminho de rede e localizar requisitos incompatíveis até o socket de um serviço em contêiner."
   ],
   [
     "31",
     "31-http3-quic-essencial",
     "OPCIONAL",
     "HTTP/3 e QUIC (essencial)",
-    "1.1 vs 2 vs 3 lado a lado."
+    "Comparar bloqueio por perda entre requisições e explicar por que QUIC sobre UDP ainda fornece transporte confiável e controle de congestionamento."
   ]
 ]

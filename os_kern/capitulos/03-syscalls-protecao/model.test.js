@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Quem valida o acesso?",()=>{const r=M.run({"mode": "user", "op": "read", "valid": true});assert.equal(r.result,'leitura aceita pelo kernel');});

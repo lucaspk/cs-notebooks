@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O pacote a cada salto · Redes</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../lib/routing.js" defer>
+</script>
+<script src="model.js" defer>
+</script>
+<script src="../../../_shared/lab-kit.js" defer>
+</script>
+<script src="../../../_shared/lab-components.js" defer>
+</script>
+<script src="app.js" defer>
+</script>
+<script src="../../../_shared/practice.js" defer>
+</script>
+</head>
+<body>
+<main data-book-slug="comp_net" data-chapter-id="11-caminho-pacote-hop" data-practice-mc="mc-ch11">
+<header class="page-header">
+<a class="brand" href="../../index.html">playground / redes de computadores</a>
+<span class="lesson-tag">CAPÍTULO 11</span>
+</header>
+<nav class="chapter-navigation" aria-label="Navegação do livro">
+<a href="../10-tabela-roteamento-lpm/index.html">← Capítulo 10</a>
+<a href="../12-icmp-diagnostico/index.html">Capítulo 12 →</a>
+</nav>
+<section class="intro chapter-intro">
+<p class="eyebrow">CAPÍTULO 11</p>
+<h1>O pacote a cada salto</h1>
+</section>
+<p class="chapter-objective">
+<strong>Objetivo:</strong> Rastrear IPs, endereços Ethernet e TTL ao atravessar switches e roteadores.</p>
+<section class="practice" aria-labelledby="pretest-title">
+<div class="practice-heading">
+<h2 id="pretest-title">Pré-teste</h2>
+</div>
+<div class="practice-stack">
+<label for="pretest">Em um trajeto com dois roteadores, o MAC do servidor precisa aparecer no primeiro quadro emitido pelo cliente? Justifique sua hipótese.</label>
+<textarea id="pretest" class="practice-field" data-practice-field="pretest" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice">
+<h2>Contexto e exemplo trabalhado</h2>
+<p>O pacote IP viaja dentro de um quadro Ethernet em cada enlace deste modelo. Switch L2 encaminha o quadro pelo MAC de destino e não reduz TTL. Roteador termina o quadro recebido, consulta a rota pelo IP de destino e monta outro quadro para o próximo vizinho. TTL é um limite do pacote: cada roteador que o encaminha reduz esse valor em um; com TTL 1, descarta em vez de encaminhar. O host destinatário pode receber TTL 1.</p>
+<p>Topologia: A (10.0.0.10) → switch S → R1 → R2 → B (192.0.2.20), em três enlaces Ethernet. No primeiro enlace, o quadro vai de A a R1-LAN; S preserva o quadro. No trânsito, R1 emite R1-trânsito → R2-trânsito. No último enlace, R2 emite R2-LAN → B. Os nomes são rótulos de MACs de interfaces distintos. Com TTL inicial 3, os valores nos enlaces são 3, 2 e 1; B recebe. IP origem e destino continuam A e B.</p>
+</section>
+<section class="practice" aria-labelledby="predict-title">
+<div class="practice-heading">
+<h2 id="predict-title">Previsão</h2>
+</div>
+<div class="practice-stack">
+<label for="predict">Compare TTL inicial 2 e 3 na topologia apresentada. Em qual nó ocorre descarte ou entrega? Preveja os MACs no enlace R1–R2 antes de avançar o lab.</label>
+<textarea id="predict" class="practice-field" data-practice-field="predict" rows="3">
+</textarea>
+</div>
+</section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório interativo">
+</section>
+<section class="practice" aria-labelledby="compare-title">
+<div class="practice-heading">
+<h2 id="compare-title">Comparar cenários</h2>
+</div>
+<div class="practice-stack">
+<label for="compare">Mude apenas o TTL de 3 para 2. Depois volte a 3 e interrompa apenas o enlace R1–R2. Compare o último evento observado: os dois sintomas provam a mesma causa? Retire a rota em R1 mantendo o enlace ativo.</label>
+<textarea id="compare" class="practice-field" data-practice-field="compare" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="mc-title">
+<div class="practice-heading">
+<h2 id="mc-title">Múltipla escolha</h2>
+</div>
+<div class="practice-stack">
+<p>Com TTL inicial 3, ARP já resolvido e rotas presentes, qual descrição corresponde ao trajeto?</p>
+<ul class="choice-list" role="radiogroup" aria-label="Alternativas">
+<li>
+<label>
+<input type="radio" name="mc-ch11" value="a"> Cada switch e roteador reduz TTL, portanto o pacote expira em R2.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch11" value="b"> Cada roteador troca o destino IP pelo IP do próximo roteador.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch11" value="c"> O MAC de B é preservado em todos os enlaces até o destino.</label>
+</li>
+<li>
+<label>
+<input type="radio" name="mc-ch11" value="d"> Os IPs finais permanecem, os MACs mudam por enlace e B recebe TTL 1.</label>
+</li>
+</ul>
+<label for="mc-why">Por que esta alternativa está correta?</label>
+<textarea id="mc-why" class="practice-field" data-practice-field="mc-why" rows="3">
+</textarea>
+<label for="mc-others">Por que cada uma das outras está incorreta?</label>
+<textarea id="mc-others" class="practice-field" data-practice-field="mc-others" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="design-title">
+<div class="practice-heading">
+<h2 id="design-title">Transferência e design mínimo</h2>
+</div>
+<div class="practice-stack">
+<label for="design">Você observa o mesmo destino IP, mas MACs diferentes em capturas feitas nos três enlaces. Isso basta para concluir que há NAT? Indique quais campos comparar e quais mudanças são esperadas.</label>
+<textarea id="design" class="practice-field" data-practice-field="design" rows="3">
+</textarea>
+</div>
+</section>
+<section class="practice" aria-labelledby="checkpoint-title">
+<div class="practice-heading">
+<h2 id="checkpoint-title">Checkpoint</h2>
+</div>
+<div class="practice-stack">
+<label for="checkpoint">Por que o switch não consome TTL? Qual o menor TTL inicial para B receber neste modelo? Uma rota em R1 prova que o enlace seguinte funciona?</label>
+<textarea id="checkpoint" class="practice-field" data-practice-field="checkpoint" rows="3">
+</textarea>
+</div>
+</section>    
+
+        
+
+    <details class="theory">
+<summary>Limites do modelo e aprofundamento <span>+</span>
+</summary>
+<div class="theory-content">
+<p>Três enlaces Ethernet, dois roteadores, um switch com tabela conhecida e ARP já resolvido. Sem NAT, túneis, fragmentação, checksums ou tempos reais. O TTL exibido em descarte é o recebido; não há quadro de saída. O lab mostra eventos de ida e causa local de descarte/perda; não gera mensagens ICMP nem garante caminho de retorno. IPs permanecem; o cabeçalho IP como um todo não é imutável, pois TTL e checksum mudariam no tráfego real.</p>
+<p>Referências: <a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632 — CIDR</a> e <a href="https://www.rfc-editor.org/rfc/rfc1812">RFC 1812 — encaminhamento IPv4</a>. Próximo bloco: mensagens ICMP para investigar falhas de entrega.</p>
+</div>
+</details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste (`pretest`)</h4>
+        <p>Não. O primeiro quadro destina-se ao MAC da interface LAN de R1, vizinho de A. O servidor está em outro enlace.</p>
+        <h4>Previsão (`predict`)</h4>
+        <p>TTL 2: R1 encaminha com 1 e R2 descarta. TTL 3: R1 encaminha com 2, R2 com 1 e B recebe. No trânsito: R1-trânsito → R2-trânsito.</p>
+        <h4>Comparar (`compare`)</h4>
+        <p>TTL insuficiente termina em R2; enlace interrompido perde o quadro no trânsito, sem chegada a R2. Sem rota termina em R1. Timeout isolado não distingue essas causas nem garante recepção de diagnóstico.</p>
+        <h4>Múltipla escolha (`mc-why`, `mc-others`)</h4>
+        <p>D. A atribui decremento a switch L2; B confunde próximo salto com destino IP; C atravessa limites de enlace com o mesmo MAC remoto.</p>
+        <h4>Transferência (`design`)</h4>
+        <p>Não. Sem NAT, MACs distintos já são esperados a cada enlace. Compare IP origem/destino e portas se disponíveis para investigar tradução; TTL e checksum podem mudar sem NAT.</p>
+        <h4>Checkpoint (`checkpoint`)</h4>
+        <p>S só encaminha L2; decremento pertence aos roteadores IP. Mínimo 3 para dois roteadores. Rota é decisão de encaminhamento, não prova de enlace ativo ou caminho de retorno.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Fim do capítulo">
+<a href="../10-tabela-roteamento-lpm/index.html">← Capítulo 10</a>
+<a href="../12-icmp-diagnostico/index.html">Capítulo 12 →</a>
+</nav>
+</main>
+</body>
+</html>

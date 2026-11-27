@@ -1,0 +1,1 @@
+'use strict';const {test}=require('node:test');const assert=require('node:assert/strict');const M=require('./model.js');test("Antes do primeiro serviço",()=>{const r=M.run({"fail": "none"});assert.equal(r.ready,true);assert.equal(r.reached.length,6);});

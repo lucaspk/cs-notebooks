@@ -1,0 +1,5 @@
+'use strict';
+const {test}=require('node:test');const A=require('node:assert/strict');const M=require('./model.js');
+function sequences(alphabet,max,fn,a=[]){fn(a);if(a.length===max)return;for(const v of alphabet)sequences(alphabet,max,fn,a.concat(v));}
+function schedule(ops,forward){let last=2;const producers=new Map();for(const op of ops){const t=op.split(' '),src=t[0]==='ADD'?t.slice(2):[];let ex=last+1;for(const s of src){const p=producers.get(s);if(p)ex=Math.max(ex,p.ex+(forward?(p.load?2:1):3));}if(t[0]!=='NOP')producers.set(t[1],{ex,load:t[0]==='LD'});last=ex;}return ops.length?last+2:0;}
+test('pipeline: 0..4instruções contra agenda EX independente; WAW não cria RAW falsa',()=>{const alphabet=['ADD R0 R1 R2','ADD R1 R0 R2','ADD R2 R0 R1','LD R0','LD R1','NOP'];sequences(alphabet,4,ops=>{for(const f of [false,true]){const r=M.pipeline(ops.join(';'),f);A.equal(r.cycles,schedule(ops,f),JSON.stringify({ops,f}));A.equal(r.stalls,r.cycles-(ops.length?ops.length+4:0));}});A.equal(M.pipeline('ADD R0 R1 R2').cycles,5);A.equal(M.pipeline('LD R0; ADD R1 R0 R2').stalls,1);A.equal(M.pipeline('LD R0; ADD R0 R1 R2',false).stalls,0);});

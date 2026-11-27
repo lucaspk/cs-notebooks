@@ -6,7 +6,7 @@ Abra `index.html` no navegador para acessar o sumário do livro interativo. Cada
 
 Parte do monorepo [cs-notebooks](../README.md) · [catálogo de livros e fundamentos](../LIVROS.md) · sumário geral: [../index.html](../index.html).
 
-**Status:** roteiro aprovado (**30 + 31 opcional**). Infra do livro publicada (`styles.css`, `practice.js`, `index.html`, `TEMPLATE.html`, `lib/`, `build-index.mjs`). Capítulos publicados: **01–08** (métricas + LAN L2) — demais entradas do sumário ainda sem página.
+**Status:** roteiro aprovado (**30 + 31 opcional**). Infra do livro publicada (`styles.css`, `practice.js`, `index.html`, `TEMPLATE.html`, `lib/`, `build-index.mjs`). Capítulos publicados: **01–31** — roteiro concluído, incluindo a extensão HTTP/3. Cobertura: métricas, enlace/IP/transporte, aplicações, configuração/política, TLS/IPv6, Wi-Fi/STP, CDN e design com contêineres.
 
 ## Por que este livro é diferente de um curso “de camadas”
 
@@ -30,7 +30,7 @@ Princípios (alinhados ao [molde pedagógico do playground](../README.md#molde-p
 
 Isso mantém o caderno **sólido para desenvolver e operar sistemas distribuídos no dia a dia**, sem virar enciclopédia.
 
-## Organização do livro (planejada)
+## Organização do livro
 
 - `index.html`: sumário (**30 capítulos** + **31 opcional**; regenerar com `capitulos/_tools/build-index.mjs` quando existir).
 - `capitulos/MAPEAMENTO.md`: tabela canônica slug ↔ roteiro didático.
@@ -43,7 +43,7 @@ Os tipos de prática e a sequência sugerida estão no [molde pedagógico](../RE
 
 Testes: `node --test lib/queue.test.js lib/topology.test.js comp_net/capitulos/*/model.test.js` (a partir da raiz do repo: `node --test comp_net/lib/*.test.js comp_net/capitulos/*/model.test.js`)
 
-## Capítulo publicado (01)
+## Capítulo inicial (01)
 
 | Cap. | Slug | Mix |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Testes: `node --test lib/queue.test.js lib/topology.test.js comp_net/capitulos/*
 
 Checklist do molde: cap. 01 cumpre objetivo único, pré-teste, previsão antes do lab, MC com justificativa dupla, design mínimo, checkpoint.
 
-## Capítulos planejados
+## Roteiro completo (01–31 publicados)
 
 | Cap. | Slug | Objetivo (uma frase) | Mix de prática |
 | --- | --- | --- | --- |
@@ -170,12 +170,86 @@ Referências úteis para teoria recolhida (não substituem o lab): [Computer Net
 
 Cada `model.js` deve ser **determinístico e testável** com `node --test`, como em `prog_conc/`.
 
-## Próximo passo (implementação)
+## Próximo passo curricular
 
-**Onda atual (ver [WORKBOARD.md](../WORKBOARD.md)):** caps **09–11** — `09-sub-rede-roteador`, `10-tabela-roteamento-lpm`, `11-caminho-pacote-hop`. Tom: `07-arp-primeiro-salto`.
+Livro concluído: 31/31 publicados, com 31 como extensão opcional. Revisões futuras seguem feedback específico; não há onda de capítulos obrigatórios pendente. A próxima fase curricular é `db_sys` → `perf_eng` (Fase 4), ainda sem livros criados. Falhas/retry e comunicação por serviços daqui preparam sistemas distribuídos e operação na Fase 5; segurança aprofundada permanece na Fase 6.
 
-1. Reivindicar slug(s) no WORKBOARD antes de codar.
-2. `GABARITO.md` + `node _tools/finalize-chapter.mjs comp_net <slug>`.
-3. `node _tools/refresh-workboard.mjs` ao terminar a onda.
+## Aceite da onda IPv4 (09–11)
 
-Slugs canônicos: `capitulos/MAPEAMENTO.md`.
+Três capítulos publicados com previsão, exemplo, laboratório manipulável, comparação, MC justificada, transferência, checkpoint e gabarito fechado ao final. Pré-requisitos: LAN/ARP/switch dos capítulos 06–08; ligações com proteção e interfaces de rede em SO. Saída curricular: entender encaminhamento antes de investigar mensagens ICMP e transporte.
+
+- **09:** máscara/prefixo, rede calculada, entrega direta ou gateway e configuração inválida.
+- **10:** prefixos sobrepostos, fronteira /25, rota padrão opcional e ausência de rota.
+- **11:** trajeto A–switch–R1–R2–B, MAC por enlace, IPs finais preservados, TTL e perda/ausência de rota como causas distintas. Controle de eventos revela o trajeto gradualmente.
+
+Validação: `node --test comp_net/lib/*.test.js comp_net/capitulos/*/model.test.js` — **32 testes verdes**, incluindo referência independente por strings de bits para LPM, prefixos /0–/32, TTL 1–255 e apps como scripts clássicos em VM sem require. Finalização e manutenção estática do livro; sem navegador real.
+
+Limites: modelo determinístico, sem rede real, ARP já resolvido no trajeto, saídas abstratas no LPM, um gateway na decisão local. Sem NAT, protocolos dinâmicos, ECMP, fragmentação, checksums ou mensagens ICMP geradas. Não confundir cálculo de bloco com atribuição válida de qualquer endereço: exemplos de envio são unicast; /31 e broadcast só são calculados, sem sua semântica operacional. A onda final 26–31 também foi concluída, com 31 opcional.
+
+
+## Aceite da onda ICMP e transporte (12–14)
+
+Três capítulos com contexto independente, exemplo, previsão, lab manipulável, comparação, MC justificada, aplicação mínima, checkpoint e gabarito fechado ao final. Pré-requisitos: entrega por enlace, rotas e TTL dos capítulos 09–11. Ligação com SO: sockets pertencem ao contexto do host e processos; estados locais e respostas de rede não comprovam conclusão de tarefa na aplicação. Saída: base para sequência/ACK, retransmissão e janela de fluxo em 15–17.
+
+- **12:** eco, tempo excedido e rede inalcançável; geração de diagnóstico separada do que retorna à origem. Timeout tem causas múltiplas.
+- **13:** IP/porta selecionam entre sockets UDP não conectados; mensagens preservadas, perda, reordenação e duplicação na rede simulada; sem socket correspondente não há entrega à aplicação.
+- **14:** handshake com estados em cada ponta, perda de SYN/SYN+ACK/ACK, uma recuperação opcional, recusa explícita por RST e fechamento ordenado por direção até TIME-WAIT. Não confundir handshake pendente com a definição técnica de conexão half-open.
+
+Validação: `node --test _tools/*.test.mjs _shared/*.cjs comp_net/lib/*.test.js comp_net/capitulos/*/model.test.js` — **54 testes verdes**, sendo **43 do livro**. Combinações de ICMP/retorno, agendas UDP por IP/porta/perda, estados TCP, recuperação e fechamento; três novos apps como scripts clássicos em VM sem require, incluindo variações dos controles. Finalização dos três, gabaritos únicos fechados ao final, navegação/recursos e manutenção idempotente. Sem testes reais de navegador.
+
+Limites: modelos determinísticos sem sockets ou rede reais; ICMP sem RTT e sem todos os códigos/regras de supressão; UDP com sockets específicos não conectados, sem wildcard, reuseport ou checksum; TCP sem payload, relógio real, RTO/backoff, abertura simultânea ou políticas de timeout completas. Fechamento sem perdas, 2×MSL comprimido em evento. Retransmissão configurável só representa um timeout didático e a cópia de um segmento, não um algoritmo de temporização. Capítulos 26–31 também publicados; 31 opcional.
+
+
+## Aceite da onda TCP, HTTP e DNS (15–20)
+
+Seis capítulos publicados com conceitos antes das previsões, exemplos calculados, labs manipuláveis, comparações, alternativas justificadas, transferência, checkpoint e gabarito fechado ao fim. **Fase 3; onda 15–20 concluída**. Pré-requisitos: encaminhamento, UDP e estados TCP dos capítulos 09–14. A onda prepara configuração automática, NAT e firewall em 21–23; camadas e sintomas continuam separados para os livros de sistemas distribuídos da Fase 5.
+
+| Capítulo | Evidência manipulável | Limite principal |
+| --- | --- | --- |
+| 15 | Buraco, ACK cumulativo, cópia repetida e liberação contígua | Quatro segmentos fixos, buffer fora de ordem suficiente, sem wrap/SACK |
+| 16 | Estimador SRTT/RTTVAR, piso de RTO, timeout/backoff e ambiguidade de Karn | Histórico válido e um novo segmento, no máximo uma retransmissão, sem timestamps |
+| 17 | Leitura da aplicação, ocupação do buffer e rwnd antes/depois do envio | Rodadas abstratas com anúncio/ACK imediatos, cwnd fixa ampla, sem persist timer |
+| 18 | Slow start e crescimento aditivo idealizados, excesso/perda e reinício após timeout | Orçamento por rodada sem fila persistente; não é Reno/CUBIC/BBR completo nem mede goodput |
+| 19 | DNS/TCP/TLS, requisição/primeiro byte, corpo, cache DNS e reuso de conexão | Um objeto serial, TLS 1.3 de 1 RTT ideal, banda efetiva fixa, sem navegador/cache HTTP reais |
+| 20 | Recursor/autoridade, cache positivo/negativo/falhas, TTL e alteração de IP | Um nome/tipo/classe, tempos instantâneos, falha retida por 5 s fixos sem backoff/serve-stale |
+
+Validação: `node --test _tools/*.test.mjs _shared/*.cjs comp_net/lib/*.test.js comp_net/capitulos/*/model.test.js` — **72 testes verdes**, sendo **61 do livro**. ACK contra conjunto independente de bytes em sequências pequenas; conservação de buffer; fronteiras RTT/RTO e expiração DNS; soma independente da cronologia HTTP; seis apps em VM como scripts clássicos sem require. Finalização dos seis, navegação de 14 até 20, gabaritos únicos fechados ao final, recursos/metadados e manutenção idempotente verificados. Sem testes reais de navegador ou rede.
+
+Referências principais nos capítulos: RFC 9293, 6298, 5681, 9110, 1034, 2308 e 9520. DNS distingue inexistência de falha e modela cache de ambas; valores sintéticos e simplificações não pretendem descrever todo comportamento de um resolvedor ou implementação TCP. Capítulos **26–31 também publicados**, com 31 opcional.
+
+
+## Aceite da onda 21–25 — configuração, política e IPv6
+
+**Fase 3; onda 21–25 concluída.** Cinco capítulos publicados e revisados, com contexto e exemplo antes da previsão, laboratório manipulável, comparação, MC com justificativa de cada alternativa, transferência, checkpoint e gabarito único fechado ao final. Pré-requisitos: LAN/ARP, encaminhamento, portas, HTTP e DNS (06–20). A configuração e a política de borda preparam diagnóstico e design em 26–30; a distinção de identidade/canal prepara segurança aprofundada na Fase 6 e operação distribuída na Fase 5.
+
+| Capítulo | Experimento e evidência | Limite consciente |
+| --- | --- | --- |
+| 21-dhcp-atribuicao | DISCOVER/OFFER/REQUEST/ACK, T1/T2, renovação, rebinding, expiração e DECLINE por conflito | Aquisição inicial respondida; uma tentativa por marco e um ciclo de renovação; sem relay ou rede real |
+| 22-nat-tabela-conexao | NAPT de clientes com mesma porta local, pool finito, tradução reversa, expiração e encaminhamento estático | UDP, associação independente do destino, sem filtro remoto; timeout didático 30 s, firewall separado |
+| 23-firewall-estado | Tupla reversa, entrada antes da saída, origem divergente, expiração e exceção de serviço | Um fluxo UDP, timer didático 30 s; correspondência não autentica usuário nem conteúdo |
+| 24-tls-confidencialidade | Cadeia/nome/validade obrigatórios, registro adulterado, metadados e servidor enganoso | Decisões sintéticas sem criptografia/certificados reais; handshake completo, sem 0-RTT/retomada |
+| 25-ipv6-essencial | Parser 128 bits, compressão, prefixo on-link, rota padrão, NS/NA, cache e Hop Limit | Um enlace e um roteador; sem RA/SLAAC reais, estados completos ND ou IPv4 embutido |
+
+Validação: `node --test _tools/*.test.mjs _shared/*.cjs comp_net/lib/*.test.js comp_net/capitulos/*/model.test.js` — **85 testes verdes, 74 do livro**. Propriedades de unicidade/capacidade, tabelas de verdade da política e TLS, fronteiras de expiração, vetores independentes de IPv6 e todas as posições de compressão; cinco apps como scripts clássicos em VM Node, defaults e variações dos controles. Finalize dos cinco, validação estática de recursos/rótulos/navegação, manutenção idempotente e gabaritos únicos finais fechados. Sem navegador ou tráfego reais, conforme preferência do usuário.
+
+Biblioteca pura browser/Node: `lib/edge.js`. Nenhum laboratório opera DHCP, NAT, firewall ou TLS reais. As garantias e os tempos pertencem aos modelos declarados nas páginas; valores de 30 s não são recomendações de configuração. Roteiro **01–31 integralmente publicado**, com 31 opcional.
+
+
+## Aceite curricular — livro concluído
+
+**Fase 3: Redes 31/31 e concorrência 29/29.** Em 2026-11-27, os seis capítulos finais foram publicados e revisados com contexto/exemplo, previsão, laboratório manipulável, comparação, MC com justificativa dupla, transferência, checkpoint e gabarito fechado ao final. Pré-requisitos da onda: enlace, rotas, TCP/UDP, HTTP, DNS, política e TLS dos capítulos 06–25; namespaces de SO para o aprofundamento do design.
+
+| Capítulo | Evidência e fronteira de aprendizagem | Limite consciente |
+| --- | --- | --- |
+| 26-wifi-meio-compartilhado | Tempo no ar, overhead, carga externa, espera e comparação com enlaces independentes | Rodízio determinístico sem colisões; não é escalonamento real Wi-Fi |
+| 27-loop-l2-stp | Flood que persiste no triângulo e árvore conectada para qualquer raiz/falha de enlace | STP já convergido, sem BPDUs/timers; ondas só limitam observação |
+| 28-cdn-cache-proximidade | HIT/MISS, frescor, versão antiga, revalidação 304/200 e private/no-store | Um objeto, custo serial separado do relógio de validade, sem cache privado/streaming |
+| 29-falhas-parciais-retry | Timeout antes/depois de executar, trabalho tardio, perda de retorno e deduplicação | Registro atômico ideal por chave, sem crash ou retenção limitada; backoff constante |
+| 30-design-rede-minimo | Capacidade, reservas, DNS, DNAT, namespace/veth/bridge, publicação, bind e TLS | Caminhos e políticas sintéticos; não executa Docker nem dimensiona desempenho |
+| 31-http3-quic-essencial | HTTP/1.1 serial ou dois sockets, HOL TCP/HTTP2 e independência de streams QUIC | Extensão opcional com conexões prontas; sem cwnd, QPACK, handshake ou fallback real |
+
+Validação de Redes: `node --test _tools/*.test.mjs _shared/*.cjs comp_net/lib/*.test.js comp_net/capitulos/*/model.test.js` — **100 testes verdes, 89 do livro**. Oráculos de soma/conservação de airtime, árvore conectada/flood finito, fronteiras de cache e custo de corpo, contagem de efeitos com falhas, endereços enumerados por bloco e agendas comparativas por protocolo. Seis novos apps e todos os 23 apps que usam componentes carregados como scripts clássicos em VM, com campos aceitos pela implementação compartilhada real. Corrigidos IDs de quatro controles em 11/12/20/23; APIs anteriores dos modelos preservadas. Oito gabaritos legados foram reposicionados após limites, sem alterar critérios.
+
+Fechamento integrado: **541 testes Node, 25 suítes, zero falhas** nos nove livros e infraestrutura. maintain-all passou sem reescrever gabaritos; 31 gabaritos únicos finais fechados, recursos, navegação e metadados conferidos; manutenção de Redes idempotente por hashes. Sem navegador, tráfego real, commit ou push. A ausência de inspeção visual real permanece um limite da validação, conforme preferência do usuário.
+
+O escopo de rede de contêineres mapeado em LIVROS.md está no capítulo 30, com acesso externo, LAN e par na bridge e distinção explícita de cada loopback/porta. Persistência e recuperação da deduplicação aprofundam-se em bancos e sistemas distribuídos; orquestração/Kubernetes e cloud completo continuam na Fase 5. Nenhum capítulo apenas planejado neste roteiro.
