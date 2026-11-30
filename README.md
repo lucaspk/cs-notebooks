@@ -62,7 +62,7 @@ Base sólida como rocha: prática guiada por experimento, não enciclopédia. A 
 | --- | --- | --- |
 | **Redes de computadores** | Decompor latência; seguir pacote; TCP/UDP/DNS/TLS sem misturar camadas | **`comp_net`** |
 | **Programação concorrente** | Prever interleaving; locks, filas, transações, progresso | **`prog_conc`** |
-| **Bancos de dados** | Consultas, índices, planos, isolamento, WAL, consistência local | `db_sys` (planejado) |
+| **Bancos de dados** | Consultas, índices, planos, isolamento, WAL, consistência local | [`db_sys`](db_sys/index.html) (26/26 publicados) |
 | **Sistemas distribuídos** | Falha parcial, réplicas, ordenação, semântica de entrega | `dist_sys` (planejado) |
 | **Microserviços e fronteiras** | Onde dividir; acoplamento temporal; dados não são “detalhe de infra” | `dist_ops` ou capítulos em `dist_sys` |
 | **Cloud computing** | Escolher serviços, regiões/zonas, rede/armazenamento e IAM; justificar elasticidade, serverless, infraestrutura como código, recuperação e custos | `dist_ops` — Fase 5 ([escopo](LIVROS.md#cloud-computing--fase-5-em-dist_ops)) |
@@ -111,7 +111,7 @@ Não é trilha única obrigatória — é a sequência que **menos quebra workin
 | | 8b | `soft_eng` | `paradigms`, `vv_eng` | Design e mudança sustentável (contínuo) |
 | | 8c | `th_cs` | `math_disc`, `dsa` | Autômatos/NP ficam mais leves com indução e complexidade |
 
-**Fases 0–3 concluídas no escopo aprovado.** A Fase 2 reúne 83 capítulos de arquitetura, compiladores e SO, com [aceite integrado e evidências](LIVROS.md#fase-2-curricular--concluída-e-revisada). A [Fase 3 está concluída](LIVROS.md#fase-3-curricular--concluída): `prog_conc` 29/29 e `comp_net` 31/31, incluindo a extensão HTTP/3. Próxima fase curricular: bancos de dados (`db_sys`) e performance (`perf_eng`), ainda planejados.
+**Fases 0–3 concluídas no escopo aprovado.** A Fase 2 reúne 83 capítulos de arquitetura, compiladores e SO, com [aceite integrado e evidências](LIVROS.md#fase-2-curricular--concluída-e-revisada). A [Fase 3 está concluída](LIVROS.md#fase-3-curricular--concluída): `prog_conc` 29/29 e `comp_net` 31/31, incluindo a extensão HTTP/3. Fase 4 iniciada: [bancos de dados](db_sys/README.md) com roteiro de 26 capítulos e capítulos 01–26 publicados e aceite concluído; performance (`perf_eng`) permanece planejado.
 
 **Paralelos seguros (se a base da fase já estiver ok):**
 

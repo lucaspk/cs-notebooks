@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),M=require('./model.js');
+test('Design de um banco mínimo: decisão e contraprova',()=>{assert.equal(M.inspect().invariant,false);assert.equal(M.inspect({atomic:true}).invariant,true);assert.equal(M.inspect({stock:3,atomic:true,unique:false,retry:true}).duplicate,true);});
+test('adaptador preserva evidência e entradas',()=>{const input={stock:3,quantity:2,atomic:true,unique:false,retry:true,index:false};const before=JSON.stringify(input);assert.deepEqual(M.evaluate(input),M.inspect(input).rows);assert.equal(JSON.stringify(input),before);assert.ok(M.evaluate(input).every(r=>r.length===4));});

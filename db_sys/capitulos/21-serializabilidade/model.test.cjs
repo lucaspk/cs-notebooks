@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),M=require('./model.js');
+test('Serializabilidade e invariantes: decisão e contraprova',()=>{const r=M.inspect();assert.equal(r.cyclic,true);assert.equal(r.invariant,false);const safe=M.inspect({policy:'serializable'});assert.equal(safe.invariant,true);assert.equal(safe.aborted,true);});
+test('adaptador preserva evidência e entradas',()=>{const input={schedule:'serial',policy:'serializable'};const before=JSON.stringify(input);assert.deepEqual(M.evaluate(input),M.inspect(input).rows);assert.equal(JSON.stringify(input),before);assert.ok(M.evaluate(input).every(r=>r.length===4));});

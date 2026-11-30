@@ -1,0 +1,2 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const model=require('./model.js');
+test('fenômeno do capítulo 08',()=>{assert.equal(model.inspect({extra:true}).result.length,2);assert.equal(model.inspect({extra:true,mode:'join'}).result.length,3);assert.equal(model.inspect({correlated:false}).result.length,3);assert.deepEqual(model.evaluate({}),model.inspect().rows);});

@@ -1,0 +1,184 @@
+[
+  [
+    "01",
+    "01-tabelas-chaves-integridade",
+    "COMECE AQUI",
+    "Tabelas, chaves e integridade",
+    "Distinguir identidade, referência e validade ao inserir uma linha."
+  ],
+  [
+    "02",
+    "02-modelo-relacional-esquema",
+    "",
+    "Modelo relacional e esquema",
+    "Separar esquema, instância, domínio e relações."
+  ],
+  [
+    "03",
+    "03-select-projecao-filtro",
+    "",
+    "SELECT: projeção e filtro",
+    "Prever linhas e colunas de uma consulta simples."
+  ],
+  [
+    "04",
+    "04-null-logica-tres-valores",
+    "",
+    "NULL e lógica de três valores",
+    "Prever filtros com valores desconhecidos."
+  ],
+  [
+    "05",
+    "05-joins-cardinalidade",
+    "",
+    "JOIN e cardinalidade",
+    "Explicar multiplicação e ausência de correspondências."
+  ],
+  [
+    "06",
+    "06-outer-join-ausencias",
+    "",
+    "OUTER JOIN e ausências",
+    "Preservar linhas sem correspondência e posicionar filtros."
+  ],
+  [
+    "07",
+    "07-agrupamento-agregacoes",
+    "",
+    "Agrupamento e agregações",
+    "Distinguir filtros de linhas e de grupos."
+  ],
+  [
+    "08",
+    "08-subconsultas-exists",
+    "",
+    "Subconsultas e EXISTS",
+    "Relacionar existência, correlação e multiplicidade."
+  ],
+  [
+    "09",
+    "09-ordem-limite-paginacao",
+    "",
+    "Ordem, limite e paginação",
+    "Definir paginação determinística e comparar offset e cursor."
+  ],
+  [
+    "10",
+    "10-dependencias-normalizacao",
+    "",
+    "Dependências e normalização",
+    "Reconhecer anomalias e decompor preservando informação."
+  ],
+  [
+    "11",
+    "11-restricoes-evolucao",
+    "",
+    "Restrições e evolução de esquema",
+    "Planejar mudança de esquema com dados existentes."
+  ],
+  [
+    "12",
+    "12-paginas-organizacao",
+    "",
+    "Páginas e organização física",
+    "Relacionar registros, páginas e custo de leitura."
+  ],
+  [
+    "13",
+    "13-indice-btree",
+    "",
+    "Índice B+ tree",
+    "Comparar busca por árvore e varredura."
+  ],
+  [
+    "14",
+    "14-indices-compostos",
+    "",
+    "Índices compostos e cobertura",
+    "Escolher ordem das colunas para um acesso."
+  ],
+  [
+    "15",
+    "15-planos-seletividade",
+    "",
+    "Planos, estatísticas e seletividade",
+    "Justificar acesso sequencial ou indexado pelas estimativas."
+  ],
+  [
+    "16",
+    "16-algoritmos-join",
+    "",
+    "Algoritmos de JOIN",
+    "Comparar nested loop, hash e merge sob restrições."
+  ],
+  [
+    "17",
+    "17-transacoes-atomicidade",
+    "",
+    "Transações e atomicidade",
+    "Definir fronteiras de commit e rollback."
+  ],
+  [
+    "18",
+    "18-isolamento-anomalias",
+    "",
+    "Isolamento e anomalias",
+    "Relacionar históricos a garantias de isolamento."
+  ],
+  [
+    "19",
+    "19-locks-deadlocks",
+    "",
+    "Locks e deadlocks",
+    "Identificar ciclos de espera e estratégia de recuperação."
+  ],
+  [
+    "20",
+    "20-mvcc-snapshots",
+    "",
+    "MVCC e snapshots",
+    "Explicar visibilidade de versões e conflitos de escrita."
+  ],
+  [
+    "21",
+    "21-serializabilidade",
+    "",
+    "Serializabilidade e invariantes",
+    "Distinguir snapshot de execução equivalente a serial."
+  ],
+  [
+    "22",
+    "22-wal-durabilidade",
+    "",
+    "WAL e durabilidade",
+    "Aplicar ordem log antes da página e commit durável."
+  ],
+  [
+    "23",
+    "23-checkpoint-recuperacao",
+    "",
+    "Checkpoint e recuperação",
+    "Reconstruir estado após falha com hipóteses explícitas."
+  ],
+  [
+    "24",
+    "24-backup-restauracao",
+    "",
+    "Backup e restauração",
+    "Relacionar cópia, log e ponto de recuperação."
+  ],
+  [
+    "25",
+    "25-replicacao-introducao",
+    "",
+    "Replicação: introdução",
+    "Distinguir persistência local de visibilidade em réplica."
+  ],
+  [
+    "26",
+    "26-design-banco-minimo",
+    "",
+    "Design de um banco mínimo",
+    "Integrar esquema, consulta, índice e transação em requisitos."
+  ]
+]

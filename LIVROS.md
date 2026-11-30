@@ -242,7 +242,7 @@ A validação de fechamento passou com **541 testes Node, 25 suítes, zero falha
 
 Modelos permanecem didáticos: não executam switches, rádio, Docker ou QUIC reais; timers, filas e políticas simplificadas têm contratos nas páginas. A conclusão se refere ao roteiro curricular aprovado e à verificação automatizada disponível, sem afirmar inspeção visual ou operação real. Não há capítulos de Redes apenas planejados.
 
-Próxima fase: **Fase 4 — `db_sys` → `perf_eng`**. Primeiro detalhar roteiro e critérios de bancos (modelo relacional, consultas/SQL, índices/planos, isolamento e WAL/recuperação), criar livro e capítulo ouro; depois performance usa a base de redes, arquitetura e dados. Esses livros ainda não foram criados. Sistemas distribuídos, cloud completo e orquestração seguem na Fase 5.
+Próxima fase: **Fase 4 — `db_sys` → `perf_eng`**. Primeiro detalhar roteiro e critérios de bancos (modelo relacional, consultas/SQL, índices/planos, isolamento e WAL/recuperação), criar livro e capítulo ouro; depois performance usa a base de redes, arquitetura e dados. `db_sys` foi criado: roteiro de 26 capítulos e 01–26 publicados, com aceite do livro concluído; `perf_eng` ainda não foi criado. Sistemas distribuídos, cloud completo e orquestração seguem na Fase 5.
 
 ## Livros no repositório
 
@@ -264,7 +264,7 @@ Cada linha descreve o escopo de um caderno, publicado ou futuro. Tópicos entre 
 
 | Slug proposto | Foco do caderno | Tópicos centrais (não exaustivo) |
 | --- | --- | --- |
-| `db_sys` | Dados e transações | modelo relacional, álgebra/SQL mental, índices, planos, isolamento, WAL, replicação intro |
+| [`db_sys`](db_sys/README.md) — 26/26 publicados | Dados e transações | modelo relacional, álgebra/SQL mental, índices, planos, isolamento, WAL, replicação intro |
 | `dist_sys` | Sistemas distribuídos | tempo e ordem, falhas, partições, réplicas, leader/follower, linearizabilidade × eventual |
 | `dist_ops` | Operação distribuída | microservices (limites), cloud computing (IaaS/PaaS/SaaS, regiões/zonas, IAM, redes/armazenamento, elasticidade, serverless, IaC e custos), deploy de contêineres e orquestração/Kubernetes, observability (logs/métricas/traces), SLOs, capacity |
 | `dist_res` | Resiliência na prática | timeout, retry, idempotency keys, circuit breaker, bulkhead, backpressure |
@@ -379,3 +379,6 @@ Lista canônica alinhada ao [README.md](README.md#mapa-de-fundamentos-cs--softwa
 | Performance | Medir antes de otimizar; filas e tail latency | `perf_eng` |
 
 Fundamentos **transversais** (capítulos ou seções recolhidas em vários livros): ética profissional, versionamento/CI, leitura de RFC/docs, escrita clara, estimativa e risco.
+## Fase 4 curricular — bancos concluído; performance pendente
+
+Primeiro passo concluído: livro [Bancos de dados](db_sys/README.md), roteiro canônico de 26 slugs e capítulo ouro `01-tabelas-chaves-integridade` publicado. Blocos: fundamentos/SQL (01–09), esquema (10–11), armazenamento/índices/planos (12–16), transações (17–21), recuperação/réplica/design (22–26). Onda 02–04 concluída: esquema, SELECT e NULL, com laboratórios e gabaritos. Onda 05–10 concluída: JOIN, OUTER JOIN, agregações, EXISTS, paginação e normalização. Onda 11–20 concluída: evolução, armazenamento/índices/planos e transações até MVCC. Onda final 21–26 concluída: serializabilidade/invariantes, WAL/durabilidade, checkpoint/recuperação, backup/restauração, replicação introdutória e projeto integrado de reservas. **db_sys26/26, aceite do livro concluído**: 81 testes Node/VM (70 do livro + 11 de infraestrutura), validação estática dos26, recursos/navegação, gabaritos únicos finais fechados e manutenção idempotente. Limites e evidências em [db_sys/README.md](db_sys/README.md). Sem banco ou navegador reais. **A Fase4 permanece em andamento:** próximo passo é criar roteiro, critérios e capítulo ouro de perf_eng; nenhum capítulo desse caderno foi criado. Ele usará a base de arquitetura, redes e dados para medição, filas, utilização, latência e diagnóstico. Distribuição, consenso e cloud completo continuam na Fase5.

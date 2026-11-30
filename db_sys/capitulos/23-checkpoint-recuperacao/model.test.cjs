@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),M=require('./model.js');
+test('Checkpoint e recuperação: decisão e contraprova',()=>{assert.deepEqual(M.inspect().recovered,{A:70,B:80});assert.equal(M.inspect({checkpoint:'4'}).scanned,1);assert.equal(M.inspect({end:3,checkpoint:'4'}).valid,false);});
+test('adaptador preserva evidência e entradas',()=>{const input={end:3,checkpoint:'0',flush:true};const before=JSON.stringify(input);assert.deepEqual(M.evaluate(input),M.inspect(input).rows);assert.equal(JSON.stringify(input),before);assert.ok(M.evaluate(input).every(r=>r.length===4));});

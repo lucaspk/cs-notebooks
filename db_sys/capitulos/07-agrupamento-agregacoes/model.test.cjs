@@ -1,0 +1,2 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const model=require('./model.js');
+test('fenômeno do capítulo 07',()=>{assert.equal(model.inspect().result.length,3);assert.equal(model.inspect({filter:true}).result.length,1);assert.deepEqual(model.inspect({filter:true,minimum:30,group:'all',having:0}).result,[{team:'Todos',count:0,known:0,sum:null,avg:null}]);assert.deepEqual(model.evaluate({}),model.inspect().rows);});

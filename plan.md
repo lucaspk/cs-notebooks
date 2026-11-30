@@ -1,6 +1,7 @@
 # Plano — deduplicação shared (`_shared/`, `lab-kit`, partials)
 
 **Status:** Infra das fases 1–5 e revisão estrutural dos 61 capítulos concluídas. Em 2026-11-26: scaffold completo, componentes de laboratório, validação estática, consistência de metadados e quatro referências implementados. Testes reais de navegador excluídos por solicitação do usuário. Sem PR/push nesta sessão.
+**Progresso curricular atual:** `db_sys` concluído, 26/26; próximo caderno `perf_eng` ainda planejado. Evidências no fechamento ao final deste arquivo e no WORKBOARD. As ondas abaixo são registros históricos.
 **Público:** agente que mantém a infraestrutura
 **Contexto:** análise 80/20 de duplicação em ~60 capítulos e 5 livros — ver conversa que originou este arquivo.
 
@@ -327,3 +328,38 @@ Limites conscientes: banco, threads e checagem estática real não são executad
 - [x] Fechamento: 100 testes de Redes/infra, 541 testes e 25 suítes na regressão dos nove livros; maintain-all e manutenção idempotente verdes.
 
 Testes reais de navegador continuam excluídos por preferência do usuário; publicação/commit/push não executados. Próxima fase curricular é dados/performance, registrada em LIVROS.md e WORKBOARD.md.
+
+### Aplicação em Bancos — início curricular em 2026-11-27
+
+Livro `db_sys` criado com roteiro de 26 capítulos, capítulo ouro 01 publicado, gabarito e laboratório por componentes. Reutiliza a infraestrutura existente sem introduzir outra cópia de prática ou CSS base. 02–26 são planejamento; `perf_eng` ainda não criado. Isto registra progresso curricular, sem alterar o estado das fases técnicas deste plano. Validação Node/VM e estática, sem testes reais de navegador.
+
+### Bancos — onda de fundamentos em 2026-11-28
+
+`db_sys` agora 4/26: publicados 02-modelo-relacional-esquema, 03-select-projecao-filtro e 04-null-logica-tres-valores. Domínio compartilhado em lib/relational.js com adaptadores browser/Node; componentes existentes, sem mudança de infraestrutura. Gabaritos e navegação sincronizados; 24 testes Node/VM, validação estática e manutenção idempotente. Próximos 05–07; 05–26 e perf_eng ainda planejados. Sem testes reais de navegador ou banco.
+
+### Bancos — consultas e esquema em 2026-11-29
+
+- [x] Capítulos 05–10 publicados: JOIN, OUTER JOIN, agregações, EXISTS, paginação e normalização; db_sys 10/26.
+- [x] Biblioteca pura query-design.js, seis adaptadores e apps por componentes; navegação 04–10 e gabaritos sincronizados.
+- [x] 38 testes Node/VM, validação estática 01–10, recursos, gabaritos finais fechados e manutenção idempotente.
+
+11–26 e perf_eng continuam planejados; próxima onda curricular 11–13. Sem mudança nas fases técnicas deste plano, sem testes reais de navegador ou banco. Os modelos não interpretam SQL, medem custo nem oferecem snapshot de paginação.
+
+### Bancos — armazenamento e transações até20 em 2026-11-29
+
+- [x] Publicados 11–20: evolução de esquema, páginas, B+ tree, índices compostos, planos, JOIN físico, atomicidade, isolamento, locks e MVCC; db_sys20/26.
+- [x] Bibliotecas puras storage.js/transactions.js, dez apps por componentes e gabaritos sincronizados; navegação10–20.
+- [x] Adaptadores normalizam IDs com hífen e selects numéricos; VM usa campos reais e strings como no DOM.
+- [x] 61 testes Node/VM, validação estática01–20, recursos, gabaritos finais fechados, sintaxe e manutenção idempotente.
+
+21–26 e perf_eng seguem planejados; próxima onda21–23. Sem testes reais de navegador ou banco. Não altera o aceite das fases técnicas deste plano. Custos, isolamento, falhas e retenção são modelos sob hipóteses explícitas.
+
+
+### Bancos — fechamento do livro em 2026-11-29
+
+- [x] Publicados21–26: serializabilidade, WAL, recuperação, backup, replicação introdutória e design integrado. **db_sys26/26, aceite do livro concluído**.
+- [x] recovery-design.js puro, seis adaptadores/apps, exercícios específicos e gabaritos completos; navegação20–26 e sumário regenerados.
+- [x] 81 testes Node/VM (70 livro + 11 infra): matrizes de log/flush/checkpoint/cadeia/barreiras, invariantes de reservas e seis apps clássicos com campos reais/selects string.
+- [x] Validação estática01–26, recursos, gabaritos únicos finais fechados, sintaxe, manutenção idempotente e diff verdes; catálogo/roteiro/quadro atualizados.
+
+Fase4 curricular ainda em andamento: próximo passo é preparar roteiro, critérios e capítulo ouro de perf_eng, ainda não criado. Nenhum capítulo de db_sys apenas planejado. Protocolos22/23 distintos e declarados; sem banco/navegador reais, ARIES/SSI, consenso ou métricas reais de RPO/RTO. A entrega curricular não muda o aceite histórico das fases técnicas de infraestrutura deste plano.

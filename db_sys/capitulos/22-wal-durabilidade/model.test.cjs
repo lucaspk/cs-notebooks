@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),M=require('./model.js');
+test('WAL e durabilidade: decisão e contraprova',()=>{assert.deepEqual(M.inspect().recovered,{A:100,B:50});assert.deepEqual(M.inspect({stable:3,flush:'none'}).recovered,{A:70,B:80});assert.equal(M.inspect({stable:0,enforce:false}).recovered,null);});
+test('adaptador preserva evidência e entradas',()=>{const input={stable:3,flush:'none',enforce:false};const before=JSON.stringify(input);assert.deepEqual(M.evaluate(input),M.inspect(input).rows);assert.equal(JSON.stringify(input),before);assert.ok(M.evaluate(input).every(r=>r.length===4));});

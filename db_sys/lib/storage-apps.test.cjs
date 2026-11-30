@@ -1,0 +1,11 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const {field}=require('../../_shared/lab-components.js');
+test('dez apps clássicos com valores reais de select, campos válidos e todos os controles',()=>{
+ const cases=[['11-restricoes-evolucao',{mode:'direct',stage:4,duplicate:false,incoming:false}],['12-paginas-organizacao',{count:120,'page-size':'512','record-size':116,layout:'scattered',access:'direct',target:20,cached:3}],['13-indice-btree',{count:128,fanout:'2',low:1,width:0}],['14-indices-compostos',{order:'day-tenant',tenant:'B',minimum:1,projection:'amount',include:true}],['15-planos-seletividade',{actual:50,estimate:10,layout:'clustered',random:1,covering:true}],['16-algoritmos-join',{algorithm:'nested','left-repeat':2,'right-repeat':2,memory:1,sorted:true}],['17-transacoes-atomicidade',{mode:'autocommit',amount:20,failure:'none'}],['18-isolamento-anomalias',{scenario:'dirty',level:'snapshot'}],['19-locks-deadlocks',{order:'same',resolve:'none'}],['20-mvcc-snapshots',{mode:'statement',start:'6',writer:'active',own:true,oldest:'6'}]];
+ for(const [slug,changes] of cases){let config;const context=vm.createContext({PlaygroundComponents:{mount(host,c){assert.equal(host,'#chapter-lab');config=c;c.fields.forEach(f=>field(f));}}});const lib=+slug.slice(0,2)<=16?'storage':'transactions';const dir=path.resolve(__dirname,'../capitulos',slug);
+ for(const file of [path.join(__dirname,lib+'.js'),path.join(dir,'model.js'),path.join(dir,'app.js')])vm.runInContext(fs.readFileSync(file,'utf8'),context);
+ const defaults=Object.fromEntries(config.fields.map(f=>[f.id,f.type==='select'?String(f.value):f.value]));assert.ok(config.evaluate(defaults).every(row=>row.length===4));
+ for(const [key,value] of Object.entries(changes)){let base={...defaults};if(slug.startsWith('20')&&key==='oldest')base.start='6';assert.notEqual(JSON.stringify(config.evaluate({...base,[key]:value})),JSON.stringify(config.evaluate(base)),slug+' '+key);}
+ for(const f of config.fields){const variants=f.type==='select'?f.options.map(o=>String(o.value)):f.type==='checkbox'?[true,false]:[f.min,f.max];for(const value of variants)assert.doesNotThrow(()=>config.evaluate({...defaults,[f.id]:value}));}
+ }
+});

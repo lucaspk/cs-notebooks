@@ -1,0 +1,3 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),M=require('./model.js');
+test('Replicação: introdução: decisão e contraprova',()=>{assert.equal(M.inspect().value,90);assert.equal(M.inspect({wait:true}).value,null);assert.equal(M.inspect({received:4,wait:true}).value,60);});
+test('adaptador preserva evidência e entradas',()=>{const input={received:4,applied:3,policy:'apply',route:'primary',token:3,wait:true};const before=JSON.stringify(input);assert.deepEqual(M.evaluate(input),M.inspect(input).rows);assert.equal(JSON.stringify(input),before);assert.ok(M.evaluate(input).every(r=>r.length===4));});
