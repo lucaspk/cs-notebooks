@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banco: planos e contenção · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/resources.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="18-banco-planos-contencao" data-practice-mc="mc-ch18">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../17-n-mais-um-batching/index.html">← 17 · N+1 e batching</a><span>18 · Banco: planos e contenção</span><a href="../19-memoria-alocacao-gc/index.html">19 · Memória, alocação e pausas →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 18</p><h1>Banco: planos e contenção</h1><p class="chapter-objective">Distinguir acesso caro de espera por recurso compartilhado.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Resposta alta de uma consulta prova que o plano consumiu todo esse tempo em CPU?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Um plano define como acessar dados. Contenção é esperar por um recurso compartilhado, como lock. Uma consulta pode ser lenta porque faz muito trabalho ou porque aguarda outra; distinguir serviço de espera orienta a intervenção.</p><p>Todas as consultas chegam em0 e retornam o mesmo resultado. O custo de scan ou index é informado pelo estudante; index não é necessariamente mais barato. Com lock, a região crítica cobre o acesso inteiro e serializa FCFS. Sem lock, há recursos independentes ilimitados. A espera é início−chegada e resposta é espera+serviço.</p><h2>Exemplo trabalhado</h2><p>Quatro consultas e scan20 com lock: inícios0,20,40,60; respostas20,40,60,80; espera média30 e resposta média50. Index5 com lock dá espera7,5 e resposta12,5. Scan sem lock tem resposta20 e trabalho total80: sobrepor não elimina trabalho.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Compare scan com lock, index com lock e scan sem lock. Registre trabalho total, espera média e resposta média.<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Banco: planos e contenção"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Faça index30 e scan20. O nome index garante ganho? Fixe um plano e varie a quantidade de consultas com lock ligado/desligado.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Quatro scans de20 ms com lock têm resposta média50 ms. Quanto disso é espera média?</p><div class="choice-list"><label><input type="radio" name="mc-ch18" value="a">A — Zero, pois todo tempo de resposta é trabalho de acesso.</label><label><input type="radio" name="mc-ch18" value="b">B — 30 ms; os20 ms restantes são serviço.</label><label><input type="radio" name="mc-ch18" value="c">C — 50 ms; o acesso não realiza trabalho.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Proponha uma investigação que separe plano caro de lock longo. Liste uma mudança de acesso e outra de região crítica, preservando isolamento.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Por que encurtar serviço dentro do lock pode reduzir também a espera dos demais?<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Uma query de produção ficou lenta após mais concorrência. Que plano real e medidas de bloqueio você coletaria?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Custos de planos são entradas sintéticas; sem otimizador, seletividade, cache de páginas, CPU compartilhada ou lock manager real. Remover lock no modelo não autoriza remover sincronização necessária à correção.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. Resposta inclui espera; CPU, I/O e bloqueio precisam de medidas separadas.</p>
+        <h4>Previsão</h4>
+        <p>Scan/lock:trabalho80,espera30,resposta50,fim80. Index/lock:20,7.5,12.5,20. Scan sem lock:80,0,20,20.</p>
+        <h4>Comparação</h4>
+        <p>Index30 fica mais caro que scan20; o nome não determina custo. Com lock a espera cresce com concorrentes; sem lock permanece0 por hipótese ideal.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>B correta: 30 ms; os20 ms restantes são serviço. A omite a espera acumulada pelos locks. C omite os20 ms de serviço por consulta.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir plano/cardinalidade e tempo de lock separados; mudanças devem preservar resultado e isolamento, sem simplesmente apagar lock.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Cada liberação ocorre antes, antecipando todos os seguintes no encadeamento FCFS.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Plano e linhas estimadas/reais, acesso a páginas/I/O, tempo CPU, espera lock, bloqueadores e duração das transações.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../17-n-mais-um-batching/index.html">← 17 · N+1 e batching</a><span>18 · Banco: planos e contenção</span><a href="../19-memoria-alocacao-gc/index.html">19 · Memória, alocação e pausas →</a></nav>
+</main></body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cache: hits, misses e custo · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/resources.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="15-cache-hit-miss" data-practice-mc="mc-ch15">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../14-retries-amplificacao/index.html">← 14 · Retries e amplificação</a><span>15 · Cache: hits, misses e custo</span><a href="../16-cache-capacidade-localidade/index.html">16 · Capacidade e localidade de cache →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 15</p><h1>Cache: hits, misses e custo</h1><p class="chapter-objective">Calcular custo médio sem ignorar misses e aquecimento.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Uma taxa alta de hits basta para prever o ganho sem conhecer os custos?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Hit encontra uma chave no cache; miss exige a origem. O custo de consultar o cache é pago também no miss. Aquecimento é o período em que entradas necessárias ainda não foram carregadas.</p><p>Sequência de acessos serial, cache vazio, capacidade ilimitada e dados imutáveis. Um miss carrega a chave; um hit posterior custa só lookup. Com cache desativado todo acesso vai à origem sem lookup. Cada chave devolve o mesmo resultado nos dois modos. Não há TTL, invalidação, escrita ou concorrência.</p><h2>Exemplo trabalhado</h2><p>A,B,A,B,A,B com lookup1 e origem20:2 misses de21 e4 hits de1, total46 e média46/6≈7,667 ms. Sem cache:120. Só A,B tem dois misses, total42 contra40 sem cache: cache pode custar mais numa sequência fria.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Calcule custo frio de A,B e custo de A,B,A,B,A,B. Compare com cache desativado sem excluir o aquecimento.<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Cache: hits, misses e custo"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Use A,B,C,D e depois A,A,A,A, mantendo quantidade e custos. Varie lookup e verifique quando o overhead supera o benefício.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Qual fórmula vale com cache habilitado, taxa de hit h e custo de origem O?</p><div class="choice-list"><label><input type="radio" name="mc-ch15" value="a">A — h×lookup: o miss é gratuito.</label><label><input type="radio" name="mc-ch15" value="b">B — lookup + (1−h)×O, incluindo lookup nos misses.</label><label><input type="radio" name="mc-ch15" value="c">C — O/(1−h), porque hits aumentam trabalho de origem.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Escolha uma sequência e estime hits, chamadas de origem e tempo. Declare uma política de correção para dados mutáveis fora deste laboratório.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Por que medir somente o trecho aquecido pode exagerar benefício para tarefas curtas?<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Um cache reduziu chamadas mas serviu dados antigos. Que contrato precisa ser avaliado junto com performance?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Entradas alfanuméricas separadas por vírgulas, até60; cache ilimitado e lookup constante. Não modela serialização, distribuição de tamanhos, TTL, invalidação ou cache stampede.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. Precisamos de lookup, custo dos misses e população que inclui aquecimento.</p>
+        <h4>Previsão</h4>
+        <p>A,B:42 contra40. Sequência padrão:46 contra120,4 hits e2 misses, média46/6.</p>
+        <h4>Comparação</h4>
+        <p>Quatro chaves únicas:4 misses; quatro A:1 miss e3 hits. Lookup é pago quatro vezes em ambos.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>B correta: lookup + (1−h)×O, incluindo lookup nos misses. A omite origem nos misses e lookup nesses acessos. C inverte o efeito de reduzir misses; o custo é uma soma ponderada.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir conta por acesso e contrato de atualização/invalidação que preserve semântica.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>O trecho quente exclui os misses de carregamento que a tarefa curta paga proporcionalmente mais.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Frescura, invalidação, TTL, consistência e tolerância a dado antigo; ganho não substitui correção.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../14-retries-amplificacao/index.html">← 14 · Retries e amplificação</a><span>15 · Cache: hits, misses e custo</span><a href="../16-cache-capacidade-localidade/index.html">16 · Capacidade e localidade de cache →</a></nav>
+</main></body></html>

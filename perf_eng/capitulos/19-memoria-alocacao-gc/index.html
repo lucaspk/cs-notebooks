@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memória, alocação e pausas · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/resources.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="19-memoria-alocacao-gc" data-practice-mc="mc-ch19">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../18-banco-planos-contencao/index.html">← 18 · Banco: planos e contenção</a><span>19 · Memória, alocação e pausas</span><a href="../20-io-banda-latencia/index.html">20 · I/O: banda e latência →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 19</p><h1>Memória, alocação e pausas</h1><p class="chapter-objective">Relacionar alocação, retenção e pausas sob modelo declarado.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Total alocado e memória viva ao fim são necessariamente iguais?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Alocação cria objetos; retenção mantém objetos alcançáveis. Garbage collection recupera memória de objetos sem referências úteis. Alocar muito e reter muito são pressões diferentes: uma coleta não pode liberar o que continua vivo.</p><p>Heap vazio. Cada operação primeiro precisa reservar A MiB e, ao terminar, retém R MiB até o fim do lote, com 0≤R≤A. Se usado+A excede heap, uma coleta ideal reduz usado para vivo e cobra pausa fixa. Se ainda não cabe, a operação falha sem executar; o lote para. Igualar exatamente o limite não dispara coleta. Todo retido anterior permanece vivo; sem fragmentação.</p><h2>Exemplo trabalhado</h2><p>Seis operações, A4, R0, heap16: as quatro primeiras usam16; antes da quinta há uma coleta; terminam6, total alocado24, vivo0, usado8 e pausa5. Com R4, após quatro operações vivo16; a coleta antes da quinta não libera nada, ocorre falta de espaço e só4 terminam.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Compare R0 e R4 no exemplo. Quantas operações concluem, quantas coletas ocorrem e quanto é recuperado?<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Memória, alocação e pausas"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Com R0, compare heap16 e24. Depois mantenha heap16 e use R2. Separe alocado acumulado, vivo e usado antes/depois da coleta.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Por que o caso R4 falha mesmo executando uma coleta?</p><div class="choice-list"><label><input type="radio" name="mc-ch19" value="a">A — Coleta deve liberar todos os objetos, inclusive alcançáveis.</label><label><input type="radio" name="mc-ch19" value="b">B — A pausa de5 ms ocupa5 MiB do heap.</label><label><input type="radio" name="mc-ch19" value="c">C — Os16 MiB continuam vivos; não há espaço para mais4 MiB.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Proponha redução de alocação e redução de retenção para um pipeline, com evidência distinta para cada hipótese. Não descarte dados ainda necessários.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Por que aumentar heap pode reduzir frequência de coleta sem corrigir retenção ilimitada?<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Um serviço teve pausas e crescimento de memória. Que séries de alocação, heap pós-coleta e referências você pediria?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Coletor ideal stop-the-world de pausa fixa; não modela gerações, compactação, RSS, stacks ou runtime específico. Falta de espaço do modelo não prevê OOM real. Retido>A é rejeitado por incoerência.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. Objetos podem morrer; alocação é acumulada, vivo é retido.</p>
+        <h4>Previsão</h4>
+        <p>R0:6 concluem,1 coleta recupera16,pausa5,vivo0. R4:4 concluem,1 coleta recupera0,falha na quinta,vivo16.</p>
+        <h4>Comparação</h4>
+        <p>R0 heap24:6 concluem sem coleta,usado24. R2 heap16:6 concluem,1 coleta,pausa5,vivo12,usado16.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>C correta: Os16 MiB continuam vivos; não há espaço para mais4 MiB. A liberaria objetos vivos e violaria a semântica de referências. B confunde unidade temporal com volume.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir hipótese de objetos temporários versus referências mantidas, métricas independentes e preservação da semântica.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Mais capacidade adia o limite; uma população viva crescente não se torna coletável pelo aumento do heap.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Taxa de alocação, vivo após coleta, frequência/duração das pausas, caminho de referências e memória fora do heap.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../18-banco-planos-contencao/index.html">← 18 · Banco: planos e contenção</a><span>19 · Memória, alocação e pausas</span><a href="../20-io-banda-latencia/index.html">20 · I/O: banda e latência →</a></nav>
+</main></body></html>

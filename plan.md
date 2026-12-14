@@ -1,7 +1,7 @@
 # Plano — deduplicação shared (`_shared/`, `lab-kit`, partials)
 
 **Status:** Infra das fases 1–5 e revisão estrutural dos 61 capítulos concluídas. Em 2026-11-26: scaffold completo, componentes de laboratório, validação estática, consistência de metadados e quatro referências implementados. Testes reais de navegador excluídos por solicitação do usuário. Sem PR/push nesta sessão.
-**Progresso curricular atual:** `db_sys` concluído, 26/26; próximo caderno `perf_eng` ainda planejado. Evidências no fechamento ao final deste arquivo e no WORKBOARD. As ondas abaixo são registros históricos.
+**Progresso curricular atual:** Fase4 concluída: `db_sys`26/26 e `perf_eng`24/24,50 capítulos publicados e revisados; aceite integrado com137 testes locais verdes. Próximo planejamento curricular: Fase5. Evidências no fechamento ao final deste arquivo e no WORKBOARD. As ondas abaixo são registros históricos.
 **Público:** agente que mantém a infraestrutura
 **Contexto:** análise 80/20 de duplicação em ~60 capítulos e 5 livros — ver conversa que originou este arquivo.
 
@@ -363,3 +363,44 @@ Livro `db_sys` criado com roteiro de 26 capítulos, capítulo ouro 01 publicado,
 - [x] Validação estática01–26, recursos, gabaritos únicos finais fechados, sintaxe, manutenção idempotente e diff verdes; catálogo/roteiro/quadro atualizados.
 
 Fase4 curricular ainda em andamento: próximo passo é preparar roteiro, critérios e capítulo ouro de perf_eng, ainda não criado. Nenhum capítulo de db_sys apenas planejado. Protocolos22/23 distintos e declarados; sem banco/navegador reais, ARIES/SSI, consenso ou métricas reais de RPO/RTO. A entrega curricular não muda o aceite histórico das fases técnicas de infraestrutura deste plano.
+
+
+### Performance — início curricular em 2026-11-30
+
+- [x] Criado perf_eng pela ferramenta canônica; roteiro24 e critérios de aceite em quatro ondas.
+- [x] 01-medir-antes-otimizar com carga, aquecimento, deriva de ordem e instrumentação; modelo puro, lab por componentes, aplicação/checkpoints e gabarito completo.
+- [x] 15 testes Node/VM (4 livro +11 infra), validação estática, gabarito único final fechado, recursos, sintaxe, manutenção idempotente e diff verdes.
+
+Próxima onda02–04: latência/throughput, distribuições/percentis e experimentos/variabilidade. 02–24 somente planejados. Fase4 permanece em andamento. Sem benchmark/navegador real; não modifica o aceite das fases técnicas deste plano.
+
+### Performance — onda02–10 concluída em 2026-11-30
+
+- [x] Publicados02-latencia-throughput,03-distribuicoes-percentis,04-experimentos-variabilidade,05-profiling-caminho-critico,06-amdahl-orcamento,07-utilizacao-saturacao,08-fila-servidor,09-lei-little,10-variabilidade-filas.
+- [x] Contexto/exemplo antes da previsão, labs com unidades/fronteiras, comparação, MC com justificativa dupla, aplicação, checkpoints e gabaritos finais completos.
+- [x] Domínio compartilhado em perf_eng/lib; modelos puros browser/Node, teste de agendas por ticks e de integral de população, scripts clássicos em VM com campos reais.
+- [x] Navegação01–10, sumário/mapa, README/catálogos/WORKBOARD e manutenção sincronizados.
+
+Validação: `node --test _tools/*.test.mjs _shared/*.cjs perf_eng/lib/*.test.cjs perf_eng/capitulos/*/model.test.cjs` —35 verdes (24 livro +11 infra); estática dos10, recursos, gabaritos únicos fechados após limites, sintaxe e idempotência. Não altera o aceite histórico das fases técnicas. Sem benchmark/navegador real, commit ou push.
+
+Estado curricular: db_sys26/26;perf_eng10/24. Próximos11–14 (pools, admissão, timeout, retries);11–24 somente planejados. Aceite do livro e Fase4 ainda pendente. Limites específicos em perf_eng/README.md e capítulos: modelos determinísticos sem medição real/inferência estatística, tetos necessários sem promessa de latência, filas finitas sem equilíbrio presumido e Little com bordas explícitas.
+
+## Entrega curricular — performance11–20 (2026-12-04)
+
+- [x] Pools/CPU/I/O, admissão e espera externa, timeout/cancelamento, retries com orçamento/backoff.
+- [x] Cache frio/custo, LRU/FIFO/localidade, N+1/batching, acesso versus lock, alocação/retenção/GC, banda/latência/profundidade.
+- [x] Dez labs, gabaritos completos, navegação01–20, mapa, sumário e catálogo atualizados.
+- [x] 57 testes locais Node/VM (46 livro +11 infra); manutenção, validação estática, gabaritos finais fechados e idempotência.
+- [x] Concluir21–24 e aceite integrado (2026-12-04): cauda/fan-out, carga aberta/fechada, capacidade/SLOs e projeto mínimo.
+
+Estado atual: db_sys26/26; perf_eng20/24,21–24 apenas planejados. Fase4 ainda em andamento. Modelos determinísticos com limites explícitos; sem benchmarks, navegador ou serviços reais. Não confundir esta fase curricular com as fases históricas de infraestrutura acima.
+
+## Fechamento da Fase4 curricular — 2026-12-04
+
+- [x] Publicados21-tail-fanout,22-carga-aberta-fechada,23-capacidade-slos,24-design-performance-minimo; perf_eng24/24.
+- [x] Modelos teóricos de máximo/correlação, agendas aberta/fechada, grade de carga com erros/latência/folga e projeto comparativo sob contrato comum.
+- [x] Labs/gabaritos completos, navegação01–24, mapa/sumário/hub/README/LIVROS/WORKBOARD atualizados.
+- [x] Aceite do livro:67 testes locais (56 livro +11 infra); aceite integrado db_sys/perf_eng:137 (126 livros +11 infra),50 páginas validadas, recursos/gabaritos/navegação e manutenção idempotente.
+
+**Fase4 concluída no escopo aprovado: db_sys26/26 + perf_eng24/24.** Sem banco, benchmark ou navegador reais. Limitações e evidências nos READMEs; simulação finita e dados preservados por hipótese não garantem desempenho/correção em produção. Registros de ondas acima são históricos e não alteram as fases técnicas deste plano.
+
+Próximo trabalho curricular: detalhar roteiros e critérios de aceite da Fase5 (sistemas distribuídos, operação e cloud) antes da autoria. Ainda não iniciado neste fechamento.

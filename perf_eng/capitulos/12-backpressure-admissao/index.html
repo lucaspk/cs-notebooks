@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Backpressure e admissão · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/demand.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="12-backpressure-admissao" data-practice-mc="mc-ch12">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../11-concorrencia-pools/index.html">← 11 · Concorrência e pools</a><span>12 · Backpressure e admissão</span><a href="../13-timeouts-cancelamento/index.html">13 · Timeouts e cancelamento →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 12</p><h1>Backpressure e admissão</h1><p class="chapter-objective">Limitar trabalho admitido e distinguir espera de rejeição.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Uma fila interna menor garante menor tempo total para todas as ofertas?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Admissão decide se trabalho entra no sistema. Rejeição recusa a oferta; backpressure pede que o produtor espere. Uma fila limitada protege recursos internos, mas adiar entrada não faz desaparecer o tempo de quem aguarda fora.</p><p>Um servidor FCFS atende serviço fixo. O limite inclui tarefa em serviço e tarefas em fila. Antes de cada oferta, conclusões no mesmo instante já liberaram capacidade. No modo adiar, cada oferta pode aguardar externamente até a primeira vaga; as ofertas externas são preservadas e processadas por ordem, sem limite de memória externo. Resposta é medida desde a oferta original.</p><h2>Exemplo trabalhado</h2><p>Oito ofertas em0, serviço10 e limite2: rejeitar admite2, rejeita6 e termina em20 ms. Adiar preserva8, conclui em80 e acumula210 req·ms de espera externa:0+0+10+20+30+40+50+60. O limite interno continua2.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Compare rejeitar e adiar no exemplo. Conte trabalho concluído, recusas e espera externa, sem chamar recusa de sucesso rápido.<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Backpressure e admissão"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Compare intervalo0 e10 com limite2. Depois aumente o limite para8. Como muda o local da espera e o número de ofertas atendidas?<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Qual leitura é correta ao comparar os modos no exemplo?</p><div class="choice-list"><label><input type="radio" name="mc-ch12" value="a">A — Rejeitar atende as mesmas oito ofertas sem custo externo.</label><label><input type="radio" name="mc-ch12" value="b">B — Adiar preserva as oito ofertas e desloca parte da espera para fora.</label><label><input type="radio" name="mc-ch12" value="c">C — Limitar a fila garante resposta zero para quem entrou.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Desenhe uma política com limite interno e limite externo, sinal de recusa e critério para o produtor desacelerar. Declare como medir tempo desde a oferta.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Por que contar somente latência após admissão pode esconder sobrecarga?<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Uma API ficou rápida após começar a rejeitar metade das chamadas. Que métricas faltam para avaliar a mudança?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Não simula protocolo de feedback nem produtor que altera a taxa. A fila externa é ilimitada neste lote; adiar não é uma solução de memória limitada completa.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não: medir desde a oferta e contabilizar recusas e espera externa.</p>
+        <h4>Previsão</h4>
+        <p>Rejeitar:2 atendidas/6 recusadas/fim20. Adiar:8/0/fim80/espera externa210.</p>
+        <h4>Comparação</h4>
+        <p>Com gap10 o servidor acompanha ofertas e não precisa recusar ou adiar; limite8 internaliza toda espera na rajada.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>B correta: Adiar preserva as oito ofertas e desloca parte da espera para fora. A ignora seis recusas no modo rejeitar. C ignora serviço e fila, ambos com custo positivo.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir limite de ambas as filas, recusa observável, reação do produtor e prazo fim a fim.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>O relógio iniciado depois da admissão omite a espera anterior.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Taxa oferecida, admitida, recusada, sucesso útil e latência fim a fim da mesma população.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../11-concorrencia-pools/index.html">← 11 · Concorrência e pools</a><span>12 · Backpressure e admissão</span><a href="../13-timeouts-cancelamento/index.html">13 · Timeouts e cancelamento →</a></nav>
+</main></body></html>

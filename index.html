@@ -2,9 +2,16 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f5f0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Playground">
   <base href="./">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <title>Playground · cs-notebooks</title>
   <link rel="stylesheet" href="_shared/playground.css">
   <script src="local-links.js" defer></script>
@@ -31,8 +38,16 @@
         <li><a class="chapter-link" href="prog_conc/index.html"><span class="chapter-number" aria-hidden="true">08</span><span class="chapter-description"><span class="eyebrow">FASE 3 · COMPLETA</span><strong>Programação concorrente</strong><span>29 capítulos — threads, locks, transações, mensagens.</span></span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="chapter-link" href="comp_net/index.html"><span class="chapter-number" aria-hidden="true">09</span><span class="chapter-description"><span class="eyebrow">FASE 3 · COMPLETA</span><strong>Redes de computadores</strong><span>31/31 publicados — LAN/IP, transporte, aplicações, segurança, contêineres e HTTP/3.</span></span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="chapter-link" href="db_sys/index.html"><span class="chapter-number" aria-hidden="true">10</span><span class="chapter-description"><span class="eyebrow">FASE 4 · LIVRO CONCLUÍDO</span><strong>Bancos de dados</strong><span>26/26 publicados — consultas, índices, transações, recuperação, backup, réplica e projeto integrado.</span></span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
+        <li><a class="chapter-link" href="perf_eng/index.html"><span class="chapter-number" aria-hidden="true">11</span><span class="chapter-description"><span class="eyebrow">FASE4 · CONCLUÍDO</span><strong>Engenharia de performance</strong><span>24/24 publicados — medição, filas, cache, cauda, capacidade/SLOs e projeto integrado.</span></span><span class="chapter-arrow" aria-hidden="true">→</span></a></li>
       </ol>
     </section>
   </main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

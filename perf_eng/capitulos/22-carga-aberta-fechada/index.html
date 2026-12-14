@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carga aberta e fechada · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/service.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="22-carga-aberta-fechada" data-practice-mc="mc-ch22">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../21-tail-fanout/index.html">← 21 · Cauda e fan-out</a><span>22 · Carga aberta e fechada</span><a href="../23-capacidade-slos/index.html">23 · Capacidade e objetivos de serviço →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 22</p><h1>Carga aberta e fechada</h1><p class="chapter-objective">Identificar omissão de espera em geradores que se autorregulam.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Um gerador que espera cada resposta consegue manter a taxa planejada quando o serviço fica lento?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Carga aberta agenda chegadas sem esperar respostas. Carga fechada faz o próximo envio depender da conclusão anterior: aqui há um cliente, que pensa g ms após cada resposta. Quando o serviço piora, esse cliente reduz a taxa de envio automaticamente.</p><p>Um servidor FCFS e serviço constante s, lote de N. Aberto: chegada i×g, com i começando em0. Fechado: primeiro envio em0, depois conclusão anterior+g. A tabela também mostra a agenda aberta ideal i×g e conclusão−ideal. No fechado essa segunda diferença é um contrafactual de demanda, não uma latência observada corrigida nem uma reconstrução estatística. P95 usa nearest-rank das respostas desde chegada efetiva. Vazão é N/fim do lote, incluindo drenagem.</p><h2>Exemplo trabalhado</h2><p>N8,g5,s10: aberto chega0,5,…,35 e termina10,20,…,80. Respostas10,15,…,45; P95=45 e vazão100 req/s no lote. Fechado chega0,15,…,105 e termina10,25,…,115; todas as respostas são10 e a vazão é8000/115≈69,565 req/s. O serviço não melhorou; o cliente deixou de oferecer a mesma carga.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Calcule chegadas, respostas e fim do lote nos dois modos do exemplo. Compare o P95 sem atribuir a diferença a um servidor mais rápido.<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Carga aberta e fechada"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Compare serviço2 e10, mantendo g5. Observe que o aberto não muda a agenda de chegadas, mas o fechado muda. Meça tempo desde chegada e desde agenda ideal separadamente.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>O fechado mostra P95 de10 ms e o aberto45 ms com o mesmo serviço. Qual explicação é válida?</p><div class="choice-list"><label><input type="radio" name="mc-ch22" value="a">A — O servidor do modo fechado executou cada serviço em menos de10 ms.</label><label><input type="radio" name="mc-ch22" value="b">B — O gerador fechado se autorregulou e deixou de oferecer as mesmas chegadas.</label><label><input type="radio" name="mc-ch22" value="c">C — Isso prova que o sistema atende200 req/s com P95 de10 ms sob carga aberta.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Proponha um ensaio simulado com taxa aberta, contagem de ofertas e falhas e uma fronteira de latência. Explique quando um modelo fechado representa usuários reais.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Por que omitir intervalos em que um gerador bloqueado não enviou pode esconder a reação a uma demanda externa?<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Um benchmark perdeu vazão durante uma pausa, mas manteve latência baixa. Que timestamps e comportamento do gerador você investigaria?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Lotes finitos, um cliente no modo fechado e servidor determinístico. Não implementa um gerador real nem correção de coordinated omission por amostragem. Think time é esperado depois da resposta; a diferença desde agenda ideal não deve ser chamada de medida real de um pedido inexistente.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. Ele envia só após resposta e think time; a taxa oferecida diminui.</p>
+        <h4>Previsão</h4>
+        <p>Aberto:fim80,P9545,vazão100. Fechado:fim115,P9510,vazão8000/115. As chegadas e populações temporais diferem.</p>
+        <h4>Comparação</h4>
+        <p>Serviço2 aberto:respostas2 sem fila; fechado chega a cada7. Serviço10 aberto acumula fila; fechado continua sem fila por esperar.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>B correta: O gerador fechado se autorregulou e deixou de oferecer as mesmas chegadas. A confunde mudança de carga com redução do tempo de serviço, que continua10 ms. C usa populações distintas para afirmar que o sistema suporta a taxa aberta.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir agenda aberta, relógio desde oferta, população e falhas; fechado é válido para clientes que realmente aguardam resposta antes de nova ação.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>O gerador altera o estímulo quando a resposta demora, excluindo demanda que um processo aberto continuaria gerando.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Agendado/envio/chegada/conclusão, taxa oferecida, pausas e bloqueio do cliente, timeouts e recusas. Não reconstruir latência observada só com o ideal.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../21-tail-fanout/index.html">← 21 · Cauda e fan-out</a><span>22 · Carga aberta e fechada</span><a href="../23-capacidade-slos/index.html">23 · Capacidade e objetivos de serviço →</a></nav>
+</main></body></html>

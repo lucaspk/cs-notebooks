@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Concorrência e pools · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/demand.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="11-concorrencia-pools" data-practice-mc="mc-ch11">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../10-variabilidade-filas/index.html">← 10 · Variabilidade e filas</a><span>11 · Concorrência e pools</span><a href="../12-backpressure-admissao/index.html">12 · Backpressure e admissão →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 11</p><h1>Concorrência e pools</h1><p class="chapter-objective">Justificar limite de concorrência e custo de espera.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Qual é a diferença entre aumentar tarefas simultâneas e aumentar capacidade de CPU?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Um pool limita tarefas em andamento. Um slot é ocupado desde o início da tarefa até sua conclusão, inclusive durante I/O. Concorrência permite sobrepor esperas; paralelismo de CPU depende dos núcleos disponíveis. Mais slots não criam núcleos.</p><p>Todas as requisições chegam em 0. Cada tarefa faz CPU não preemptiva e depois espera I/O independente. A próxima tarefa usa o slot que liberar primeiro; a CPU usa o núcleo com menor instante de disponibilidade. O desempate é pelo menor índice. O modelo não cobra troca de contexto, memória ou competição de I/O.</p><h2>Exemplo trabalhado</h2><p>Com seis tarefas, dois slots, dois núcleos, CPU10 e I/O30, as conclusões são40,40,80,80,120,120 ms. A resposta média é80 e a espera média pelo slot é40. Quatro slots reduzem o fim para80; oito slots dão fim60 com filas na CPU. Com I/O0 e dois núcleos, mais que dois slots não reduz o fim30.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Calcule as conclusões com dois e quatro slots no exemplo. Depois retire o I/O: oito slots ainda reduzem o fim em relação a dois?<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Concorrência e pools"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Fixe os núcleos em1 e varie slots1,2,4,8. Depois fixe I/O0. Registre espera por slot, espera pela CPU e fim do lote separadamente.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Por que um pool maior pode melhorar o lote com I/O?</p><div class="choice-list"><label><input type="radio" name="mc-ch11" value="a">A — Ele sobrepõe esperas independentes, respeitando o limite de CPU.</label><label><input type="radio" name="mc-ch11" value="b">B — Ele transforma cada slot em um núcleo físico adicional.</label><label><input type="radio" name="mc-ch11" value="c">C — Ele elimina todo custo de CPU quando existe I/O.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Escolha um limite de pool para seis tarefas e justifique com agenda, CPU e I/O. Acrescente um limite de memória que o simulador não representa.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Explique por que espera por slot pode cair enquanto a espera pela CPU cresce.<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Um pool maior piorou a latência real. Que medições de CPU, memória e recurso downstream você pediria?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Modelo de lote finito, CPU não preemptiva e I/O sem contenção. Não calcula pool ótimo universal nem throughput sustentável.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Concorrência é sobreposição de tarefas; CPU simultânea é limitada pelos núcleos.</p>
+        <h4>Previsão</h4>
+        <p>Dois slots:40,40,80,80,120,120; quatro:40,40,50,50,80,80. Sem I/O, dois e oito slots terminam em30.</p>
+        <h4>Comparação</h4>
+        <p>Com um núcleo o teto de trabalho CPU continua60 ms; slots podem esconder I/O mas não apagar CPU. Mostrar agendas concretas.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>A correta: Ele sobrepõe esperas independentes, respeitando o limite de CPU. B confunde slot com núcleo; núcleos continuam2. C apaga CPU indevidamente: cada tarefa ainda consome10 ms.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Uma solução deve declarar slots/núcleos, preservar seis tarefas e considerar memória por tarefa.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Slots admitem tarefas antes, transferindo espera para o escalonamento da CPU.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Pedir ocupação/filas CPU, memória e GC, limites downstream, vazão útil e distribuição da latência.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../10-variabilidade-filas/index.html">← 10 · Variabilidade e filas</a><span>11 · Concorrência e pools</span><a href="../12-backpressure-admissao/index.html">12 · Backpressure e admissão →</a></nav>
+</main></body></html>

@@ -38,4 +38,15 @@
   const api = { $, mountToggles, mountStepper };
   root.PlaygroundLab = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
+
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof document !== 'undefined') {
+    const script = document.querySelector('script[src*="_shared/lab-kit.js"]');
+    const match = script && script.src && script.src.match(/^(.*\/)_shared\/lab-kit\.js(?:\?.*)?$/);
+    const swUrl = match ? match[1] + 'sw.js' : null;
+    if (swUrl) {
+      const register = () => navigator.serviceWorker.register(swUrl).catch(() => {});
+      if (document.readyState === 'complete') register();
+      else window.addEventListener('load', register);
+    }
+  }
 })(typeof window !== 'undefined' ? window : globalThis);

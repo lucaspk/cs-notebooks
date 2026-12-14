@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I/O: banda e latência · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/resources.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="20-io-banda-latencia" data-practice-mc="mc-ch20">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../19-memoria-alocacao-gc/index.html">← 19 · Memória, alocação e pausas</a><span>20 · I/O: banda e latência</span><a href="../21-tail-fanout/index.html">21 · Cauda e fan-out →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 20</p><h1>I/O: banda e latência</h1><p class="chapter-objective">Separar custo fixo, volume, sobreposição e gargalo.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Dobrar banda sempre reduz pela metade o tempo de um lote de I/O?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Latência é o custo até uma operação ficar pronta para transferir. Banda limita bytes por tempo. Profundidade de I/O permite manter operações em andamento e sobrepor latências, mas todas compartilham o mesmo canal de transferência.</p><p>As primeiras min(N,depth) operações são emitidas em0. A operação i seguinte é emitida quando i−depth conclui. Fica pronta após L ms; transfere em ordem de emissão, num canal serial, por tamanho/banda ms. Início=max(pronto,fim anterior). O slot permanece ocupado até concluir. Tamanhos são iguais; CPU e outras filas não existem.</p><h2>Exemplo trabalhado</h2><p>N8, tamanho4 MiB, banda4 MiB/ms e L10: transferência pura de32/4=8 ms. Com depth1 cada operação custa11 e o fim é88 ms. Com depth8 todas ficam prontas em10 e transferem serialmente até18; vazão32/18≈1,778 MiB/ms, abaixo do teto4. Com L0 o fim8 independe da profundidade.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Calcule o fim com depth1 e8 nos defaults. Depois faça L0 e compare: mais operações em voo ainda ajuda?<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: I/O: banda e latência"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Compare tamanho1 e32, mantendo banda4 e L10. Separe volume/banda da latência não escondida; depois aumente a banda sem aumentar profundidade.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Por que depth8 não transfere os32 MiB em1 ms?</p><div class="choice-list"><label><input type="radio" name="mc-ch20" value="a">A — As oito transferências compartilham a banda4 MiB/ms; só as latências se sobrepõem.</label><label><input type="radio" name="mc-ch20" value="b">B — Cada slot multiplica automaticamente a banda física por oito.</label><label><input type="radio" name="mc-ch20" value="c">C — Volume deixa de existir quando há sobreposição.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Proponha uma investigação de I/O que separe latência fixa, volume, banda e profundidade, preservando bytes e correção do resultado.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Por que o teto volume/banda é necessário mas pode não ser o tempo observado?<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Uma leitura sequencial é rápida e muitas leituras pequenas são lentas. Que custos e evidências explicariam o contraste?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Latência e banda constantes, tamanhos iguais, emissão por janela fixa e canal serial. Não é simulador HDD/SSD, cache de páginas, protocolo ou rede; MiB/ms é unidade sintética explícita, não promessa de hardware.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. Parcela fixa e limites de sobreposição podem dominar.</p>
+        <h4>Previsão</h4>
+        <p>Depth1:fim88. Depth8:fim18. L0:fim8 em ambos,32 MiB e banda4.</p>
+        <h4>Comparação</h4>
+        <p>Quanto maior tamanho, maior parcela de transferência; medir recorrência declarada. Dobrar banda só reduz essa parcela, não os10 ms fixos por emissão.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>A correta: As oito transferências compartilham a banda4 MiB/ms; só as latências se sobrepõem. B cria banda que o canal compartilhado não possui. C elimina bytes indevidamente: volume continua32 MiB.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir bytes equivalentes, agenda, unidade de banda e uma variável por comparação; separar leitura real de cache.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>O teto considera apenas transferência; prontidão, emissão e ociosidade do canal podem acrescentar tempo.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Pedir tamanho/quantidade, latência, banda efetiva, profundidade, localidade, cache e limite do dispositivo/caminho.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../19-memoria-alocacao-gc/index.html">← 19 · Memória, alocação e pausas</a><span>20 · I/O: banda e latência</span><a href="../21-tail-fanout/index.html">21 · Cauda e fan-out →</a></nav>
+</main></body></html>

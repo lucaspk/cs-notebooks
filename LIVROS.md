@@ -242,7 +242,7 @@ A validação de fechamento passou com **541 testes Node, 25 suítes, zero falha
 
 Modelos permanecem didáticos: não executam switches, rádio, Docker ou QUIC reais; timers, filas e políticas simplificadas têm contratos nas páginas. A conclusão se refere ao roteiro curricular aprovado e à verificação automatizada disponível, sem afirmar inspeção visual ou operação real. Não há capítulos de Redes apenas planejados.
 
-Próxima fase: **Fase 4 — `db_sys` → `perf_eng`**. Primeiro detalhar roteiro e critérios de bancos (modelo relacional, consultas/SQL, índices/planos, isolamento e WAL/recuperação), criar livro e capítulo ouro; depois performance usa a base de redes, arquitetura e dados. `db_sys` foi criado: roteiro de 26 capítulos e 01–26 publicados, com aceite do livro concluído; `perf_eng` ainda não foi criado. Sistemas distribuídos, cloud completo e orquestração seguem na Fase 5.
+Próxima fase: **Fase 4 — `db_sys` → `perf_eng`**. Primeiro detalhar roteiro e critérios de bancos (modelo relacional, consultas/SQL, índices/planos, isolamento e WAL/recuperação), criar livro e capítulo ouro; depois performance usa a base de redes, arquitetura e dados. `db_sys` foi criado: roteiro de 26 capítulos e 01–26 publicados, com aceite do livro concluído; `perf_eng` concluído:24/24 capítulos publicados e revisados. Sistemas distribuídos, cloud completo e orquestração seguem na Fase 5.
 
 ## Livros no repositório
 
@@ -278,7 +278,7 @@ Cada linha descreve o escopo de um caderno, publicado ou futuro. Tópicos entre 
 | `sec_eng` | Segurança | ameaças, authn/z, cripto aplicada, TLS mental model, injection, supply chain intro |
 | `soft_eng` | Engenharia de software | requisitos, acoplamento, APIs, refatoração, legado, trade-offs de design |
 | `vv_eng` | Verificação e validação | pirâmide de testes, TDD leve, property-based, contratos, mutação, revisão |
-| `perf_eng` | Performance | medição, profiling mental, filas, Little, caching, N+1, tail latency |
+| [`perf_eng`](perf_eng/README.md) — 24/24 publicados e revisados | Performance | medição, profiling mental, filas, Little, caching, N+1, tail latency |
 | `math_disc` | Matemática discreta | lógica, conjuntos, relações, indução; grafos **definições/provas** (algoritmos em `dsa`) |
 
 Livros `dist_*` podem fundir-se num único `dist_sys` grosso e só depois fatiar, se preferir menos pastas.
@@ -379,6 +379,25 @@ Lista canônica alinhada ao [README.md](README.md#mapa-de-fundamentos-cs--softwa
 | Performance | Medir antes de otimizar; filas e tail latency | `perf_eng` |
 
 Fundamentos **transversais** (capítulos ou seções recolhidas em vários livros): ética profissional, versionamento/CI, leitura de RFC/docs, escrita clara, estimativa e risco.
-## Fase 4 curricular — bancos concluído; performance pendente
+## Fase 4 curricular — concluída e revisada
 
-Primeiro passo concluído: livro [Bancos de dados](db_sys/README.md), roteiro canônico de 26 slugs e capítulo ouro `01-tabelas-chaves-integridade` publicado. Blocos: fundamentos/SQL (01–09), esquema (10–11), armazenamento/índices/planos (12–16), transações (17–21), recuperação/réplica/design (22–26). Onda 02–04 concluída: esquema, SELECT e NULL, com laboratórios e gabaritos. Onda 05–10 concluída: JOIN, OUTER JOIN, agregações, EXISTS, paginação e normalização. Onda 11–20 concluída: evolução, armazenamento/índices/planos e transações até MVCC. Onda final 21–26 concluída: serializabilidade/invariantes, WAL/durabilidade, checkpoint/recuperação, backup/restauração, replicação introdutória e projeto integrado de reservas. **db_sys26/26, aceite do livro concluído**: 81 testes Node/VM (70 do livro + 11 de infraestrutura), validação estática dos26, recursos/navegação, gabaritos únicos finais fechados e manutenção idempotente. Limites e evidências em [db_sys/README.md](db_sys/README.md). Sem banco ou navegador reais. **A Fase4 permanece em andamento:** próximo passo é criar roteiro, critérios e capítulo ouro de perf_eng; nenhum capítulo desse caderno foi criado. Ele usará a base de arquitetura, redes e dados para medição, filas, utilização, latência e diagnóstico. Distribuição, consenso e cloud completo continuam na Fase5.
+Primeiro passo concluído: livro [Bancos de dados](db_sys/README.md), roteiro canônico de 26 slugs e capítulo ouro `01-tabelas-chaves-integridade` publicado. Blocos: fundamentos/SQL (01–09), esquema (10–11), armazenamento/índices/planos (12–16), transações (17–21), recuperação/réplica/design (22–26). Onda 02–04 concluída: esquema, SELECT e NULL, com laboratórios e gabaritos. Onda 05–10 concluída: JOIN, OUTER JOIN, agregações, EXISTS, paginação e normalização. Onda 11–20 concluída: evolução, armazenamento/índices/planos e transações até MVCC. Onda final 21–26 concluída: serializabilidade/invariantes, WAL/durabilidade, checkpoint/recuperação, backup/restauração, replicação introdutória e projeto integrado de reservas. **db_sys26/26, aceite do livro concluído**: 81 testes Node/VM (70 do livro + 11 de infraestrutura), validação estática dos26, recursos/navegação, gabaritos únicos finais fechados e manutenção idempotente. Limites e evidências em [db_sys/README.md](db_sys/README.md). Sem banco ou navegador reais. **A Fase4 está concluída:** perf_eng tem24/24 capítulos publicados e revisados, incluindo cauda, carga aberta/fechada, capacidade/SLOs e projeto integrado. Aceite integrado dos dois livros:50 capítulos e137 testes locais verdes; evidências no aceite final abaixo. Distribuição, consenso e cloud completo continuam na Fase5.
+
+
+### Performance — início em 2026-11-30
+
+[perf_eng/README.md](perf_eng/README.md) define24 capítulos em quatro ondas: medição/profiling01–06; utilização/filas/controle de demanda07–14; cache/batching/banco/memória/I/O15–20; cauda/carga/capacidade/design21–24. Dependências e objetivos no README e MAPEAMENTO. O capítulo01 é ouro, com tempos sintéticos e confundidores explícitos, não benchmark real. 24/24 publicados e revisados. Fase4 concluída; Fase5 mantém sistemas distribuídos/cloud/consenso.
+
+### Performance — capítulos01–10 concluídos em 2026-11-30
+
+Onda02–10 concluída: latência/vazão, percentis, validade experimental, profiling/caminho crítico, Amdahl/orçamento, utilização/saturação, FCFS, Little e variabilidade. Labs mostram contagens, agendas e fronteiras; gabaritos completos e navegação01–10. Bibliotecas puras `measurement.js`/`queues.js`, testes analíticos e simulação independente por ticks;35 testes Node/VM (24 livro +11 infra), validação estática e manutenção idempotente. [Evidências e limites](perf_eng/README.md). Sem navegador/benchmark reais. Próximos11–14;11–24 apenas planejados, Fase4 ainda em andamento.
+
+### Performance — onda11–20 concluída (2026-12-04)
+
+Pools, admissão/backpressure, cancelamento, retries, cache/localidade, batching, planos/contenção, memória/GC e I/O publicados com labs e gabaritos completos. **perf_eng20/24; Fase4 em andamento.** Restam21–24 (cauda/fan-out, carga aberta/fechada, capacidade/SLOs, projeto integrado). 57 testes locais Node/VM verdes, sem navegador ou benchmark real; hipóteses e limitações no [aceite parcial do livro](perf_eng/README.md).
+
+### Fase4 — aceite integrado final (2026-12-04)
+
+**50/50 capítulos publicados e revisados: db_sys26/26 + perf_eng24/24.** Nenhum capítulo obrigatório apenas planejado. Últimos capítulos21–24 de performance concluídos com conceitos/exemplos antes das previsões, laboratórios manipuláveis, comparação, MC/refutações, aplicação, checkpoints e gabaritos completos. 137 testes Node/VM verdes (126 dos livros +11 infra), validação estática dos50, navegação/recursos/gabaritos finais fechados e manutenção idempotente. [Aceite e limites de performance](perf_eng/README.md) e [bancos](db_sys/README.md). Modelos didáticos sem banco, aplicação, benchmark ou navegador reais; não constituem garantia de capacidade em produção.
+
+**Próximo passo: planejar a Fase5**, detalhando roteiros/pré-requisitos/critério de aceite de sistemas distribuídos, operação e cloud; depois criar livros e capítulo ouro. Replicação/consistência/consenso, falhas parciais, observabilidade, recuperação, implantação, cloud e custos mantêm o escopo já mapeado. Nenhum livro novo da Fase5 criado neste fechamento. Registros das ondas anteriores são históricos.

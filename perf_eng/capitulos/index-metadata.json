@@ -1,0 +1,170 @@
+[
+  [
+    "01",
+    "01-medir-antes-otimizar",
+    "COMECE AQUI",
+    "Medir antes de otimizar",
+    "Comparar versões sob carga, aquecimento e condições declaradas."
+  ],
+  [
+    "02",
+    "02-latencia-throughput",
+    "",
+    "Latência e throughput",
+    "Separar tempo por requisição de vazão por janela."
+  ],
+  [
+    "03",
+    "03-distribuicoes-percentis",
+    "",
+    "Distribuições e percentis",
+    "Calcular percentis sem esconder caudas na média."
+  ],
+  [
+    "04",
+    "04-experimentos-variabilidade",
+    "",
+    "Experimentos e variabilidade",
+    "Controlar ordem, repetição e confundidores antes de concluir."
+  ],
+  [
+    "05",
+    "05-profiling-caminho-critico",
+    "",
+    "Profiling e caminho crítico",
+    "Separar tempo de parede, CPU e espera no caminho crítico."
+  ],
+  [
+    "06",
+    "06-amdahl-orcamento",
+    "",
+    "Amdahl e orçamento de otimização",
+    "Estimar ganho global e priorizar a parcela limitante."
+  ],
+  [
+    "07",
+    "07-utilizacao-saturacao",
+    "",
+    "Utilização e saturação",
+    "Relacionar demanda por recurso à capacidade e saturação."
+  ],
+  [
+    "08",
+    "08-fila-servidor",
+    "",
+    "Fila de um servidor",
+    "Simular chegada, serviço, espera e conclusão."
+  ],
+  [
+    "09",
+    "09-lei-little",
+    "",
+    "Lei de Little",
+    "Relacionar população, vazão e tempo em fronteira consistente."
+  ],
+  [
+    "10",
+    "10-variabilidade-filas",
+    "",
+    "Variabilidade e filas",
+    "Comparar rajadas e serviços variáveis com médias iguais."
+  ],
+  [
+    "11",
+    "11-concorrencia-pools",
+    "",
+    "Concorrência e pools",
+    "Justificar limite de concorrência e custo de espera."
+  ],
+  [
+    "12",
+    "12-backpressure-admissao",
+    "",
+    "Backpressure e admissão",
+    "Limitar trabalho admitido e distinguir espera de rejeição."
+  ],
+  [
+    "13",
+    "13-timeouts-cancelamento",
+    "",
+    "Timeouts e cancelamento",
+    "Distinguir desistência do cliente e liberação do recurso."
+  ],
+  [
+    "14",
+    "14-retries-amplificacao",
+    "",
+    "Retries e amplificação",
+    "Contar tentativas e demanda adicional após falha."
+  ],
+  [
+    "15",
+    "15-cache-hit-miss",
+    "",
+    "Cache: hits, misses e custo",
+    "Calcular custo médio sem ignorar misses e aquecimento."
+  ],
+  [
+    "16",
+    "16-cache-capacidade-localidade",
+    "",
+    "Capacidade e localidade de cache",
+    "Relacionar conjunto de trabalho, política e taxa de acerto."
+  ],
+  [
+    "17",
+    "17-n-mais-um-batching",
+    "",
+    "N+1 e batching",
+    "Comparar viagens, bytes e trabalho por lote."
+  ],
+  [
+    "18",
+    "18-banco-planos-contencao",
+    "",
+    "Banco: planos e contenção",
+    "Distinguir acesso caro de espera por recurso compartilhado."
+  ],
+  [
+    "19",
+    "19-memoria-alocacao-gc",
+    "",
+    "Memória, alocação e pausas",
+    "Relacionar alocação, retenção e pausas sob modelo declarado."
+  ],
+  [
+    "20",
+    "20-io-banda-latencia",
+    "",
+    "I/O: banda e latência",
+    "Separar custo fixo, volume, sobreposição e gargalo."
+  ],
+  [
+    "21",
+    "21-tail-fanout",
+    "",
+    "Cauda e fan-out",
+    "Relacionar conclusão conjunta a dependências lentas."
+  ],
+  [
+    "22",
+    "22-carga-aberta-fechada",
+    "",
+    "Carga aberta e fechada",
+    "Identificar omissão de espera em geradores que se autorregulam."
+  ],
+  [
+    "23",
+    "23-capacidade-slos",
+    "",
+    "Capacidade e objetivos de serviço",
+    "Escolher carga sustentável sob limite de latência e erro."
+  ],
+  [
+    "24",
+    "24-design-performance-minimo",
+    "",
+    "Design de performance mínimo",
+    "Integrar hipótese, medição, gargalo e validação de resultado."
+  ]
+]

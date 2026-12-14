@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capacidade e localidade de cache · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/resources.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="16-cache-capacidade-localidade" data-practice-mc="mc-ch16">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../15-cache-hit-miss/index.html">← 15 · Cache: hits, misses e custo</a><span>16 · Capacidade e localidade de cache</span><a href="../17-n-mais-um-batching/index.html">17 · N+1 e batching →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 16</p><h1>Capacidade e localidade de cache</h1><p class="chapter-objective">Relacionar conjunto de trabalho, política e taxa de acerto.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Mais acessos à mesma chave garantem um hit se há outras chaves entre eles?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Localidade temporal é reutilizar uma chave antes que seja removida. Conjunto de trabalho é o conjunto necessário num intervalo relevante. Se ele excede a capacidade, uma sequência pode expulsar justamente a próxima chave a ser usada.</p><p>Cache vazio de entradas de tamanho igual. Em miss com cache cheio, FIFO remove a entrada inserida há mais tempo e não muda a ordem em hits. LRU remove a menos recentemente acessada e atualiza a ordem em hits. A tabela mostra ordem da próxima vítima até a entrada mais nova/recente.</p><h2>Exemplo trabalhado</h2><p>A,B,C,A,B,C com capacidade2 dá0 hits e6 misses, tanto LRU quanto FIFO. Capacidade3 dá3 hits e3 misses. Em A,B,A,C,A com capacidade2, LRU dá2 hits; FIFO dá1, pois o hit em A não o rejuvenesce na fila de inserção.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Calcule o conteúdo após cada acesso da sequência padrão com capacidade2 e3. Depois trace A,B,A,C,A nas duas políticas.<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Capacidade e localidade de cache"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Fixe capacidade2 e compare A,A,B,B,C,C com A,B,C,A,B,C. São as mesmas frequências; por que a ordem muda hits?<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Por que A pode ser removida por FIFO após um hit recente?</p><div class="choice-list"><label><input type="radio" name="mc-ch16" value="a">A — FIFO atualiza a ordem em todo hit, exatamente como LRU.</label><label><input type="radio" name="mc-ch16" value="b">B — Um hit sempre insere uma cópia adicional de A.</label><label><input type="radio" name="mc-ch16" value="c">C — FIFO considera inserção, não recência de acesso.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Crie um rastro curto que diferencie LRU e FIFO. Registre estado antes e depois de um hit e de uma expulsão.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Explique por que capacidade em entradas não equivale a bytes quando os objetos têm tamanhos distintos.<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Um cache de produção apresenta muitos misses. Que evidência distingue falta de capacidade de pouca reutilização?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Rastros de até60 chaves, tamanho uniforme e ordem serial. Não há TTL, custo por objeto, prefetch ou múltiplos níveis; não generaliza que aumentar FIFO sempre melhora todo rastro.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. A chave pode ser expulsa antes do próximo acesso.</p>
+        <h4>Previsão</h4>
+        <p>Cap2:0 hits/6 misses. Cap3:3/3. A,B,A,C,A cap2:LRU2 hits e FIFO1; após C, FIFO expulsou A.</p>
+        <h4>Comparação</h4>
+        <p>Agrupada dá3 hits e3 misses; intercalada0/6. A mesma frequência agregada esconde distâncias de reutilização.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>C correta: FIFO considera inserção, não recência de acesso. A descreve LRU e contradiz FIFO. B criaria duplicatas que o modelo não permite; hit não insere nova chave.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir rastro, estados da fila e diferenças de política demonstradas; o exemplo trabalhado é válido.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Objetos diferentes ocupam quantidades diferentes de memória; contar entradas perde a restrição em bytes.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Rastro, distâncias de reutilização, tamanhos, misses frios/capacidade, política e expirações; medir taxas com população equivalente.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../15-cache-hit-miss/index.html">← 15 · Cache: hits, misses e custo</a><span>16 · Capacidade e localidade de cache</span><a href="../17-n-mais-um-batching/index.html">17 · N+1 e batching →</a></nav>
+</main></body></html>

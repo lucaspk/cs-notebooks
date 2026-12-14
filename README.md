@@ -69,7 +69,7 @@ Base sólida como rocha: prática guiada por experimento, não enciclopédia. A 
 | **Observability** | Sintoma → sinal (log/métrica/trace); SLO vs causa raiz | `dist_ops` |
 | **Resiliência** | Timeout, retry, idempotência, circuit breaker — com custo explícito | `dist_res` |
 | **Consistência e consenso** | Linearizável vs eventual; quorum; eleição de líder (intuição operacional) | `dist_cons` |
-| **Performance** | Medir, filas, Little, tail latency; não otimizar no escuro | `perf_eng` (planejado) |
+| **Performance** | Medir, filas, Little, tail latency; não otimizar no escuro | [`perf_eng`](perf_eng/index.html) (24/24 publicados; aceite concluído) |
 
 ### Engenharia, segurança e qualidade
 
@@ -111,7 +111,7 @@ Não é trilha única obrigatória — é a sequência que **menos quebra workin
 | | 8b | `soft_eng` | `paradigms`, `vv_eng` | Design e mudança sustentável (contínuo) |
 | | 8c | `th_cs` | `math_disc`, `dsa` | Autômatos/NP ficam mais leves com indução e complexidade |
 
-**Fases 0–3 concluídas no escopo aprovado.** A Fase 2 reúne 83 capítulos de arquitetura, compiladores e SO, com [aceite integrado e evidências](LIVROS.md#fase-2-curricular--concluída-e-revisada). A [Fase 3 está concluída](LIVROS.md#fase-3-curricular--concluída): `prog_conc` 29/29 e `comp_net` 31/31, incluindo a extensão HTTP/3. Fase 4 iniciada: [bancos de dados](db_sys/README.md) com roteiro de 26 capítulos e capítulos 01–26 publicados e aceite concluído; performance (`perf_eng`) permanece planejado.
+**Fases 0–4 concluídas no escopo aprovado.** A Fase2 reúne83 capítulos de arquitetura, compiladores e SO, com [aceite integrado](LIVROS.md#fase-2-curricular--concluída-e-revisada). A Fase3 reúne concorrência29/29 e redes31/31. A Fase4 reúne [bancos](db_sys/README.md)26/26 e [performance](perf_eng/README.md)24/24, com aceite integrado de50 capítulos e137 testes locais verdes. Próximo planejamento: Fase5, sistemas distribuídos, operação e cloud, conforme [roteiro](LIVROS.md).
 
 **Paralelos seguros (se a base da fase já estiver ok):**
 

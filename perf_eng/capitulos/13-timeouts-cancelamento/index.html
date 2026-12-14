@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timeouts e cancelamento · Engenharia de performance</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/demand.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="perf_eng" data-chapter-id="13-timeouts-cancelamento" data-practice-mc="mc-ch13">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../12-backpressure-admissao/index.html">← 12 · Backpressure e admissão</a><span>13 · Timeouts e cancelamento</span><a href="../14-retries-amplificacao/index.html">14 · Retries e amplificação →</a></nav>
+<header class="intro"><p class="eyebrow">FASE4 · CAPÍTULO 13</p><h1>Timeouts e cancelamento</h1><p class="chapter-objective">Distinguir desistência do cliente e liberação do recurso.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>O cliente recebeu timeout. Isso prova que o servidor liberou o recurso?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Timeout encerra a espera do cliente. Cancelamento tenta interromper ou remover trabalho no servidor. Sem propagação de cancelamento, o servidor pode continuar ocupado por chamadas cujo cliente já desistiu.</p><p>Todas chegam em0 a um servidor FCFS. O deadline é absoluto desde essa chegada e vale também na fila. Uma conclusão exatamente no prazo é sucesso. Sem cancelamento, todo trabalho termina. Com cancelamento ideal, a tarefa ativa para no prazo e as enfileiradas vencidas não executam. O custo de cancelar é zero e não há efeitos parciais.</p><h2>Exemplo trabalhado</h2><p>Quatro chamadas com serviço20 e prazo15: nenhum sucesso. Sem cancelar o servidor trabalha80 ms, embora todos os clientes terminem em15. Cancelando, trabalha15 e libera em15. Com prazo40, duas chamadas têm sucesso; a conclusão em40 é incluída.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Calcule trabalho e sucessos com prazo15, cancelamento desligado e ligado; repita para prazo40.<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Timeouts e cancelamento"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Varie prazo em19,20,39,40. Separe conclusão exatamente no prazo, cancelamento em serviço e remoção de chamada que ainda estava na fila.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Quatro clientes desistiram em15 ms. Qual conclusão é segura?</p><div class="choice-list"><label><input type="radio" name="mc-ch13" value="a">A — As quatro operações foram revertidas de forma atômica.</label><label><input type="radio" name="mc-ch13" value="b">B — O servidor obrigatoriamente terminou em15 ms.</label><label><input type="radio" name="mc-ch13" value="c">C — Precisamos saber se o cancelamento chegou e foi respeitado para estimar recurso liberado.</label></div><label>Justifique a correta com hipóteses e números.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Proponha propagação de deadline, ponto cooperativo de cancelamento e tratamento de efeito parcial para uma operação de escrita.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Explique a diferença entre prazo por tentativa e prazo total de uma operação com várias tentativas.<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Uma escrita deu timeout e foi repetida. Que evidência evita duplicar seu efeito?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Cancelamento ideal não representa rollback, interrupção de syscall ou transação real. A desistência não prova ausência de efeito; idempotência e confirmação pertencem ao protocolo.</p><p>O laboratório calcula um modelo determinístico; não mede seu computador. Compare populações equivalentes, unidades e resultados corretos antes de concluir sobre ganho.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. O trabalho pode continuar além da desistência do cliente.</p>
+        <h4>Previsão</h4>
+        <p>Prazo15:0 sucessos;80 sem cancelar,15 cancelando. Prazo40:2 sucessos;80 sem cancelar,40 cancelando.</p>
+        <h4>Comparação</h4>
+        <p>Em20 e40 a conclusão é sucesso; em19/39 a tarefa em execução pode ser cortada. Nenhuma tarefa vencida começa trabalho com cancelamento.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>C correta: Precisamos saber se o cancelamento chegou e foi respeitado para estimar recurso liberado. A confunde desistência com rollback; não há transações no modelo. B só vale no cancelamento ideal, não decorre do timeout.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir prazo fim a fim, propagação, checagens e mecanismo de confirmação/compensação/idempotência para efeitos.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Renovar o prazo por tentativa pode ultrapassar o orçamento total; o restante deve diminuir.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Chave de idempotência e consulta do resultado/estado confirmado; timeout não prova que não houve commit.</p>
+        <p>Critério geral: exigir unidades, fronteira, população e hipóteses explícitas. Aceitar propostas alternativas que preservem resultado e justifiquem cálculos; não inferir comportamento real apenas da simulação.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../12-backpressure-admissao/index.html">← 12 · Backpressure e admissão</a><span>13 · Timeouts e cancelamento</span><a href="../14-retries-amplificacao/index.html">14 · Retries e amplificação →</a></nav>
+</main></body></html>
