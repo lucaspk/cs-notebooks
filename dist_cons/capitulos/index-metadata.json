@@ -1,0 +1,128 @@
+[
+  [
+    "01",
+    "01-acordo-validade-progresso",
+    "COMECE AQUI",
+    "Acordo, validade e progresso",
+    "Distinguir safety e liveness."
+  ],
+  [
+    "02",
+    "02-detectores-falha",
+    "",
+    "Detectores de falha",
+    "Separar suspeita de certeza."
+  ],
+  [
+    "03",
+    "03-eleicao-lider",
+    "",
+    "Eleição de líder",
+    "Rastrear mandatos e líderes concorrentes."
+  ],
+  [
+    "04",
+    "04-maiorias-intersecao",
+    "",
+    "Maiorias e interseção",
+    "Demonstrar interseção sem concluir consenso sozinho."
+  ],
+  [
+    "05",
+    "05-leases",
+    "",
+    "Leases",
+    "Explicitar validade temporal e pausas."
+  ],
+  [
+    "06",
+    "06-fencing-tokens",
+    "",
+    "Fencing tokens",
+    "Rejeitar escritor antigo no recurso protegido."
+  ],
+  [
+    "07",
+    "07-consenso-limites",
+    "",
+    "Consenso e limites",
+    "Interpretar FLP e sincronia eventual."
+  ],
+  [
+    "08",
+    "08-paxos-single-decree",
+    "",
+    "Paxos single-decree",
+    "Rastrear promessas e propostas aceitas."
+  ],
+  [
+    "09",
+    "09-raft-eleicao",
+    "",
+    "Raft: eleição",
+    "Rastrear termos e votação."
+  ],
+  [
+    "10",
+    "10-raft-log",
+    "",
+    "Raft: log",
+    "Aplicar compatibilidade e reparo de sufixos."
+  ],
+  [
+    "11",
+    "11-raft-commit",
+    "",
+    "Raft: commit",
+    "Distinguir replicado, comprometido e aplicado."
+  ],
+  [
+    "12",
+    "12-raft-recuperacao",
+    "",
+    "Raft: recuperação",
+    "Preservar estado persistente após reinício."
+  ],
+  [
+    "13",
+    "13-leituras-lineares",
+    "",
+    "Leituras lineares",
+    "Verificar autoridade antes da leitura."
+  ],
+  [
+    "14",
+    "14-reconfiguracao",
+    "",
+    "Reconfiguração",
+    "Preservar interseção entre configurações."
+  ],
+  [
+    "15",
+    "15-snapshots-compactacao",
+    "",
+    "Snapshots e compactação",
+    "Recuperar prefixo aplicado e sufixo."
+  ],
+  [
+    "16",
+    "16-coordenacao-servicos",
+    "",
+    "Serviços de coordenação",
+    "Relacionar sessões, watches e fencing."
+  ],
+  [
+    "17",
+    "17-falhas-bizantinas",
+    "",
+    "Falhas bizantinas",
+    "Separar crash de comportamento arbitrário."
+  ],
+  [
+    "18",
+    "18-design-consenso",
+    "",
+    "Design de consenso",
+    "Integrar hipóteses e testemunhas de segurança."
+  ]
+]

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mensagens e canais · Sistemas distribuídos</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/timing.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="dist_sys" data-chapter-id="03-mensagens-canais" data-practice-mc="mc-ch03">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../02-modelos-sincronia/index.html">← 02 · Anterior</a><span>03 · Mensagens e canais</span><a href="../04-relogios-fisicos/index.html">04 · Próximo →</a></nav>
+<header class="intro"><p class="eyebrow">FASE 5 · CAPÍTULO 03</p><h1>Mensagens e canais</h1><p class="chapter-objective">Separar ordem, entrega e multiplicidade de mensagens e contar efeitos por entrega e por identidade.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Se três mensagens foram enviadas em ordem, necessariamente serão aplicadas uma vez cada e na mesma ordem?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Um canal transporta mensagens entre participantes. Perda remove uma mensagem; duplicação entrega mais de uma cópia da mesma identidade; reordenação troca a ordem de chegada. Essas propriedades são independentes. FIFO significa preservar a ordem das mensagens entregues de um mesmo emissor; aqui isso não inclui garantir a entrega de todas.</p><p>Enviamos A em 0 ms, B em 1 ms e C em 2 ms. Cada uma tem trânsito configurável. Sem FIFO, chegada é envio+trânsito; empates são ordenados alfabeticamente para exibição. Com FIFO, a chegada de cada mensagem sobrevivente é no mínimo 1 ms depois da entrega anterior, incluindo cópia extra. Mensagem perdida não bloqueia as posteriores neste contrato didático. A cópia de B chega 1 ms depois da primeira, se B não for perdida.</p><h2>Exemplo trabalhado</h2><p>Trânsitos A=8, B=2 e C=1 dão chegadas A@8, B@3 e C@3: a agenda exibida é B,C,A. Sem duplicação, são três entregas e três identidades. Duplicar B produz B@3,C@3,B@4,A@8: quatro entregas, mas três IDs. Um efeito ingênuo por entrega conta quatro; um conjunto de IDs vistos conta três.</p></section>
+<section class="practice"><h2>Previsão</h2><label>No exemplo, ative duplicação de B. Preveja entregas, IDs únicos e efeito ingênuo. Depois perca B mantendo duplicação ativa.<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Mensagens e canais"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Mantenha os trânsitos do exemplo e compare FIFO desligado/ligado. Depois perca A: FIFO exige que B e C desapareçam? Compare também ordem e contagem de efeitos.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Com duplicação de B e nenhuma perda, por que há quatro entregas e três IDs?</p><div class="choice-list"><label><input type="radio" name="mc-ch03" value="a">A — FIFO elimina automaticamente toda repetição.</label><label><input type="radio" name="mc-ch03" value="b">B — Quatro entregas representam necessariamente quatro operações distintas.</label><label><input type="radio" name="mc-ch03" value="c">C — A cópia conserva a identidade B; contar entregas não equivale a contar operações.</label></div><label>Justifique sua escolha com evidência e hipóteses.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Descreva um consumidor que precisa aplicar cada identidade no máximo uma vez. Que informação deve persistir junto do efeito? Explique por que um Set apenas em memória não basta após reinício.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Separe garantia de ordem, garantia de entrega e controle de repetição usando um cenário do laboratório.<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Uma fila reentrega uma mensagem depois que o consumidor falha antes de confirmar o recebimento. Por que FIFO sozinho não evita um efeito duplicado?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Três mensagens, agenda determinística e um emissor. O contador por identidade é ilustrativo, sem persistência, atomicidade, ACK, retenção ou reinício. Não implementa protocolo exactly-once. O modo FIFO retarda entregas, mas não retransmite perdas; não equivale automaticamente a um transporte real.</p><p>Pré-requisito: capítulos anteriores do núcleo. Modelo determinístico, sem execução real de rede ou sincronização de máquinas; evidência vale sob as hipóteses declaradas.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. É necessário um contrato para cada propriedade; envio não implica entrega única ou ordenada.</p>
+        <h4>Previsão</h4>
+        <p>Com duplicação: quatro entregas, três IDs. Perdendo B: A e C são entregues, dois IDs e dois efeitos; a cópia de B também desaparece.</p>
+        <h4>Comparar cenários</h4>
+        <p>Sem FIFO: B,C,A. Com FIFO sem cópia: A@8,B@9,C@10. Com cópia: A@8,B@9,B@10,C@11. Perder A não bloqueia B/C neste contrato; FIFO não promete entrega.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>C correta: cópia é a mesma identidade. A falsa porque FIFO só restringe ordem; B falsa porque uma identidade pode aparecer em várias entregas.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir identidade estável e vínculo atômico/durável entre registro de processamento e efeito. Set local serve apenas à contagem nesta execução, não a uma garantia de recuperação.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Usar perda para entrega, atraso para ordem e cópia para multiplicidade; mostrar que uma restrição não estabelece as demais.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>A mensagem pode ser reaplicada após reentrega, na mesma ordem. É preciso tratar identidade, persistência e atomicidade; aprofundamento em resiliência.</p>
+        <p>Critério: exigir relação entre evidência, regra e hipótese. Aceitar desenhos alternativos justificados; resposta parcial nomeia o resultado mas precisa explicar a condição que o sustenta.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../02-modelos-sincronia/index.html">← 02 · Anterior</a><span>03 · Mensagens e canais</span><a href="../04-relogios-fisicos/index.html">04 · Próximo →</a></nav>
+</main></body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Causalidade e Lamport · Sistemas distribuídos</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/logical.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="dist_sys" data-chapter-id="05-causalidade-lamport" data-practice-mc="mc-ch05">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../04-relogios-fisicos/index.html">← 04 · Anterior</a><span>05 · Causalidade e Lamport</span><a href="../06-relogios-vetoriais/index.html">06 · Próximo →</a></nav>
+<header class="intro"><p class="eyebrow">FASE 5 · CAPÍTULO 05</p><h1>Causalidade e Lamport</h1><p class="chapter-objective">Rastrear causalidade e demonstrar por contraexemplo que relógio de Lamport menor não prova causa.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Ordenar todos os eventos por um contador resolve a pergunta “qual evento causou qual”?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Há dois processos: A executa a,c,e nessa ordem; B executa b,d,f nessa ordem. Letras identificam eventos, não valores de relógio. Podemos ativar uma mensagem enviada em a e recebida em d, e outra enviada em b e recebida em e. Sem a mensagem, o mesmo evento continua existindo como evento local. A lista a,b,c,d,e,f é uma ordem usada pelo simulador para calcular; não afirma ordem física global entre processos.</p><p>Happens-before (→) é a relação formada pela ordem local, por envio antes do recebimento e pelo fechamento transitivo dessas arestas. Eventos distintos sem caminho em nenhuma direção são causalmente concorrentes: isso não significa que aconteceram no mesmo instante físico.</p><p>O relógio de Lamport é um contador escalar inicializado em zero. Cada evento incrementa o contador local; receber uma mensagem faz L=max(contador local, timestamp recebido)+1. Assim x→y implica L(x)&lt;L(y), mas a recíproca não vale. Um desempate por processo pode construir uma ordem total compatível com a causa; não cria relações causais novas.</p><h2>Exemplo trabalhado</h2><p>Com a→d ativa e b→e desligada: a=1,c=2,e=3 e b=1,d=2,f=3. Há caminho a→d→f. Já c e f não têm caminho entre si: são concorrentes, apesar de L(c)=2&lt;L(f)=3. Os números permitem descartar algumas causas impossíveis, mas não recuperar todo o grafo.</p></section>
+<section class="practice"><h2>Previsão</h2><label>No exemplo, compare os pares a/f e c/f. Qual tem caminho causal? Seus timestamps permitem distinguir os dois casos sem consultar o grafo?<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Causalidade e Lamport"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Desligue a→d e compare a/f. Os valores de Lamport mudam? Depois ative b→e e compare b/e. Identifique uma aresta que muda causalidade sem alterar esses contadores.<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Se L(c)=2 e L(f)=3, qual conclusão é válida sem informação adicional?</p><div class="choice-list"><label><input type="radio" name="mc-ch05" value="a">A — c necessariamente causou f.</label><label><input type="radio" name="mc-ch05" value="b">B — Os processos compartilham um relógio físico perfeito.</label><label><input type="radio" name="mc-ch05" value="c">C — A desigualdade é compatível com causalidade ou concorrência; sozinha não prova c→f.</label></div><label>Justifique sua escolha com evidência e hipóteses.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Desenhe dois logs com timestamps de Lamport iguais aos do exemplo, um com a→d e outro sem essa mensagem. Indique que informação adicional permitiria distinguir causalidade.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Demonstre com uma aresta local e uma de mensagem por que uma causa recebe timestamp menor. Depois dê o contraexemplo da recíproca.<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Uma ferramenta ordena logs por (Lamport, processo). Por que essa visualização não autoriza tratar todo evento anterior como causa de um posterior?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Grafo fixo acíclico de seis eventos e duas mensagens opcionais; sem perda, reinício, wraparound ou associação dinâmica de processos. Eventos de envio/recebimento são conhecidos. Não mede tempo físico nem duração. Os próximos vetores permitem comparar causalidade neste modelo de processos fixos.</p><p>Pré-requisito: capítulos anteriores do núcleo. Modelo determinístico, sem execução real de rede ou sincronização de máquinas; evidência vale sob as hipóteses declaradas.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. Uma ordem total pode incluir eventos sem dependência causal.</p>
+        <h4>Previsão</h4>
+        <p>a→d→f, portanto a antes de f; c/f concorrentes. Nos dois pares há timestamp crescente, que não distingue causa de concorrência.</p>
+        <h4>Comparar cenários</h4>
+        <p>Desligar a→d torna a/f concorrentes sem alterar os contadores (1 e 3). Ativar b→e estabelece b antes de e sem mudar e=3: max(2,1)+1=3.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>C correta. A usa a recíproca falsa; B confunde contador lógico com tempo físico.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Aceitar os dois grafos com contadores 1,2,3 em cada processo. Arestas de mensagem ou metadados causais adicionais distinguem os históricos.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Local incrementa; recebimento escolhe máximo e incrementa; transitividade preserva menor. c/f são contraexemplo: 2&lt;3 sem caminho.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Desempate impõe ordem de apresentação entre eventos concorrentes. Compatibilidade com causalidade não equivale a identidade com a relação causal.</p>
+        <p>Critério: exigir relação entre evidência, regra e hipótese. Aceitar desenhos alternativos justificados; resposta parcial nomeia o resultado mas precisa explicar a condição que o sustenta.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../04-relogios-fisicos/index.html">← 04 · Anterior</a><span>05 · Causalidade e Lamport</span><a href="../06-relogios-vetoriais/index.html">06 · Próximo →</a></nav>
+</main></body></html>

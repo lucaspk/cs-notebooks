@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "dist_cons",
+  "slug": "10-raft-log",
+  "title": "Raft: log",
+  "labType": "table"
+}

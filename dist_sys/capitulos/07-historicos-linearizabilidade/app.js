@@ -1,0 +1,3 @@
+(function(){'use strict';
+PlaygroundComponents.mount('#chapter-lab', {"id": "distributed-07", "title": "Históricos e linearizabilidade", "description": "Compare uma condição por vez. Agenda e hipóteses são didáticas; um caso compatível não certifica uma implementação real.", "fields": [{"id": "overlap", "label": "Leitura sobrepõe a escrita", "type": "checkbox", "value": false}, {"id": "read", "label": "Valor retornado pela leitura", "type": "number", "value": 0, "min": 0, "max": 1, "step": 1}], "columns": ["Operação / condição", "Agenda / participante", "Resultado / estado", "Regra / limite"], evaluate: DistributedChapter07.evaluate});
+})();

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relógios físicos · Sistemas distribuídos</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/timing.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="dist_sys" data-chapter-id="04-relogios-fisicos" data-practice-mc="mc-ch04">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../03-mensagens-canais/index.html">← 03 · Anterior</a><span>04 · Relógios físicos</span><a href="../05-causalidade-lamport/index.html">05 · Próximo →</a></nav>
+<header class="intro"><p class="eyebrow">FASE 5 · CAPÍTULO 04</p><h1>Relógios físicos</h1><p class="chapter-objective">Usar intervalos de incerteza para avaliar ordem física sem confundir timestamp e tempo real.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Um log marca 13 ms e outro 9 ms. O registro com menor número aconteceu necessariamente primeiro?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Um relógio físico local estima o tempo. Offset é a diferença entre sua leitura e o tempo real; drift é mudança dessa diferença ao longo do tempo. Este lab usa offsets constantes e não simula drift. Se o erro absoluto é limitado por ε, uma leitura x representa o intervalo possível [x−ε,x+ε]. A hipótese deve valer nos dois relógios.</p><p>A ocorre no tempo real t; B ocorre em t+g, com g≥0. Leituras locais são t+offsetA e t+g+offsetB. A visão real é didática, não uma fonte acessível a cada máquina. Só inferimos A estritamente antes de B pelos intervalos se o extremo superior de A for menor que o inferior de B. Se os intervalos tocam ou sobrepõem, a ordem estrita fica indeterminada.</p><h2>Exemplo trabalhado</h2><p>t=10, g=2, offsets +3 e −3: A lê 13 e B lê 9, embora A tenha ocorrido antes. Com ε=3, os intervalos são A=[10,16], B=[6,12], sobrepostos. Os timestamps isolados invertem a ordem; os intervalos não permitem concluir ordem estrita. Com offsets zero, ε=1 e g=3, A=[9,11] e B=[12,14]: A certamente antecede B sob o limite assumido.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Use offsets zero, t=10 e ε=1. Compare g=2 e g=3: quais intervalos resultam e em qual caso há separação estrita?<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Relógios físicos"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Reproduza os offsets +3 e −3 do exemplo. Reduza ε de 3 para 1 sem mudar os erros reais. Por que um intervalo menor não representa automaticamente melhor evidência?<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Dois intervalos válidos se sobrepõem. O que isso permite concluir?</p><div class="choice-list"><label><input type="radio" name="mc-ch04" value="a">A — A ordem estrita não pode ser estabelecida somente por esses intervalos.</label><label><input type="radio" name="mc-ch04" value="b">B — Os eventos aconteceram exatamente ao mesmo tempo.</label><label><input type="radio" name="mc-ch04" value="c">C — O menor timestamp sempre indica o evento anterior.</label></div><label>Justifique sua escolha com evidência e hipóteses.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Defina como uma ferramenta de logs deve apresentar timestamps com incerteza. Que origem ou validade do limite de erro você exigiria antes de ordenar eventos entre máquinas?<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Explique a diferença entre ordem real conhecida pelo simulador e ordem inferível por participantes com erro limitado.<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Um serviço usa timestamps de máquinas diferentes para resolver conflitos. Que erro pode ocorrer quando os offsets mudam? O que precisaria ser declarado para justificar essa política?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Offsets constantes, sem drift, ajuste de relógio, NTP/PTP, saltos ou erro assimétrico medido. Limite ε é hipótese, não estimativa calculada pelo lab. O teste que mostra “garantia inválida” usa a visão externa dos erros reais. Ordem física não estabelece por si só dependência causal.</p><p>Pré-requisito: capítulos anteriores do núcleo. Modelo determinístico, sem execução real de rede ou sincronização de máquinas; evidência vale sob as hipóteses declaradas.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. Relógios podem ter offsets diferentes; comparar leituras sem limite de erro pode inverter eventos.</p>
+        <h4>Previsão</h4>
+        <p>g=2: A=[9,11],B=[11,13], tocam, sem ordem estrita inferível. g=3: A=[9,11],B=[12,14], A antes.</p>
+        <h4>Comparar cenários</h4>
+        <p>ε=1 é violado pelos erros ±3. Intervalos menores com hipótese falsa não aumentam confiança; o lab sinaliza garantia inválida.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>A correta. B confunde incerteza com simultaneidade; C ignora offsets e o exemplo 13/9.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir limite e validade, intervalos e indicação de ordem indeterminada. Aceitar fontes alternativas de sincronização com hipóteses explícitas; não exigir que exista relógio perfeito.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Simulador sabe t e g. Participantes dispõem de leituras e limite assumido; só podem concluir ordem quando intervalos válidos se separam estritamente.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Uma escrita mais antiga pode vencer por relógio adiantado. Declarar limites, regra de desempate e semântica de negócio; timestamp maior não prova causa nem correção da resolução.</p>
+        <p>Critério: exigir relação entre evidência, regra e hipótese. Aceitar desenhos alternativos justificados; resposta parcial nomeia o resultado mas precisa explicar a condição que o sustenta.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../03-mensagens-canais/index.html">← 03 · Anterior</a><span>04 · Relógios físicos</span><a href="../05-causalidade-lamport/index.html">05 · Próximo →</a></nav>
+</main></body></html>

@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "dist_res",
+  "slug": "11-circuit-breaker",
+  "title": "Circuit breaker",
+  "labType": "table"
+}

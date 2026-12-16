@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "dist_res",
+  "slug": "03-retries-backoff",
+  "title": "Retries e backoff",
+  "labType": "table"
+}

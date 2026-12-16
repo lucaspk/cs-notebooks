@@ -1,0 +1,3 @@
+(function(){'use strict';
+PlaygroundComponents.mount('#chapter-lab', {"id": "consensus-08", "title": "Paxos single-decree", "description": "Mude uma condição por vez e compare a evidência. Consulte as hipóteses e os modos deliberadamente inseguros descritos na página.", "fields": [{"id": "chosen", "label": "Rodada1: X aceito por a e b (senão, só a)", "type": "checkbox", "value": true}, {"id": "ignore", "label": "Ignorar aceitação anterior: contraexemplo inseguro", "type": "checkbox", "value": false}, {"id": "preempt", "label": "c promete rodada3 depois de responder Prepare2", "type": "checkbox", "value": false}], "columns": ["Evento / condição", "Agenda / recurso", "Resultado / estado", "Regra / limite"], evaluate: ConsensusChapter08.evaluate});
+})();

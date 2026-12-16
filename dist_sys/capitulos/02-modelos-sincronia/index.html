@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelos de sincronia · Sistemas distribuídos</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/timing.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="dist_sys" data-chapter-id="02-modelos-sincronia" data-practice-mc="mc-ch02">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../01-falhas-parciais/index.html">← 01 · Anterior</a><span>02 · Modelos de sincronia</span><a href="../03-mensagens-canais/index.html">03 · Próximo →</a></nav>
+<header class="intro"><p class="eyebrow">FASE 5 · CAPÍTULO 02</p><h1>Modelos de sincronia</h1><p class="chapter-objective">Distinguir limites assumidos de atraso observado e avaliar quando um prazo cobre o contrato temporal.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Uma resposta demorou 12 ms ontem. Isso garante que nenhuma resposta futura levará mais que 12 ms?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Sincronia é uma hipótese sobre limites de execução e comunicação. No modelo <strong>síncrono</strong>, há limites conhecidos para cada trajeto e para processamento. No <strong>assíncrono</strong>, não existe limite finito assumido para esses tempos; isso não significa que toda mensagem demore para sempre. No modelo <strong>eventualmente síncrono</strong> adotado aqui, limites passam a valer depois de um instante de estabilização GST desconhecido pelos participantes.</p><p>Um pedido enviado em s chega após d ms, é processado em p ms e a resposta leva mais d ms. Duração observada: 2d+p. Se cada trajeto respeita B e processamento respeita S, o limite relativo é 2B+S. O prazo D inclui uma resposta que chega exatamente no limite. GST e tempos reais aparecem na visão externa didática, não como conhecimento do cliente. Só classificamos uma tentativa como coberta pela estabilização se ela começa em s≥GST.</p><h2>Exemplo trabalhado</h2><p>Com d=5, p=2, B=5 e S=3, a resposta chega em 12 ms e o limite do contrato é 13 ms. D=12 atende esta execução, mas não cobre todas as execuções permitidas: p=3 produziria 13 ms. No modelo eventualmente síncrono, envio em 0 com GST=15 não recebe essa garantia; envio em 15 recebe, se a agenda respeitar os limites.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Mantenha d=5, B=5, S=3 e D=12; altere p de 2 para 3. Preveja resultado e o menor D que cobre o limite. Depois troque para assíncrono: qual garantia deixa de existir?<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Modelos de sincronia"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Compare envio em 14 e 15 com GST=15 no modo eventualmente síncrono. Depois use d=6 e B=5 no modo síncrono: a agenda é válida sob o contrato? Aumentar D corrige essa violação?<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>No modo síncrono com B=5 e S=3, qual afirmação é sustentada?</p><div class="choice-list"><label><input type="radio" name="mc-ch02" value="a">A — Uma resposta observada em 12 ms prova um limite universal de 12 ms.</label><label><input type="radio" name="mc-ch02" value="b">B — O limite assumido da tentativa é 13 ms, desde que canal e servidor respeitem as hipóteses.</label><label><input type="radio" name="mc-ch02" value="c">C — Qualquer timeout prova que o servidor sofreu crash.</label></div><label>Justifique sua escolha com evidência e hipóteses.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada uma das outras alternativas.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Escreva um contrato temporal para uma operação de dois trajetos e processamento. Declare limites, origem do prazo e como tratar evidência que viola as hipóteses.<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Explique a diferença entre “a execução coube em D” e “D cobre todas as execuções do contrato”.<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Uma VM ficou pausada além do limite de processamento assumido. Que conclusão sobre a validade do modelo deve preceder uma acusação de falha do servidor?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses e limites</summary><p>Agenda finita, sem perda, crash, jitter ou relógios divergentes. O mesmo atraso vale para ida e volta. GST é um parâmetro externo; não simulamos detecção de estabilização nem garantimos limites reais. Sincronia eventual é uma escolha específica de modelo, não promessa de prazo antes de GST.</p><p>Pré-requisito: capítulos anteriores do núcleo. Modelo determinístico, sem execução real de rede ou sincronização de máquinas; evidência vale sob as hipóteses declaradas.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Uma observação é amostra, não limite universal. Exigir hipótese ou contrato temporal para a garantia.</p>
+        <h4>Previsão</h4>
+        <p>p=3 produz 13 ms e timeout em D=12; D=13 cobre o limite 2×5+3. No assíncrono, a mesma agenda pode ocorrer, mas B/S não fornecem garantia aplicável.</p>
+        <h4>Comparar cenários</h4>
+        <p>s=14 não coberto; s=15 coberto. d=6 viola B=5, mesmo que a resposta caiba em D maior. Prazo do cliente não corrige contrato falso.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>B correta sob as hipóteses. A confunde observação com limite; C ignora prazo curto, atraso e hipótese violada. O lab nem injeta crash.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir unidade, limite por trajeto/processamento, prazo contado desde envio e tratamento explícito de violação. Aceitar contratos alternativos justificados.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>12 ms atende a agenda padrão; 13 ms cobre as agendas permitidas. Uma execução não testa universalmente uma garantia.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>A pausa viola a hipótese de processamento limitado. Timeout permanece evidência de falta de confirmação; não identifica sozinho crash.</p>
+        <p>Critério: exigir relação entre evidência, regra e hipótese. Aceitar desenhos alternativos justificados; resposta parcial nomeia o resultado mas precisa explicar a condição que o sustenta.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../01-falhas-parciais/index.html">← 01 · Anterior</a><span>02 · Modelos de sincronia</span><a href="../03-mensagens-canais/index.html">03 · Próximo →</a></nav>
+</main></body></html>

@@ -1,0 +1,170 @@
+[
+  [
+    "01",
+    "01-falhas-parciais",
+    "COMECE AQUI",
+    "Falhas parciais",
+    "Separar efeito no servidor de evidência recebida pelo cliente."
+  ],
+  [
+    "02",
+    "02-modelos-sincronia",
+    "",
+    "Modelos de sincronia",
+    "Distinguir atraso limitado de assincronia."
+  ],
+  [
+    "03",
+    "03-mensagens-canais",
+    "",
+    "Mensagens e canais",
+    "Rastrear perdas, duplicação e reordenação."
+  ],
+  [
+    "04",
+    "04-relogios-fisicos",
+    "",
+    "Relógios físicos",
+    "Explicitar desvio e incerteza de relógios."
+  ],
+  [
+    "05",
+    "05-causalidade-lamport",
+    "",
+    "Causalidade e Lamport",
+    "Relacionar happens-before e relógios lógicos."
+  ],
+  [
+    "06",
+    "06-relogios-vetoriais",
+    "",
+    "Relógios vetoriais",
+    "Identificar causalidade e concorrência."
+  ],
+  [
+    "07",
+    "07-historicos-linearizabilidade",
+    "",
+    "Históricos e linearizabilidade",
+    "Buscar uma ordem legal compatível com tempo real."
+  ],
+  [
+    "08",
+    "08-consistencia-sequencial",
+    "",
+    "Consistência sequencial",
+    "Separar ordem por cliente e tempo real."
+  ],
+  [
+    "09",
+    "09-consistencia-causal",
+    "",
+    "Consistência causal",
+    "Preservar dependências sem impor ordem global."
+  ],
+  [
+    "10",
+    "10-consistencia-eventual",
+    "",
+    "Consistência eventual",
+    "Distinguir convergência de leitura atual."
+  ],
+  [
+    "11",
+    "11-replica-lider",
+    "",
+    "Replicação com líder",
+    "Rastrear escrita, confirmação e leitura."
+  ],
+  [
+    "12",
+    "12-replica-sincrona-assincrona",
+    "",
+    "Replicação síncrona e assíncrona",
+    "Comparar confirmação e exposição à perda."
+  ],
+  [
+    "13",
+    "13-quoruns-leitura-escrita",
+    "",
+    "Quóruns de leitura e escrita",
+    "Verificar interseção sem presumir linearizabilidade."
+  ],
+  [
+    "14",
+    "14-versoes-conflitos",
+    "",
+    "Versões e conflitos",
+    "Detectar concorrência e justificar resolução."
+  ],
+  [
+    "15",
+    "15-anti-entropia",
+    "",
+    "Anti-entropia e reparo",
+    "Rastrear convergência após reconexão."
+  ],
+  [
+    "16",
+    "16-crdts",
+    "",
+    "CRDTs",
+    "Verificar convergência sob propriedades de merge."
+  ],
+  [
+    "17",
+    "17-particionamento",
+    "",
+    "Particionamento de dados",
+    "Mapear chaves e identificar hotspots."
+  ],
+  [
+    "18",
+    "18-hash-consistente",
+    "",
+    "Hash consistente",
+    "Quantificar movimento de chaves."
+  ],
+  [
+    "19",
+    "19-rebalanceamento",
+    "",
+    "Rebalanceamento e migração",
+    "Preservar acesso durante mudança de dono."
+  ],
+  [
+    "20",
+    "20-cap-particoes",
+    "",
+    "CAP e partições",
+    "Explicitar escolha durante partição e suas definições."
+  ],
+  [
+    "21",
+    "21-sessoes-leitura",
+    "",
+    "Garantias de sessão",
+    "Preservar leitura das próprias escritas e monotonicidade."
+  ],
+  [
+    "22",
+    "22-transacoes-distribuidas",
+    "",
+    "Transações distribuídas e 2PC",
+    "Rastrear decisão durável e bloqueio do coordenador."
+  ],
+  [
+    "23",
+    "23-invariantes-coordenacao",
+    "",
+    "Invariantes e coordenação",
+    "Decidir quando operações concorrentes exigem coordenação."
+  ],
+  [
+    "24",
+    "24-design-distribuido-minimo",
+    "",
+    "Design distribuído mínimo",
+    "Integrar histórico, falha, recuperação e invariante."
+  ]
+]

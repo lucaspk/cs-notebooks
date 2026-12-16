@@ -1,0 +1,3 @@
+(function(){'use strict';
+PlaygroundComponents.mount('#chapter-lab', {"id": "consensus-16", "title": "Serviços de coordenação", "description": "Mude uma condição por vez e compare a evidência. Consulte as hipóteses e os modos deliberadamente inseguros descritos na página.", "fields": [{"id": "expired", "label": "Sessão A expirou; B recebeu token2 e escreveu", "type": "checkbox", "value": true}, {"id": "reread", "label": "Após aviso, reler estado e registrar novo watch", "type": "checkbox", "value": true}, {"id": "fence", "label": "Destino externo valida token e o preserva", "type": "checkbox", "value": true}], "columns": ["Evento / condição", "Agenda / recurso", "Resultado / estado", "Regra / limite"], evaluate: ConsensusChapter16.evaluate});
+})();

@@ -63,11 +63,12 @@ Base sólida como rocha: prática guiada por experimento, não enciclopédia. A 
 | **Redes de computadores** | Decompor latência; seguir pacote; TCP/UDP/DNS/TLS sem misturar camadas | **`comp_net`** |
 | **Programação concorrente** | Prever interleaving; locks, filas, transações, progresso | **`prog_conc`** |
 | **Bancos de dados** | Consultas, índices, planos, isolamento, WAL, consistência local | [`db_sys`](db_sys/index.html) (26/26 publicados) |
-| **Sistemas distribuídos** | Falha parcial, réplicas, ordenação, semântica de entrega | `dist_sys` (planejado) |
+| **Sistemas distribuídos** | Falha parcial, réplicas, ordenação, semântica de entrega | [`dist_sys`](dist_sys/index.html) (24/24 publicados; núcleo concluído) |
 | **Microserviços e fronteiras** | Onde dividir; acoplamento temporal; dados não são “detalhe de infra” | `dist_ops` ou capítulos em `dist_sys` |
 | **Cloud computing** | Escolher serviços, regiões/zonas, rede/armazenamento e IAM; justificar elasticidade, serverless, infraestrutura como código, recuperação e custos | `dist_ops` — Fase 5 ([escopo](LIVROS.md#cloud-computing--fase-5-em-dist_ops)) |
 | **Observability** | Sintoma → sinal (log/métrica/trace); SLO vs causa raiz | `dist_ops` |
-| **Resiliência** | Timeout, retry, idempotência, circuit breaker — com custo explícito | `dist_res` |
+| **Resiliência** | Timeout, retry, idempotência, circuit breaker — com custo explícito | [`dist_res`](dist_res/index.html) (16/16 publicados; aceite concluído) |
+| **Coordenação e consenso** | Paxos/Raft, leituras, reconfiguração, snapshots, sessões e BFT | [`dist_cons`](dist_cons/index.html) (18/18 publicados e aceitos) |
 | **Consistência e consenso** | Linearizável vs eventual; quorum; eleição de líder (intuição operacional) | `dist_cons` |
 | **Performance** | Medir, filas, Little, tail latency; não otimizar no escuro | [`perf_eng`](perf_eng/index.html) (24/24 publicados; aceite concluído) |
 
@@ -111,7 +112,7 @@ Não é trilha única obrigatória — é a sequência que **menos quebra workin
 | | 8b | `soft_eng` | `paradigms`, `vv_eng` | Design e mudança sustentável (contínuo) |
 | | 8c | `th_cs` | `math_disc`, `dsa` | Autômatos/NP ficam mais leves com indução e complexidade |
 
-**Fases 0–4 concluídas no escopo aprovado.** A Fase2 reúne83 capítulos de arquitetura, compiladores e SO, com [aceite integrado](LIVROS.md#fase-2-curricular--concluída-e-revisada). A Fase3 reúne concorrência29/29 e redes31/31. A Fase4 reúne [bancos](db_sys/README.md)26/26 e [performance](perf_eng/README.md)24/24, com aceite integrado de50 capítulos e137 testes locais verdes. Próximo planejamento: Fase5, sistemas distribuídos, operação e cloud, conforme [roteiro](LIVROS.md).
+**Fases 0–4 concluídas no escopo aprovado.** A Fase2 reúne83 capítulos de arquitetura, compiladores e SO, com [aceite integrado](LIVROS.md#fase-2-curricular--concluída-e-revisada). A Fase3 reúne concorrência29/29 e redes31/31. A Fase4 reúne [bancos](db_sys/README.md)26/26 e [performance](perf_eng/README.md)24/24, com aceite integrado de50 capítulos e137 testes locais verdes. Fase5 iniciada: [sistemas distribuídos](dist_sys/README.md)24/24, com aceite do núcleo concluído; [roteiro detalhado](FASE5.md) de84 capítulos entre núcleo, resiliência, consenso e operação/cloud. [Resiliência](dist_res/README.md)16/16 publicados e aceitos: orçamento/repetição, mensageria/fluxo, isolamento, compensação e projeto. [Coordenação e consenso](dist_cons/README.md)18/18 publicados e aceitos. Fase5:58/84 capítulos publicados; próximo dist_ops (26 planejados), seguido do aceite integrado.
 
 **Paralelos seguros (se a base da fase já estiver ok):**
 

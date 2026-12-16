@@ -63,7 +63,7 @@ Visão operacional (também em [README.md § Ordem sugerida](README.md#ordem-sug
 6. **Fase 5:** `dist_sys` → `dist_res` + `dist_cons` + `dist_ops` (ou um livro só no início)  
 7. **Fase 6:** `sec_eng`, `soft_eng` (contínuo), `th_cs`
 
-**Estado do repositório:** Fases 0–3 curriculares concluídas no escopo aprovado. A Fase 3 reúne **`prog_conc`** (29/29) e **`comp_net`** (31/31), incluindo extensão HTTP/3, com [aceite abaixo](#fase-3-curricular--concluída). As fases posteriores permanecem planejadas. Consulte as dependências acima ao escolher a sequência.
+**Estado do repositório:** Fases 0–4 curriculares concluídas no escopo aprovado. A Fase 3 reúne **`prog_conc`** (29/29) e **`comp_net`** (31/31), incluindo extensão HTTP/3, com [aceite abaixo](#fase-3-curricular--concluída). A Fase 4 reúne bancos26/26 e performance24/24. A Fase 5 está em andamento: dist_sys24/24 com aceite do núcleo concluído e dist_res16/16 com aceite concluído, além de dist_cons18/18 publicados e aceitos (58/84 na fase), com [roteiro detalhado dos quatro livros](FASE5.md); os demais capítulos e a Fase 6 permanecem planejados. Consulte as dependências acima ao escolher a sequência.
 
 ```mermaid
 flowchart TB
@@ -242,7 +242,7 @@ A validação de fechamento passou com **541 testes Node, 25 suítes, zero falha
 
 Modelos permanecem didáticos: não executam switches, rádio, Docker ou QUIC reais; timers, filas e políticas simplificadas têm contratos nas páginas. A conclusão se refere ao roteiro curricular aprovado e à verificação automatizada disponível, sem afirmar inspeção visual ou operação real. Não há capítulos de Redes apenas planejados.
 
-Próxima fase: **Fase 4 — `db_sys` → `perf_eng`**. Primeiro detalhar roteiro e critérios de bancos (modelo relacional, consultas/SQL, índices/planos, isolamento e WAL/recuperação), criar livro e capítulo ouro; depois performance usa a base de redes, arquitetura e dados. `db_sys` foi criado: roteiro de 26 capítulos e 01–26 publicados, com aceite do livro concluído; `perf_eng` concluído:24/24 capítulos publicados e revisados. Sistemas distribuídos, cloud completo e orquestração seguem na Fase 5.
+Continuidade após a Fase 3: **Fase 4 — `db_sys` → `perf_eng`**, já concluída. Primeiro detalhar roteiro e critérios de bancos (modelo relacional, consultas/SQL, índices/planos, isolamento e WAL/recuperação), criar livro e capítulo ouro; depois performance usa a base de redes, arquitetura e dados. `db_sys` foi criado: roteiro de 26 capítulos e 01–26 publicados, com aceite do livro concluído; `perf_eng` concluído:24/24 capítulos publicados e revisados. Sistemas distribuídos, cloud completo e orquestração seguem na Fase 5.
 
 ## Livros no repositório
 
@@ -265,10 +265,10 @@ Cada linha descreve o escopo de um caderno, publicado ou futuro. Tópicos entre 
 | Slug proposto | Foco do caderno | Tópicos centrais (não exaustivo) |
 | --- | --- | --- |
 | [`db_sys`](db_sys/README.md) — 26/26 publicados | Dados e transações | modelo relacional, álgebra/SQL mental, índices, planos, isolamento, WAL, replicação intro |
-| `dist_sys` | Sistemas distribuídos | tempo e ordem, falhas, partições, réplicas, leader/follower, linearizabilidade × eventual |
+| [`dist_sys`](dist_sys/README.md) — 24/24 publicados e núcleo aceito | Sistemas distribuídos | tempo e ordem, falhas, partições, réplicas, leader/follower, linearizabilidade × eventual |
 | `dist_ops` | Operação distribuída | microservices (limites), cloud computing (IaaS/PaaS/SaaS, regiões/zonas, IAM, redes/armazenamento, elasticidade, serverless, IaC e custos), deploy de contêineres e orquestração/Kubernetes, observability (logs/métricas/traces), SLOs, capacity |
-| `dist_res` | Resiliência na prática | timeout, retry, idempotency keys, circuit breaker, bulkhead, backpressure |
-| `dist_cons` | Consistência e consenso | quorum, leader election, Raft/Paxos **enxuto**, exactly-once **mitos** |
+| [`dist_res`](dist_res/README.md) — 16/16 publicados; aceite concluído | Resiliência na prática | timeout, retry, idempotency keys, circuit breaker, bulkhead, backpressure |
+| [`dist_cons`](dist_cons/README.md) — 18/18 publicados e aceitos | Coordenação e consenso | quorum, leader election, Raft/Paxos **enxuto**, exactly-once **mitos** |
 | `dsa` | Estruturas e algoritmos | complexidade, vetores/listas, hash, árvores, ordenação; **teoria dos grafos aplicada** ([escopo](#escopo-dsa-inclui-teoria-dos-grafos)) |
 | `th_cs` | Teoria da computação | autômatos, gramáticas, decidibilidade, NP, reduções — um fenômeno por capítulo |
 | `arch_cpu` | Arquitetura | ISA vs microarquitetura, pipeline, registradores, cache, RAM, hierarquia de memória e armazenamento, HDD/SSD, barramentos/controladores, interrupções e DMA, suporte à memória virtual e virtualização, representação de dados, lógica digital/CPU, assembly/chamadas, multicore/SIMD e coerência |
@@ -400,4 +400,50 @@ Pools, admissão/backpressure, cancelamento, retries, cache/localidade, batching
 
 **50/50 capítulos publicados e revisados: db_sys26/26 + perf_eng24/24.** Nenhum capítulo obrigatório apenas planejado. Últimos capítulos21–24 de performance concluídos com conceitos/exemplos antes das previsões, laboratórios manipuláveis, comparação, MC/refutações, aplicação, checkpoints e gabaritos completos. 137 testes Node/VM verdes (126 dos livros +11 infra), validação estática dos50, navegação/recursos/gabaritos finais fechados e manutenção idempotente. [Aceite e limites de performance](perf_eng/README.md) e [bancos](db_sys/README.md). Modelos didáticos sem banco, aplicação, benchmark ou navegador reais; não constituem garantia de capacidade em produção.
 
-**Próximo passo: planejar a Fase5**, detalhando roteiros/pré-requisitos/critério de aceite de sistemas distribuídos, operação e cloud; depois criar livros e capítulo ouro. Replicação/consistência/consenso, falhas parciais, observabilidade, recuperação, implantação, cloud e custos mantêm o escopo já mapeado. Nenhum livro novo da Fase5 criado neste fechamento. Registros das ondas anteriores são históricos.
+**Passo seguinte ao fechamento:** planejar a Fase5 e criar o capítulo ouro. Esse passo foi concluído em 2026-12-14; ver abertura abaixo. Replicação/consistência/consenso, falhas parciais, observabilidade, recuperação, implantação, cloud e custos mantêm o escopo já mapeado. Nenhum livro novo da Fase5 havia sido criado naquele fechamento. Registros das ondas anteriores são históricos.
+
+## Fase 5 curricular — abertura em 2026-12-14
+
+[Roteiro canônico detalhado](FASE5.md): dist_sys24 → dist_res16 + dist_cons18 → dist_ops26, total84 capítulos planejados. Dependências, ondas, objetivos por slug e critérios de aceite por livro/integrado estão explícitos. Somente dist_sys/01-falhas-parciais publicado: **1/84 na fase; aceite ainda pendente**. Os outros livros não foram criados; seus slugs têm caráter de planejamento, não publicação.
+
+Capítulo de abertura: cliente versus estado real, perda do pedido, crash antes do efeito, perda/atraso da resposta e deadline inclusivo. Modelo puro com agenda sintética, sem retry ou rede real. Cinco testes do capítulo mais onze de infraestrutura verdes, incluindo referência independente por ticks para3600 combinações e scripts clássicos em VM. Manutenção, recursos, gabarito final fechado e sumário idempotentes. Próxima onda: dist_sys/02-modelos-sincronia a06-relogios-vetoriais.
+
+### Fase5 — onda02–06 concluída (2026-12-14)
+
+Dist_sys6/24 publicados;6/84 na fase. Sincronia, canais, relógios físicos, Lamport e vetores, com labs, exercícios e gabaritos completos. timing.js e logical.js puros;29 testes locais verdes (18 livro+11infra), canais por ticks e causalidade por fechamento transitivo independente. Seis páginas estáticas, recursos, navegação, gabaritos e manutenção idempotente revisados. Sem navegador/rede reais. Limites no README do livro; demais capítulos/livros e aceite da fase permanecem pendentes. Próxima onda07–10: contratos de consistência.
+
+### Fase5 — onda07–12 concluída (2026-12-14)
+
+**dist_sys12/24;12/84 na fase.** Históricos/linearizabilidade, sequencial, causal, eventual, líder e replicação síncrona/assíncrona publicados com labs e gabaritos completos. Fontes primárias no aprofundamento. Modelos em consistency.js/replication.js;46 testes locais (35 livro+11infra) verdes, referências independentes por permutação e ticks,12 apps em VM. Estática, recursos/navegação/gabaritos e manutenção idempotente verificadas. Sem rede/banco/navegador reais. Limites no README do livro; aceite final ainda pendente. Próxima onda13–16: quóruns, conflitos, anti-entropia e CRDTs. Registros anteriores são históricos.
+
+### Fase5 — onda13–16 concluída (2026-12-14)
+
+**dist_sys16/24;16/84 na fase.** Quóruns, versões/conflitos, anti-entropia e CRDTs publicados com labs e gabaritos completos. convergence.js puro e fontes primárias nos aprofundamentos. Cinquenta e oito testes locais verdes (47 livro+11infra), interseções/traço adverso, reparo por distância, propriedades de merge e contagem por eventos únicos. Dezesseis apps em VM e estática/navegação/recursos/gabaritos/idempotência verificados. Limites no README; sem rede/banco/navegador reais. Próxima onda17–20: partições de dados, hash consistente, migração e CAP. Aceite final ainda pendente; registros anteriores históricos.
+
+### Fase5 — onda17–20 concluída (2026-12-14)
+
+**dist_sys20/24;20/84 na fase.** Particionamento de dados, hash consistente, rebalanceamento e CAP publicados;68 testes locais verdes (57 livro+11infra). Labs/gabaritos completos, comparação com referências independentes para anel/eventos/históricos,20 apps em VM, estática, recursos/navegação e manutenção idempotente. Limites no README do núcleo; nenhuma rede/cluster/navegador real. Próximos21–24: sessões, transações distribuídas, invariantes e projeto integrado. Aceite final pendente; registros anteriores são históricos.
+
+### Fase5 — núcleo dist_sys concluído (2026-12-14)
+
+**dist_sys24/24 publicados/revisados, aceite do livro concluído; Fase5:24/84.** Últimos capítulos: sessões, 2PC, invariantes/coordenação e projeto de reservas.78 testes locais verdes (67 livro+11infra),24 apps em VM, estática, gabaritos, navegação/recursos e manutenção idempotente. Evidências e limites em [dist_sys/README.md](dist_sys/README.md). Projeto final separa identidade de pedido/efeito, ACK perdido, repetição, autoridade, contexto e reconciliação sem prometer protocolo de produção. Sem cluster/rede/navegador reais. Restam dist_res16, dist_cons18 e dist_ops26; próxima abertura sugerida dist_res01–06, com MAPEAMENTO local antes da autoria. Aceite integrado da fase ainda pendente; registros de ondas anteriores são históricos.
+
+
+### Fase5 — resiliência01–10 (2026-12-15)
+
+**dist_sys24/24 aceito + dist_res10/16 publicados/revisados =34/84 na fase.** Criado dist_res com roteiro local de16 slugs; capítulos01–10 cobrem orçamento/cancelamento/retry/jitter, identidade/atomicidade/retenção, ACK, outbox/inbox, ordem por chave e backpressure com demanda externa explícita.33 testes locais verdes (22 livro+11infra),10 apps clássicos em VM com campos reais e fronteiras, modelos comparados a referências independentes, estática/recursos/navegação/gabaritos/manutenção idempotente. Evidências e limites em [dist_res/README.md](dist_res/README.md). Sem navegador, broker, banco, rede ou cloud reais. Próximos dist_res11–16; aceites de resiliência e integrado da fase pendentes. Dist_cons18 e dist_ops26 continuam planejados e não criados. Os fechamentos anteriores são históricos.
+
+
+### Aceite de Resiliência — 2026-12-15
+
+Dist_res16/16 publicado/revisado e aceito; dist_sys24/24 aceito, total40/84 na Fase5. Onda11–16 concluída: circuit breaker, bulkheads, sagas/compensação, degradação, falhas correlacionadas e projeto resiliente.46 testes locais verdes (35 livro+11infra),16 apps clássicos em VM com campos reais, estática/recursos/navegação/gabaritos/sintaxe e manutenção idempotente. Evidências e limites em [dist_res/README.md](dist_res/README.md). Sem navegador, banco, broker, cluster ou cloud reais. Próximo: criar dist_cons com18 slugs; depois dist_ops26. Restam44 capítulos e aceite integrado da Fase5, ainda pendente. As ondas acima são registros históricos.
+
+
+### Primeira onda de Coordenação e consenso — 2026-12-15
+
+Criado dist_cons com roteiro/MAPEAMENTO de18 slugs e01–07 publicados/revisados: acordo/validade/progresso, detectores de falha, eleição, interseção, leases, fencing e limites do consenso.26 testes locais verdes (15 livro+11infra), sete apps clássicos em VM com campos reais/opções/fronteiras; estática, recursos, navegação, índice7/18, gabaritos finais fechados e manutenção idempotente. Evidências e limites em [dist_cons/README.md](dist_cons/README.md). Eleição mínima não é Raft; agenda finita não é prova de FLP; relógios, votos persistentes e emissor de tokens têm hipóteses explícitas. Sem navegador, cluster ou rede reais. Fase5:47/84 publicados,37 capítulos restantes. Próximos dist_cons08–12; aceite do livro e integrado da fase pendentes. Dist_ops26 ainda não criado; entregas acima são históricas.
+
+
+### Aceite de Coordenação e consenso — 2026-12-16
+
+dist_cons18/18 publicados/revisados e aceitos no escopo curricular. Onda08–18: Paxos, eleição/log/commit/recuperação Raft, leituras lineares, reconfiguração, snapshots, sessões/watches, falhas bizantinas e projeto.49 testes locais verdes (38 livro+11infra),18 apps clássicos em VM, validação estática, recursos/navegação, gabaritos finais fechados e manutenção idempotente. Evidências e limites em [dist_cons/README.md](dist_cons/README.md). Verificadores finitos não implementam os protocolos completos nem certificam produção. Sem navegador, rede ou cluster reais. Fase5:58/84; restam dist_ops26 e aceite integrado. Próxima abertura: roteiro local de operação/cloud e01–06. Registros anteriores são históricos.

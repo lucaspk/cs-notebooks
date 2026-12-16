@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hash consistente · Sistemas distribuídos</title><link rel="stylesheet" href="../../styles.css">
+<script src="../../../_shared/practice.js" defer></script><script src="../../../_shared/lab-kit.js" defer></script><script src="../../../_shared/lab-components.js" defer></script><script src="../../lib/placement.js" defer></script><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main data-book-slug="dist_sys" data-chapter-id="18-hash-consistente" data-practice-mc="mc-ch18">
+<nav class="chapter-navigation" aria-label="Navegação do capítulo"><a href="../17-particionamento/index.html">← 17 · Anterior</a><span>18 · Hash consistente</span><a href="../19-rebalanceamento/index.html">19 · Próximo →</a></nav>
+<header class="intro"><p class="eyebrow">FASE 5 · CAPÍTULO 18</p><h1>Hash consistente</h1><p class="chapter-objective">Quantificar movimento na entrada de um nó e identificar os limites de balanceamento do anel.</p></header>
+<section class="practice"><h2>Pré-teste</h2><label>Adicionar um servidor exige mudar o dono de todas as chaves?<textarea class="practice-field" data-practice-field="pretest" rows="3"></textarea></label></section>
+<section class="practice"><h2>Contexto e conceitos</h2><p>Hash consistente associa chaves e tokens de servidores a um espaço circular. O dono é o primeiro token de posição maior ou igual ao hash da chave; depois do último token, voltamos ao primeiro. Tokens virtuais são várias posições pertencentes ao mesmo nó físico. O algoritmo de posicionamento não transporta dados: ele calcula os novos donos.</p><p>O lab amostra um objeto em cada hash inteiro0–11, com pedidos de mesmo peso. No layout simples, A@2,B@6,C@10; D entra em8. No virtual, A@0,6; B@2,8; C@4,10; D entra em3,9. Tokens antigos permanecem. Para contraste, módulo passa de ABC[h mod3] para ABCD[h mod4], preservando identidade dos nós. A escolha de tokens não afeta a opção módulo.</p><h2>Exemplo trabalhado</h2><p>No anel simples, hashes7 e8 eram de C e passam a D: movem2/12. Hash11 dá a volta e continua com A. Por módulo,9/12 hashes mudam de dono. No virtual escolhido, só3 e9 passam a D e também movem2/12. Esse exemplo não demonstra que todo layout virtual é mais equilibrado: cargas finais simples são4,4,2,2, e virtuais4,4,2,2, em A,B,C,D.</p></section>
+<section class="practice"><h2>Previsão</h2><label>Antes de executar, determine donos de7,8 e11 no anel simples antes/depois de D. Quantos hashes mudam no módulo? O layout virtual garante carga3 para cada nó?<textarea class="practice-field" data-practice-field="predict" rows="3"></textarea></label></section>
+<section class="lab" id="chapter-lab" aria-label="Laboratório: Hash consistente"></section>
+<section class="practice"><h2>Comparar cenários</h2><label>Compare módulo e anel com as mesmas doze posições. Depois troque apenas o layout do anel e compare movimento e carga. Quais nós antigos recebem novas chaves?<textarea class="practice-field" data-practice-field="compare" rows="3"></textarea></label></section>
+<section class="practice"><h2>Múltipla escolha</h2><p>Com tokens antigos fixos, inserir apenas tokens do novo nó D no anel faz qual movimento?</p><div class="choice-list"><label><input type="radio" name="mc-ch18" value="a">A — Qualquer chave pode mudar entre A,B,C sem passar a D.</label><label><input type="radio" name="mc-ch18" value="b">B — Todas as chaves precisam trocar de dono.</label><label><input type="radio" name="mc-ch18" value="c">C — As chaves que mudam de dono passam a D; outras conservam o dono anterior.</label></div><label>Justifique a correta com evidência e hipóteses.<textarea class="practice-field" data-practice-field="mc-why-yes" rows="3"></textarea></label><label>Refute cada alternativa restante.<textarea class="practice-field" data-practice-field="mc-why-not" rows="3"></textarea></label></section>
+<section class="practice"><h2>Aplicação mínima</h2><label>Planeje adicionar capacidade com tokens. Separe cálculo do novo dono, transferência dos dados e atualização de roteadores. Como mediria skew se objetos tivessem tamanhos ou frequências diferentes?<textarea class="practice-field" data-practice-field="design" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: explicar</h2><label>Explique sucessor, volta ao início do anel e diferença entre token virtual e réplica.<textarea class="practice-field" data-practice-field="checkpoint-explain" rows="3"></textarea></label></section>
+<section class="practice"><h2>Checkpoint: transferir</h2><label>Após aumentar tokens, um servidor continua sobrecarregado por uma única chave. Por que movimento reduzido e mais tokens não provam que esse hotspot foi resolvido?<textarea class="practice-field" data-practice-field="checkpoint-transfer" rows="3"></textarea></label></section>
+<details class="theory"><summary>Aprofundar: hipóteses, limites e referência</summary><p>Anel de12 posições com tokens fixos escolhidos à mão, sem colisões, réplicas ou remoção de nós. Dois tokens por nó não simulam uma distribuição aleatória grande. O movimento mede mudança de dono, não bytes transferidos ou disponibilidade durante cópia. Uma posição por chave e pesos iguais; não inferir percentual universal nem balanceamento garantido.</p><p>Pré-requisito: capítulos anteriores do núcleo. Referência: <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">DeCandia et al.: Dynamo</a>. O lab ilustra regras declaradas; não executa o sistema da referência.</p></details>
+<details class="chapter-gabarito">
+      <summary>Gabarito <span aria-hidden="true">+</span></summary>
+      <div class="gabarito-content">
+        <h4>Pré-teste</h4>
+        <p>Não. Depende da regra de distribuição; no anel com tokens antigos preservados só segmentos capturados pelo novo nó mudam.</p>
+        <h4>Previsão</h4>
+        <p>7:C→D,8:C→D,11:A→A. Módulo muda9/12. Virtual escolhido não equilibra exatamente:4,4,2,2.</p>
+        <h4>Comparar cenários</h4>
+        <p>Anel simples move2/12 versus9/12 módulo. Virtual move2/12, muda quais hashes são movidos, mas mantém a carga e C perde as duas chaves nos dois layouts; nenhum nó antigo recebe chave que não possuía.</p>
+        <h4>Múltipla escolha e justificativa dupla</h4>
+        <p>C correta. A contradiz sucessor com tokens antigos fixos. B confunde mudança de cardinalidade com remapeamento integral.</p>
+        <h4>Aplicação mínima</h4>
+        <p>Exigir inventário/versão do mapa, cópia/catch-up e transição segura. Medir bytes e pedidos ponderados, não apenas número de hashes; considerar capacidade heterogênea.</p>
+        <h4>Checkpoint: explicar</h4>
+        <p>Sucessor é primeiro token≥hash, com retorno ao primeiro. Token virtual atribui mais segmentos ao mesmo dono; réplica é cópia adicional do dado, ausente aqui.</p>
+        <h4>Checkpoint: transferir</h4>
+        <p>Uma chave continua indivisível e pode dominar a carga; tokens redistribuem intervalos. Medir trabalho por chave e considerar subdivisão/cache/replicação conforme semântica.</p>
+        <p>Critério: exigir condição, evidência e justificativa; aceitar outras testemunhas ou desenhos que respeitem as hipóteses. Resposta parcial acerta o resultado mas omite a regra que o sustenta.</p>
+      </div>
+    </details>
+<nav class="chapter-bottom-navigation" aria-label="Navegação do capítulo"><a href="../17-particionamento/index.html">← 17 · Anterior</a><span>18 · Hash consistente</span><a href="../19-rebalanceamento/index.html">19 · Próximo →</a></nav>
+</main></body></html>

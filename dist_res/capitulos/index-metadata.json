@@ -1,0 +1,114 @@
+[
+  [
+    "01",
+    "01-orcamentos-deadlines",
+    "COMECE AQUI",
+    "Orçamentos e deadlines",
+    "Propagar orçamento fim a fim."
+  ],
+  [
+    "02",
+    "02-cancelamento-efeitos",
+    "",
+    "Cancelamento e efeitos",
+    "Distinguir desistência e efeito durável."
+  ],
+  [
+    "03",
+    "03-retries-backoff",
+    "",
+    "Retries e backoff",
+    "Limitar amplificação com orçamento."
+  ],
+  [
+    "04",
+    "04-jitter",
+    "",
+    "Jitter",
+    "Comparar concentração temporal de tentativas."
+  ],
+  [
+    "05",
+    "05-idempotencia",
+    "",
+    "Idempotência",
+    "Deduplicar por identidade de operação."
+  ],
+  [
+    "06",
+    "06-deduplicacao-retencao",
+    "",
+    "Deduplicação e retenção",
+    "Relacionar janela de retenção e repetição tardia."
+  ],
+  [
+    "07",
+    "07-entrega-ack",
+    "",
+    "Entrega e ACK",
+    "Rastrear falha antes e depois do ACK."
+  ],
+  [
+    "08",
+    "08-outbox-inbox",
+    "",
+    "Outbox e inbox",
+    "Conectar transação local e publicação."
+  ],
+  [
+    "09",
+    "09-ordem-particoes",
+    "",
+    "Ordem e partições",
+    "Delimitar ordenação e concorrência."
+  ],
+  [
+    "10",
+    "10-backpressure",
+    "",
+    "Backpressure",
+    "Controlar produtores sem esconder fila externa."
+  ],
+  [
+    "11",
+    "11-circuit-breaker",
+    "",
+    "Circuit breaker",
+    "Comparar abertura, sondagem e recuperação."
+  ],
+  [
+    "12",
+    "12-bulkheads",
+    "",
+    "Bulkheads",
+    "Isolar recursos e domínios de falha."
+  ],
+  [
+    "13",
+    "13-sagas-compensacao",
+    "",
+    "Sagas e compensação",
+    "Tratar compensação como nova operação sujeita a falhas."
+  ],
+  [
+    "14",
+    "14-degradacao-carga",
+    "",
+    "Degradação e carga",
+    "Preservar funções prioritárias."
+  ],
+  [
+    "15",
+    "15-falhas-correlacionadas",
+    "",
+    "Falhas correlacionadas",
+    "Evitar hipóteses falsas de independência."
+  ],
+  [
+    "16",
+    "16-design-resiliente",
+    "",
+    "Design resiliente",
+    "Integrar falhas, efeitos e recuperação."
+  ]
+]

@@ -1,7 +1,7 @@
 # Plano — deduplicação shared (`_shared/`, `lab-kit`, partials)
 
 **Status:** Infra das fases 1–5 e revisão estrutural dos 61 capítulos concluídas. Em 2026-11-26: scaffold completo, componentes de laboratório, validação estática, consistência de metadados e quatro referências implementados. Testes reais de navegador excluídos por solicitação do usuário. Sem PR/push nesta sessão.
-**Progresso curricular atual:** Fase4 concluída: `db_sys`26/26 e `perf_eng`24/24,50 capítulos publicados e revisados; aceite integrado com137 testes locais verdes. Próximo planejamento curricular: Fase5. Evidências no fechamento ao final deste arquivo e no WORKBOARD. As ondas abaixo são registros históricos.
+**Progresso curricular atual:** Fase4 concluída: `db_sys`26/26 e `perf_eng`24/24,50 capítulos publicados e revisados; aceite integrado com137 testes locais verdes. Fase5 em andamento: dist_sys24/24 e dist_res16/16 aceitos, dist_cons18/18 publicados/revisados e aceitos (58/84 na fase); roteiro em FASE5.md, próximo dist_ops01–06. Evidências no fechamento ao final deste arquivo e no WORKBOARD. As ondas abaixo são registros históricos.
 **Público:** agente que mantém a infraestrutura
 **Contexto:** análise 80/20 de duplicação em ~60 capítulos e 5 livros — ver conversa que originou este arquivo.
 
@@ -404,3 +404,75 @@ Estado atual: db_sys26/26; perf_eng20/24,21–24 apenas planejados. Fase4 ainda 
 **Fase4 concluída no escopo aprovado: db_sys26/26 + perf_eng24/24.** Sem banco, benchmark ou navegador reais. Limitações e evidências nos READMEs; simulação finita e dados preservados por hipótese não garantem desempenho/correção em produção. Registros de ondas acima são históricos e não alteram as fases técnicas deste plano.
 
 Próximo trabalho curricular: detalhar roteiros e critérios de aceite da Fase5 (sistemas distribuídos, operação e cloud) antes da autoria. Ainda não iniciado neste fechamento.
+
+
+## Fase 5 curricular — abertura (2026-12-14)
+
+Não altera as fases técnicas anteriores deste plano. Fases0–4 curriculares concluídas; Fase5 em andamento.
+
+- [x] Roteiro detalhado em FASE5.md: quatro livros,84 slugs, objetivos, dependências, ondas e aceite integrado.
+- [x] Criar dist_sys com MAPEAMENTO de24 capítulos e sumário que distingue publicação de planejamento.
+- [x] Publicar01-falhas-parciais com modelo puro, lab manipulável, exemplo anterior à previsão, MC/refutações, aplicação, checkpoints e gabarito final fechado.
+- [x] Testes locais:16 verdes (5 capítulo +11 infra), referência independente para3600 combinações, VM clássica; manutenção, recursos e idempotência.
+- [x] Corrigir resumo de LIVROS.md, atualizar catálogo, hub e WORKBOARD.
+- [x] Publicar dist_sys02–06.
+- [x] Publicar dist_sys07–12.
+- [x] Publicar dist_sys13–16.
+- [x] Publicar dist_sys17–20.
+- [x] Publicar dist_sys21–24 e concluir aceite do núcleo (24/24).
+- [x] Criar dist_res e seu MAPEAMENTO de16 slugs.
+- [x] Publicar/revisar dist_res01–10 com labs, exercícios e gabaritos.
+- [x] Publicar dist_res11–16 e concluir aceite do livro.
+- [ ] Concluir dist_ops26 e aceite integrado da Fase5 (núcleo, resiliência e consenso já aceitos).
+- [x] Criar dist_cons e MAPEAMENTO de18 slugs; publicar/revisar01–07.
+- [x] Publicar/revisar dist_cons08–12 (Paxos e Raft).
+- [x] Publicar dist_cons13–18 e concluir aceite do livro.
+- [ ] Criar/publicar dist_ops26 conforme dependências do roteiro.
+- [ ] Concluir aceites dos quatro livros e cenário integrado de fechamento.
+
+Modelo da abertura tem uma tentativa, efeito atômico durável e tempo global didático; não implementa recuperação/retries/RPC reais. Sem testes reais de navegador, cluster ou cloud. Nenhum commit/push executado nesta entrega.
+
+
+### Fase5 — onda02–06 concluída (2026-12-14)
+
+Sincronia, canais, relógios físicos e causalidade escalar/vetorial implementados; dist_sys6/24, fase6/84. Bibliotecas puras, testes adversos e referências independentes, scripts clássicos em VM:29 testes verdes (18 livro+11infra). Validação estática/navegação/recursos/gabaritos finais e manutenção idempotente. Roteiro, sumários, catálogo e quadro atualizados. Modelos finitos, sem detector perfeito, relógio físico compartilhado ou protocolo real; sem navegador/rede reais. Próxima onda07–10; aceite do livro/fase pendente.
+
+
+### Fase5 — onda07–12 concluída (2026-12-14)
+
+Seis capítulos de consistência e replicação inicial; dist_sys12/24, fase12/84. Históricos completos com testemunha e precedência; prefixos causais com violação histórica preservada; convergência com hipóteses explícitas; log durável/aplicado e ACKs na perda do líder. Fontes primárias vinculadas. Quarenta e seis testes locais verdes (35 livro+11infra), permutações/ticks independentes e12 apps em VM. Estática dos12, recursos/navegação, gabaritos únicos finais fechados, sintaxe e manutenção idempotente. Nenhum teste real de navegador/banco/rede. Próximos13–16; aceite da fase pendente; sem commit/push.
+
+
+### Fase5 — onda13–16 concluída (2026-12-14)
+
+Quatro capítulos de quóruns/conflitos/reparo/CRDTs; dist_sys16/24, fase16/84. Labs, exemplos prévios, exercícios e gabaritos completos. convergence.js e referências primárias nos aprofundamentos.58 testes locais verdes (47 livro+11infra), interseções, versões, referência por caminhos mínimos de reparo e propriedades algébricas de merge/contagem única. Estática dos16, navegação bidirecional, recursos/gabaritos, sintaxe e manutenção idempotente. Sem rede/banco/navegador reais, commit ou push. Limites em capítulos/README; próxima onda17–20; aceite do livro/fase ainda pendente.
+
+
+### Fase5 — onda17–20 concluída (2026-12-14)
+
+Particionamento, hash consistente, migração e CAP: dist_sys20/24 e fase20/84. Quatro labs com exemplos prévios, exercícios e gabaritos completos finais fechados; placement.js puro.68 testes locais verdes (57 livro+11infra), roteamento/carga, anel por distância circular, log de migração independente e histórico CAP. Vinte apps clássicos em VM, estática/recursos/navegação, sintaxe e manutenção idempotente verificados. Sem navegador/cluster/rede reais, commit ou push. Restam21–24 e aceite do núcleo; demais livros planejados.
+
+
+### Fase5 — núcleo concluído (2026-12-14)
+
+Dist_sys24/24 publicados e revisados, aceite do livro concluído; fase24/84. Sessões,2PC,invariantes e projeto integrado com labs/exercícios/gabaritos completos.78 testes locais verdes (67 livro+11infra),24 apps clássicos em VM, estática/recursos/navegação, gabaritos finais fechados, sintaxe e manutenção idempotente. Limites em dist_sys/README.md. Sem rede/cluster/navegador reais, commit ou push. Demais livros ainda não criados: dist_res16,dist_cons18,dist_ops26. Próxima abertura sugerida dist_res01–06; aceite integrado da fase continua pendente.
+
+
+## Fase5 — resiliência01–10 (2026-12-15)
+
+Dist_res criado e10/16 publicados/revisados; fase34/84. Orçamentos, cancelamento, retries/backoff, jitter, idempotência, retenção, entrega/ACK, outbox/inbox, ordem/partições e backpressure.33 testes locais verdes (22 livro+11infra);10 apps em VM com campos reais, modelos versus referências por ticks/tabelas/itens, casos adversos e fronteiras. Estática, recursos, navegação, sumário, gabaritos únicos finais fechados, sintaxe e manutenção idempotente. Roteiro/hub/PWA/quadro atualizados; sem navegador/broker/banco/cluster/cloud reais. Evidências/limites em dist_res/README.md. Próximos11–16 e aceite do livro; dist_cons18 e dist_ops26 não criados, aceite integrado da fase pendente.
+
+
+## Fechamento de Resiliência — 2026-12-15
+
+Concluídos dist_res11–16 e aceite do livro16/16; Fase5:40/84 publicados. Circuit breaker/sondagem, pools, saga com estorno pendente/retomado, prioridades sob orçamento, domínios correlacionados/capacidade e projeto integrado de compra com resposta perdida.46 testes locais verdes (35 livro+11infra),16 apps em VM, estática/recursos/navegação/gabaritos finais fechados/sintaxe e manutenção idempotente. Evidências e limites em dist_res/README.md. Sem testes reais de navegador ou serviços externos. Próximo passo: criar dist_cons e seu MAPEAMENTO18, publicar01–07; dist_ops26 e aceite integrado permanecem pendentes (44 capítulos restantes). As entregas anteriores acima são históricas.
+
+
+## Primeira onda de Coordenação e consenso — 2026-12-15
+
+Criado dist_cons com MAPEAMENTO/metadados18,01–07 publicados/revisados e08–18 planejados. Laboratórios, exercícios e gabaritos completos; biblioteca pura de contratos, suspeita, voto persistente, interseção, validade temporal, fencing e agenda finita.26 testes locais verdes (15 livro+11infra), sete apps em VM com campos reais, validação estática, recursos, navegação, sumário7/18, gabaritos únicos finais fechados e manutenção idempotente. Limites em dist_cons/README.md: eleição mínima não implementa Raft, agenda finita não prova FLP, relógios/estado durável/emissor têm hipóteses declaradas. Hub/catálogo/PWA/quadro atualizados. Fase5:47/84 publicados; próximos dist_cons08–12,37 capítulos restantes e aceites de consenso/integrado pendentes. Dist_ops26 ainda não criado. Sem navegador, rede, cluster ou serviços externos reais. Entregas anteriores são históricas.
+
+
+## Fechamento de Coordenação e consenso — 2026-12-16
+
+Concluídos08–18; dist_cons18/18 publicados/revisados e aceite do livro concluído.49 testes locais verdes (38 livro+11infra),18 apps em VM com controles reais, validação estática, gabaritos únicos finais fechados, navegação/recursos, índice18/18 e manutenção idempotente. Modelo puro protocols.js cobre agendas e verificadores de Paxos, Raft, leituras, duas maiorias, snapshots, sessões, BFT e contrato composto; limites no README do livro. Não é simulador completo nem certificação de produção. Sem testes reais de navegador/rede/cluster/cloud. Hub/catálogo/PWA/quadro atualizados; Fase5:58/84,26 capítulos de dist_ops e aceite integrado pendentes. Próximo passo: criar roteiro local de operação/cloud e01–06. Registros anteriores são históricos.
