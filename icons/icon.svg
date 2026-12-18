@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Playground · cs-notebooks">
+  <rect width="512" height="512" fill="#f6f5f0"/>
+  <rect x="44" y="44" width="424" height="424" rx="76" fill="#315a43"/>
+  <!-- notebook -->
+  <rect x="112" y="100" width="236" height="308" rx="26" fill="#fffefa"/>
+  <rect x="116" y="114" width="30" height="280" rx="10" fill="#e8efe6"/>
+  <g fill="#315a43">
+    <circle cx="131" cy="166" r="8"/>
+    <circle cx="131" cy="226" r="8"/>
+    <circle cx="131" cy="286" r="8"/>
+    <circle cx="131" cy="346" r="8"/>
+  </g>
+  <g stroke="#e2e4dc" stroke-width="3" stroke-linecap="round">
+    <line x1="164" y1="168" x2="318" y2="168"/>
+    <line x1="164" y1="198" x2="318" y2="198"/>
+    <line x1="164" y1="288" x2="318" y2="288"/>
+    <line x1="164" y1="318" x2="318" y2="318"/>
+    <line x1="164" y1="348" x2="318" y2="348"/>
+  </g>
+  <!-- code block -->
+  <rect x="164" y="186" width="148" height="66" rx="12" fill="#e5efe2"/>
+  <line x1="182" y1="208" x2="267" y2="208" stroke="#315a43" stroke-width="5" stroke-linecap="round"/>
+  <line x1="182" y1="230" x2="322" y2="230" stroke="#727974" stroke-width="4" stroke-linecap="round"/>
+  <!-- play -->
+  <circle cx="378" cy="268" r="82" fill="#244832"/>
+  <circle cx="378" cy="268" r="72" fill="#3f6d52"/>
+  <path d="M358 234 V302 L418 268 Z" fill="#fffefa"/>
+</svg>

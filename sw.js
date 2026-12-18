@@ -1,14 +1,17 @@
 /* cs-notebooks — service worker */
-const CACHE = 'cs-notebooks-v11';
+const CACHE = 'cs-notebooks-v12';
 
 const CORE = [
   './',
   './index.html',
   './local-links.js',
   './manifest.webmanifest',
+  './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
+  './icons/favicon-32.png',
+  './icons/favicon-16.png',
   './_shared/playground.css',
   './_shared/lab-kit.js',
   './_shared/lab-components.js',
