@@ -63,7 +63,7 @@ Visão operacional (também em [README.md § Ordem sugerida](README.md#ordem-sug
 6. **Fase 5:** `dist_sys` → `dist_res` + `dist_cons` + `dist_ops` (ou um livro só no início)  
 7. **Fase 6:** `sec_eng`, `soft_eng` (contínuo), `th_cs`
 
-**Estado do repositório:** Fases 0–4 curriculares concluídas no escopo aprovado. A Fase 3 reúne **`prog_conc`** (29/29) e **`comp_net`** (31/31), incluindo extensão HTTP/3, com [aceite abaixo](#fase-3-curricular--concluída). A Fase 4 reúne bancos26/26 e performance24/24. A Fase 5 está em andamento: dist_sys24/24 com aceite do núcleo concluído e dist_res16/16 com aceite concluído, além de dist_cons18/18 publicados e aceitos (58/84 na fase), com [roteiro detalhado dos quatro livros](FASE5.md); os demais capítulos e a Fase 6 permanecem planejados. Consulte as dependências acima ao escolher a sequência.
+**Estado do repositório:** Fases0–5 curriculares concluídas no escopo aprovado. Fase2:83 capítulos; Fase3:concorrência29 e redes31; Fase4:bancos26 e performance24. **Fase5:84/84 publicados/revisados**, dist_sys24, dist_res16, dist_cons18 e dist_ops26, quatro livros aceitos e [aceite integrado](FASE5.md#aceite-integrado-da-fase5--2026-12-16).214 testes locais verdes; modelos finitos com limites explícitos. Fase6 com [roteiro detalhado](FASE6.md):74 capítulos planejados,0 publicados; sec_eng34, soft_eng20 e th_cs20. Próxima autoria: segurança01–06.
 
 ```mermaid
 flowchart TB
@@ -266,17 +266,17 @@ Cada linha descreve o escopo de um caderno, publicado ou futuro. Tópicos entre 
 | --- | --- | --- |
 | [`db_sys`](db_sys/README.md) — 26/26 publicados | Dados e transações | modelo relacional, álgebra/SQL mental, índices, planos, isolamento, WAL, replicação intro |
 | [`dist_sys`](dist_sys/README.md) — 24/24 publicados e núcleo aceito | Sistemas distribuídos | tempo e ordem, falhas, partições, réplicas, leader/follower, linearizabilidade × eventual |
-| `dist_ops` | Operação distribuída | microservices (limites), cloud computing (IaaS/PaaS/SaaS, regiões/zonas, IAM, redes/armazenamento, elasticidade, serverless, IaC e custos), deploy de contêineres e orquestração/Kubernetes, observability (logs/métricas/traces), SLOs, capacity |
+| [`dist_ops`](dist_ops/README.md) — 26/26 publicados/revisados e aceitos | Operação distribuída | microservices (limites), cloud computing (IaaS/PaaS/SaaS, regiões/zonas, IAM, redes/armazenamento, elasticidade, serverless, IaC e custos), deploy de contêineres e orquestração/Kubernetes, observability (logs/métricas/traces), SLOs, capacity |
 | [`dist_res`](dist_res/README.md) — 16/16 publicados; aceite concluído | Resiliência na prática | timeout, retry, idempotency keys, circuit breaker, bulkhead, backpressure |
 | [`dist_cons`](dist_cons/README.md) — 18/18 publicados e aceitos | Coordenação e consenso | quorum, leader election, Raft/Paxos **enxuto**, exactly-once **mitos** |
 | `dsa` | Estruturas e algoritmos | complexidade, vetores/listas, hash, árvores, ordenação; **teoria dos grafos aplicada** ([escopo](#escopo-dsa-inclui-teoria-dos-grafos)) |
-| `th_cs` | Teoria da computação | autômatos, gramáticas, decidibilidade, NP, reduções — um fenômeno por capítulo |
+| `th_cs` — 0/20, [roteiro](FASE6.md) | Teoria da computação | linguagens/autômatos/gramáticas, computabilidade, parada/Rice, P/NP, reduções e NP-completude; prova geral separada de simulação finita |
 | `arch_cpu` | Arquitetura | ISA vs microarquitetura, pipeline, registradores, cache, RAM, hierarquia de memória e armazenamento, HDD/SSD, barramentos/controladores, interrupções e DMA, suporte à memória virtual e virtualização, representação de dados, lógica digital/CPU, assembly/chamadas, multicore/SIMD e coerência |
 | `os_kern` | Sistemas operacionais | processos, threads, escalonamento, alocação de RAM, paginação/memória virtual e swap, arquivos/diretórios/blocos, cache de páginas, I/O, drivers, proteção/syscalls, boot/loader, persistência sob falhas, VMs/hipervisores, contêineres Linux e Docker/Compose local, segurança de SO |
 | `compilers` | Compiladores | scanning, parsing, AST, análise semântica, IR, otimização leve, codegen, convenções de chamada, objetos/relocação/linking |
 | `paradigms` | Paradigmas de PL | imperativo, OO, funcional, lógico, concurrency models, tipos estáticos/dinâmicos |
-| `sec_eng` | Segurança | ameaças, authn/z, cripto aplicada, TLS mental model, injection, supply chain intro |
-| `soft_eng` | Engenharia de software | requisitos, acoplamento, APIs, refatoração, legado, trade-offs de design |
+| `sec_eng` — 0/34, [roteiro](FASE6.md) | Segurança | ameaças/fronteiras, cripto aplicada, autenticação/sessão/autorização, OAuth/OIDC, browser, entradas, isolamento, supply chain, privacidade e recuperação |
+| `soft_eng` — 0/20, [roteiro](FASE6.md) | Engenharia de software | requisitos/aceites, invariantes, módulos, contratos, compatibilidade/migração, refatoração/legado, revisão/CI, decisões e entrega |
 | `vv_eng` | Verificação e validação | pirâmide de testes, TDD leve, property-based, contratos, mutação, revisão |
 | [`perf_eng`](perf_eng/README.md) — 24/24 publicados e revisados | Performance | medição, profiling mental, filas, Little, caching, N+1, tail latency |
 | `math_disc` | Matemática discreta | lógica, conjuntos, relações, indução; grafos **definições/provas** (algoritmos em `dsa`) |
@@ -447,3 +447,32 @@ Criado dist_cons com roteiro/MAPEAMENTO de18 slugs e01–07 publicados/revisados
 ### Aceite de Coordenação e consenso — 2026-12-16
 
 dist_cons18/18 publicados/revisados e aceitos no escopo curricular. Onda08–18: Paxos, eleição/log/commit/recuperação Raft, leituras lineares, reconfiguração, snapshots, sessões/watches, falhas bizantinas e projeto.49 testes locais verdes (38 livro+11infra),18 apps clássicos em VM, validação estática, recursos/navegação, gabaritos finais fechados e manutenção idempotente. Evidências e limites em [dist_cons/README.md](dist_cons/README.md). Verificadores finitos não implementam os protocolos completos nem certificam produção. Sem navegador, rede ou cluster reais. Fase5:58/84; restam dist_ops26 e aceite integrado. Próxima abertura: roteiro local de operação/cloud e01–06. Registros anteriores são históricos.
+
+## Operação/cloud — abertura em2026-12-16
+
+Dist_ops criado com26 slugs canônicos e01–06 publicados/revisados. Fronteiras, configuração/segredos, observabilidade, SLOs, deploy/rollback e health checks;24 testes locais verdes (13 livro+11infra), seis apps clássicos em VM, estática/recursos/navegação/gabaritos e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Fase5:64/84; próximos07–10;20 capítulos e aceites de operação/integrado pendentes. Modelos finitos, sem navegador, banco, orquestrador ou cloud reais. Registros anteriores são históricos.
+
+## Operação/cloud — orquestração em2026-12-16
+
+Dist_ops10/26 publicados/revisados;07–10 cobrem reconciliação, pods/requests, rede de Service e rollouts.36 testes locais verdes (25 livro+11infra), dez apps em VM, estática/recursos/navegação/gabaritos/manutenção idempotente. [Evidências e limites](dist_ops/README.md). Modelos didáticos sem cluster ou navegador reais; quotas, espaço por nó, caminho de rede e compatibilidade de dados explícitos. Fase5:68/84; próximos11–17;16 capítulos e aceites de operação/integrado pendentes. Entregas anteriores são históricas.
+
+
+## Operação/cloud — onda11–17 (2026-12-16)
+
+Dist_ops17/26 publicados/revisados: responsabilidade, regiões/zonas, computação, rede, armazenamento, IAM e rotação. Sete labs e gabaritos completos;51 testes locais verdes (40 livro+11infra),17 apps em VM, matrizes/agendas independentes, estática/recursos/navegação/gabaritos e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Fase5:75/84; próximos18–22;9 capítulos e aceites de operação/integrado pendentes. Hub/PWA/quadro atualizados. Sem navegador ou serviços cloud reais; sem commit/push. Registros anteriores são históricos.
+
+## Operação/cloud — onda18–22 (2026-12-16)
+
+Dist_ops22/26 publicados/revisados: autoscaling, serverless/eventos, IaC/estado, drift e custos/quotas. Cinco labs/gabaritos completos;64 testes locais verdes (53 livro+11infra),22 apps clássicos em VM, matrizes/agendas independentes, estática/recursos/navegação/gabaritos e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Fase5:80/84; próximos23–26;4 capítulos e aceites de operação/integrado pendentes. Hub/PWA/quadro atualizados. Sem navegador ou serviços reais; sem commit/push. Registros anteriores são históricos.
+
+
+## Fase5 curricular — fechamento integrado (2026-12-16)
+
+**84/84 capítulos publicados/revisados e quatro livros aceitos:** dist_sys24, dist_res16, dist_cons18 e dist_ops26. Última onda23–26: backup/restore, disaster recovery, incidentes/runbooks e projeto cloud. Cenário integrado com reserva do último item, ACK perdido, restore de dados/IDs, fencing, acesso, compatibilidade de rollback, capacidade e custo fictício. [Evidências e limites](FASE5.md#aceite-integrado-da-fase5--2026-12-16):214 testes locais Node/VM verdes (203 livros+11infra),84 apps clássicos, validação estática dos84, recursos/navegação/metadados/gabaritos e manutenção idempotente dos quatro livros. Sem navegador, rede, banco, cluster ou cloud reais, sem contas pagas e sem inspeção visual. Não é certificação de produção. Nenhum slug obrigatório planejado; próximo passo é planejar a Fase6 de segurança antes da autoria. Sem commit/push.
+
+
+## Fase6 curricular — roteiro definido em 2026-12-17
+
+[FASE6.md](FASE6.md) detalha **74 capítulos planejados e0 publicados**: sec_eng34, soft_eng20 e th_cs20. Cada slug tem objetivo e experimento; ondas e aceites incluem evidência, contraexemplos e limites. Segurança é a primeira autoria,01–06, seguida por identidade e browser; engenharia e teoria mantêm trilhas próprias e não dependem de terminar segurança. O documento preserva as três trilhas já previstas no catálogo.
+
+Primeira entrega: criar sec_eng, registrar34 slugs no mapa/metadados/README, curar01 como referência e publicar/revisar01–06 com gabaritos e testes locais. Até isso ocorrer, nenhum livro/slug da Fase6 conta como publicado. Fechamento exige os três livros aceitos e cenário integrado de mudança segura no checkout multi-tenant; detalhes e fontes primárias no roteiro. Sem testes reais de navegador/rede/cloud; simulações não constituem auditoria de segurança ou prova geral de decidibilidade.

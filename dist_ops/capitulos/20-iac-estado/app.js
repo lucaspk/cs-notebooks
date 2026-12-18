@@ -1,0 +1,3 @@
+(function(){'use strict';
+PlaygroundComponents.mount('#chapter-lab', {"id": "operations-20", "title": "IaC e estado", "description": "Altere uma condição por vez. Compare contagens, recursos e evidências com a previsão; os limites da simulação estão ao final.", "fields": [{"id": "bound", "label": "Estado vincula objetos remotos existentes", "type": "checkbox", "value": true}, {"id": "replace", "label": "Alteração exige substituir banco", "type": "checkbox", "value": false}, {"id": "fail", "label": "Falhar aplicação ao atualizar/criar API", "type": "checkbox", "value": false}], "columns": ["Evento / condição", "Agenda / recurso", "Resultado / estado", "Regra / limite"], evaluate: OperationsChapter20.evaluate});
+})();

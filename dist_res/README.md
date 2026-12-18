@@ -1,6 +1,6 @@
 # Resiliência distribuída — playground
 
-Fase 5 curricular. **16/16 capítulos publicados e revisados; aceite do livro concluído.** Orçamentos, cancelamento, retries, jitter, idempotência/retenção, entrega/ACK, outbox/inbox, ordem, backpressure, circuit breaker, bulkheads, sagas, degradação, domínios de falha e projeto resiliente. Fase5:58/84 publicados (dist_sys24 + dist_res16 + dist_cons18); operação/cloud permanece planejada.
+Fase 5 curricular. **16/16 capítulos publicados e revisados; aceite do livro concluído.** Orçamentos, cancelamento, retries, jitter, idempotência/retenção, entrega/ACK, outbox/inbox, ordem, backpressure, circuit breaker, bulkheads, sagas, degradação, domínios de falha e projeto resiliente. Fase5 concluída:84/84 capítulos e quatro aceites; dist_ops26/26. [Cenário integrado, evidências e limites](../FASE5.md#aceite-integrado-da-fase5--2026-12-16).
 
 Pré-requisitos: falhas parciais, canais e contratos de consistência de [dist_sys](../dist_sys/README.md); transações/durabilidade de bancos e filas/latência de performance. Habilita isolamento, compensação, coordenação e operação/cloud. [Sumário](index.html) · [Slugs canônicos](capitulos/MAPEAMENTO.md) · [Fase5 e aceite](../FASE5.md).
 

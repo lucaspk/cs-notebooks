@@ -1,6 +1,6 @@
 # Coordenação e consenso — playground
 
-Fase5 curricular. **18/18 capítulos publicados e revisados; aceite do livro concluído em 2026-12-16.** Contratos, detectores, eleição, quóruns, leases/fencing, limites, Paxos single-decree, regras de Raft, leituras, reconfiguração, snapshots, serviços e falhas bizantinas. Fase5:58/84 capítulos publicados (dist_sys24 + dist_res16 + dist_cons18); operação/cloud e aceite integrado permanecem pendentes.
+Fase5 curricular. **18/18 capítulos publicados e revisados; aceite do livro concluído em 2026-12-16.** Contratos, detectores, eleição, quóruns, leases/fencing, limites, Paxos single-decree, regras de Raft, leituras, reconfiguração, snapshots, serviços e falhas bizantinas. Fase5 concluída:84/84 capítulos e quatro aceites; dist_ops26/26. [Cenário integrado, evidências e limites](../FASE5.md#aceite-integrado-da-fase5--2026-12-16).
 
 Pré-requisitos: [dist_sys](../dist_sys/README.md), especialmente canais, causalidade, quóruns, partições e invariantes; [dist_res](../dist_res/README.md), especialmente efeitos, identidade e recuperação. Habilita Paxos/Raft e coordenação segura para a operação/cloud de dist_ops. [Sumário](index.html) · [Slugs canônicos](capitulos/MAPEAMENTO.md) · [Roteiro e aceite da fase](../FASE5.md).
 
@@ -8,7 +8,7 @@ Pré-requisitos: [dist_sys](../dist_sys/README.md), especialmente canais, causal
 
 01–07: contrato de decisão → suspeita e evidência → configuração e voto persistente → interseção de conjuntos → validade temporal e aplicação → token e estado no recurso → alcance das hipóteses e dos experimentos.
 
-08–12: promessas/aceitações de uma instância → RequestVote e freshness → fronteira e conflito de log → commit por termo e aplicação → crash/restart e replay.13–18: autoridade de leitura → duas maiorias na transição → fronteira de snapshot → sessões/watch/fencing → interseção com nós arbitrários → contrato integrado. Todos os18 slugs têm páginas e gabaritos. O roteiro deste livro termina18; não há capítulos19/20 planejados. Próximo livro: dist_ops, com26 slugs em FASE5.md, ainda não criado.
+08–12: promessas/aceitações de uma instância → RequestVote e freshness → fronteira e conflito de log → commit por termo e aplicação → crash/restart e replay.13–18: autoridade de leitura → duas maiorias na transição → fronteira de snapshot → sessões/watch/fencing → interseção com nós arbitrários → contrato integrado. Todos os18 slugs têm páginas e gabaritos. O roteiro deste livro termina18; não há capítulos19/20 planejados. Continuidade: [dist_ops](../dist_ops/README.md), com26 slugs em FASE5.md,01–22 publicados/revisados e próximos23–26.
 
 ## Onda01–07 — concluída em 2026-12-15
 

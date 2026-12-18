@@ -1,6 +1,6 @@
 # Sistemas distribuídos — playground
 
-Fase 5 curricular. **24/24 publicados e revisados no escopo aprovado.** Núcleo concluído: falhas/tempo, consistência, replicação, conflitos, distribuição, CAP, sessões, transações e invariantes. Aceite do livro concluído; Fase5 permanece em andamento (58/84 capítulos; resiliência16/16 e consenso18/18 aceitos).
+Fase 5 curricular. **24/24 publicados e revisados no escopo aprovado.** Núcleo concluído: falhas/tempo, consistência, replicação, conflitos, distribuição, CAP, sessões, transações e invariantes. Aceite do livro concluído; Fase5 concluída:84/84 capítulos e quatro aceites; dist_ops26/26. [Cenário integrado, evidências e limites](../FASE5.md#aceite-integrado-da-fase5--2026-12-16).
 
 Pré-requisitos: redes, concorrência e bancos; performance reforça deadlines e filas. Habilita resiliência, consenso e operação/cloud. [Sumário](index.html) · [Slugs e sequência](capitulos/MAPEAMENTO.md) · [Roteiro completo, ondas e aceite](../FASE5.md).
 

@@ -1,0 +1,184 @@
+[
+  [
+    "01",
+    "01-fronteiras-servicos",
+    "COMECE AQUI",
+    "Fronteiras de serviços",
+    "Justificar separação por dados e acoplamento."
+  ],
+  [
+    "02",
+    "02-configuracao-segredos",
+    "",
+    "Configuração e segredos",
+    "Separar configuração e identidade."
+  ],
+  [
+    "03",
+    "03-observabilidade",
+    "",
+    "Observabilidade",
+    "Correlacionar evidências sem confundir sinais."
+  ],
+  [
+    "04",
+    "04-slos-error-budget",
+    "",
+    "SLOs e error budget",
+    "Definir população, janela e objetivo."
+  ],
+  [
+    "05",
+    "05-deploy-rollback",
+    "",
+    "Deploy e rollback",
+    "Planejar versões e reversibilidade de esquema."
+  ],
+  [
+    "06",
+    "06-health-checks",
+    "",
+    "Health checks",
+    "Separar startup, readiness e liveness."
+  ],
+  [
+    "07",
+    "07-orquestracao",
+    "",
+    "Orquestração",
+    "Reconciliar estado desejado e observado."
+  ],
+  [
+    "08",
+    "08-kubernetes-pods",
+    "",
+    "Kubernetes: pods",
+    "Relacionar workloads e capacidade."
+  ],
+  [
+    "09",
+    "09-kubernetes-rede",
+    "",
+    "Kubernetes: rede",
+    "Rastrear descoberta e tráfego."
+  ],
+  [
+    "10",
+    "10-kubernetes-rollouts",
+    "",
+    "Kubernetes: rollouts",
+    "Explicitar disponibilidade e dados durante atualização."
+  ],
+  [
+    "11",
+    "11-cloud-responsabilidades",
+    "",
+    "Cloud: responsabilidades",
+    "Comparar IaaS, PaaS e SaaS."
+  ],
+  [
+    "12",
+    "12-regioes-zonas",
+    "",
+    "Regiões e zonas",
+    "Explicitar domínios de falha."
+  ],
+  [
+    "13",
+    "13-computacao-gerenciada",
+    "",
+    "Computação gerenciada",
+    "Comparar controle, manutenção e quotas."
+  ],
+  [
+    "14",
+    "14-redes-cloud",
+    "",
+    "Redes cloud",
+    "Rastrear rotas e acesso público ou privado."
+  ],
+  [
+    "15",
+    "15-armazenamento-cloud",
+    "",
+    "Armazenamento cloud",
+    "Distinguir objetos, blocos e arquivos."
+  ],
+  [
+    "16",
+    "16-iam-workloads",
+    "",
+    "IAM de workloads",
+    "Avaliar políticas com menor privilégio."
+  ],
+  [
+    "17",
+    "17-segredos-rotacao",
+    "",
+    "Segredos e rotação",
+    "Preservar acesso durante troca de credenciais."
+  ],
+  [
+    "18",
+    "18-autoscaling",
+    "",
+    "Autoscaling",
+    "Relacionar atraso, métricas e dependências."
+  ],
+  [
+    "19",
+    "19-serverless-eventos",
+    "",
+    "Serverless e eventos",
+    "Rastrear cold start, repetição e limites."
+  ],
+  [
+    "20",
+    "20-iac-estado",
+    "",
+    "IaC e estado",
+    "Comparar plano e dependências."
+  ],
+  [
+    "21",
+    "21-drift-reconciliacao",
+    "",
+    "Drift e reconciliação",
+    "Detectar diferença entre desejado e observado."
+  ],
+  [
+    "22",
+    "22-custos-quotas",
+    "",
+    "Custos e quotas",
+    "Estimar uso com tarifas fictícias."
+  ],
+  [
+    "23",
+    "23-backup-restore",
+    "",
+    "Backup e restore",
+    "Validar recuperação além de replicação."
+  ],
+  [
+    "24",
+    "24-disaster-recovery",
+    "",
+    "Disaster recovery",
+    "Relacionar RPO, RTO e falhas de domínio."
+  ],
+  [
+    "25",
+    "25-incidentes-runbooks",
+    "",
+    "Incidentes e runbooks",
+    "Diagnosticar e recuperar por evidências."
+  ],
+  [
+    "26",
+    "26-design-cloud-minimo",
+    "",
+    "Design cloud mínimo",
+    "Integrar acesso, capacidade, custo e recuperação."
+  ]
+]

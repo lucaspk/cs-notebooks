@@ -1,5 +1,5 @@
 /* cs-notebooks — service worker */
-const CACHE = 'cs-notebooks-v6';
+const CACHE = 'cs-notebooks-v11';
 
 const CORE = [
   './',
@@ -53,7 +53,7 @@ self.addEventListener('fetch', (event) => {
   // Capítulos: network-first para conteúdo novo; shell/assets: cache-first
   const isChapter =
     /\/capitulos\//.test(url.pathname) ||
-    /\/(vv_eng|math_disc|paradigms|dsa|arch_cpu|compilers|os_kern|prog_conc|comp_net|db_sys|perf_eng|dist_sys|dist_res|dist_cons)\//.test(
+    /\/(vv_eng|math_disc|paradigms|dsa|arch_cpu|compilers|os_kern|prog_conc|comp_net|db_sys|perf_eng|dist_sys|dist_res|dist_cons|dist_ops)\//.test(
       url.pathname
     );
 

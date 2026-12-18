@@ -1,6 +1,6 @@
 # Fase 5 curricular — roteiro de execução
 
-Estado: Fase5 em andamento, **58/84 publicados**: dist_sys24/24, dist_res16/16 e dist_cons18/18 com aceites concluídos. Dist_ops26 ainda não criado. Próximos: criar mapa local e publicar dist_ops01–06; restam26 capítulos e aceite integrado.
+Estado: **Fase5 concluída no escopo aprovado em 2026-12-16:84/84 publicados/revisados**, dist_sys24/24, dist_res16/16, dist_cons18/18 e dist_ops26/26. Quatro livros aceitos e cenário integrado de fechamento no dist_ops26;214 testes locais verdes. Próximo trabalho curricular: planejar Fase6 de segurança.
 
 Sequência: dist_sys → dist_res e dist_cons → dist_ops. Resiliência e consenso podem correr em paralelo após o núcleo; operação integra ambos. Pré-requisitos: redes, concorrência, bancos e performance; VMs/contêineres de SO para operação. Não é preciso criar contas cloud.
 
@@ -112,8 +112,8 @@ Sequência: dist_sys → dist_res e dist_cons → dist_ops. Resiliência e conse
 
 - dist_sys: 01–06 falhas/tempo; 07–10 contratos de consistência; 11–16 réplicas/conflitos; 17–20 distribuição/partições; 21–24 sessões/transações/projeto. 01–24 concluídos; aceite do núcleo em dist_sys/README.md.
 - dist_res: 01–06 orçamento/repetição; 07–10 mensageria/fluxo; 11–16 isolamento/compensação/projeto.01–16 concluídos; aceite do livro concluído, evidências em dist_res/README.md. Requer dist_sys/01–03 e contratos 07–10; integração final após 24.
-- dist_cons: 01–18 concluídos e aceitos; hipóteses/coordenação, protocolos e leitura/reconfiguração/projeto. Evidências em dist_cons/README.md. Próximo dist_ops01–06. Requer causalidade, quóruns e falhas do núcleo. FLP trata impossibilidade de término determinístico garantido no modelo assíncrono com falha; não impossibilidade prática de qualquer consenso.
-- dist_ops: 01–06 fronteiras/observabilidade/deploy; 07–10 orquestração; 11–17 cloud/acesso; 18–22 elasticidade/eventos/IaC/custos; 23–26 recuperação/projeto. Base de IAM e segredos deve estar apresentada antes de atividades de deploy dependentes desses termos.
+- dist_cons: 01–18 concluídos e aceitos; hipóteses/coordenação, protocolos e leitura/reconfiguração/projeto. Evidências em dist_cons/README.md. Operação26/26 também concluída. Requer causalidade, quóruns e falhas do núcleo. FLP trata impossibilidade de término determinístico garantido no modelo assíncrono com falha; não impossibilidade prática de qualquer consenso.
+- dist_ops: 01–06 concluídos/revisados (fronteiras/acesso/observabilidade/deploy); 07–10 concluídos/revisados (orquestração, pods, rede e rollouts); 11–17 concluídos/revisados (cloud, domínios, computação, rede, dados, IAM e rotação); 18–22 concluídos/revisados (elasticidade, eventos, IaC, drift e custos); 23–26 concluídos/revisados (recuperação/projeto). Base de IAM e segredos deve estar apresentada antes de atividades de deploy dependentes desses termos.
 
 ## Aceite por livro e integrado
 
@@ -129,7 +129,7 @@ Consenso: separar segurança de progresso, estado persistente e volátil, mandat
 
 Operação: projeto final justifica fronteiras, IAM, domínio de falha, capacidade, dados, rollout/rollback, SLO, recuperação e custo. Kubernetes/provedores específicos devem ser conferidos na documentação oficial durante a autoria; tarifas didáticas são fictícias.
 
-Fechamento da fase exige os quatro aceites e um cenário integrado com invariante de negócio, histórico de falhas, orçamento, decisão de coordenação, observabilidade, restore e custo. Este aceite permanece pendente.
+Fechamento da fase exige os quatro aceites e um cenário integrado com invariante de negócio, histórico de falhas, orçamento, decisão de coordenação, observabilidade, restore e custo. Aceite concluído em2026-12-16; evidências e limites no fechamento abaixo.
 
 
 ## Aceite do núcleo dist_sys — 2026-12-14
@@ -154,3 +154,40 @@ Livro criado com18 slugs locais, sete publicados/revisados: acordo/validade/prog
 ## Aceite de dist_cons — 2026-12-16
 
 18/18 publicados/revisados, nenhum slug apenas planejado.49 testes locais verdes (38 livro+11infra),18 apps em VM, estática/recursos/navegação/gabaritos e manutenção idempotente. Regras de Paxos/Raft, recuperação, autoridade de leitura, duas maiorias, snapshot coerente e limites BFT; projeto18 separa decisão interna, efeito e fencing. [Evidências e limites](dist_cons/README.md). Sem implementação completa dos protocolos, cluster ou navegador real. Fase5:58/84; dist_ops26 e aceite integrado permanecem pendentes. O roteiro de consenso termina18, sem extensão artificial19/20.
+
+## Operação/cloud — abertura01–06 em2026-12-16
+
+Livro criado com mapa/metadados26; seis capítulos publicados/revisados e20 planejados. Fronteiras, configuração/segredos, observabilidade, SLOs/error budget, deploy/rollback e probes.24 testes locais verdes (13 livro+11infra), seis apps clássicos em VM, estática/recursos/navegação/gabaritos e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Sem navegador ou serviços reais. Fase5:64/84; próximo dist_ops07–10; aceites de operação e integrado pendentes. Registros anteriores são históricos.
+
+## Operação/cloud — onda07–10 em2026-12-16
+
+Dist_ops10/26 publicados/revisados; reconciliação, pods/requests, rede de Service e rollout com disponibilidade e dados.36 testes locais verdes (25 livro+11infra), dez apps clássicos em VM, matrizes/saldos e busca independente de estados de rollout. Estática10, recursos/navegação/gabaritos, índice10/26 e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Modelos finitos sem API, tráfego, cluster ou navegador reais. Fase5:68/84; próximos11–17;16 capítulos e aceites de operação/integrado pendentes. Registros anteriores são históricos.
+
+
+## Operação/cloud — onda11–17 (2026-12-16)
+
+Dist_ops17/26 publicados/revisados: responsabilidade, regiões/zonas, computação, rede, armazenamento, IAM e rotação. Sete labs e gabaritos completos;51 testes locais verdes (40 livro+11infra),17 apps em VM, matrizes/agendas independentes, estática/recursos/navegação/gabaritos e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Fase5:75/84; próximos18–22;9 capítulos e aceites de operação/integrado pendentes. Hub/PWA/quadro atualizados. Sem navegador ou serviços cloud reais; sem commit/push. Registros anteriores são históricos.
+
+## Operação/cloud — onda18–22 (2026-12-16)
+
+Dist_ops22/26 publicados/revisados: autoscaling, serverless/eventos, IaC/estado, drift e custos/quotas. Cinco labs/gabaritos completos;64 testes locais verdes (53 livro+11infra),22 apps clássicos em VM, matrizes/agendas independentes, estática/recursos/navegação/gabaritos e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Fase5:80/84; próximos23–26;4 capítulos e aceites de operação/integrado pendentes. Hub/PWA/quadro atualizados. Sem navegador ou serviços reais; sem commit/push. Registros anteriores são históricos.
+
+## Aceite integrado da Fase5 — 2026-12-16
+
+**Fase5 concluída no escopo aprovado:84/84 publicados/revisados**, com quatro aceites: [dist_sys24](dist_sys/README.md), [dist_res16](dist_res/README.md), [dist_cons18](dist_cons/README.md) e [dist_ops26](dist_ops/README.md#aceite-final--2026-12-16). Nenhum slug obrigatório apenas planejado. O estado de entregas anteriores acima é histórico.
+
+Cenário integrado em [dist_ops26](dist_ops/capitulos/26-design-cloud-minimo/index.html): A/B disputam o último item, A perde confirmação, ocorre falha regional, restaura-se snapshot pós-commit e A repete. Um escritor antigo tenta novo débito. O exercício compõe contratos dos quatro livros, sem executar seus simuladores como um protocolo único:
+
+| Critério | Evidência e limite |
+| --- | --- |
+| Invariante e história (`dist_sys`) | Reserva serial aceita apenas A; sem coordenação A/B violam estoque. Distingue aceitação, efeito e resposta perdida. |
+| Repetição e orçamento (`dist_res`) | Um retry A com mesmo ID; ID+efeito atômicos e identidade restaurada no mesmo corte. Sem uma dessas condições duplica. Retenção suficiente é hipótese; orçamento de tentativas é explicitamente finito. |
+| Autoridade (`dist_cons`) | Fencing no recurso recusa escritor antigo; sem ele há débito indevido. Não implementa eleição, protocolo de commit ou emissor real. |
+| Operação, acesso e rollout (`dist_ops`) | Fronteiras/dono de dados e auditoria durável; IAM/rota/chave como condição conjunta. Compatibilidade v1 é requisito para rollback; quota≥4 e réplicas prontas são hipóteses. Aplicação exige justificar esses contratos. |
+| Observabilidade e SLO | Seis sondas pós-recuperação, objetivo didático100%, orçamento de erro zero. Com2 réplicas falham2; com3 passam6, mesmo quando dados estão incorretos. Não representa janela completa do desastre ou SLO de produção. |
+| Restore e DR | Snapshot coerente inclui estoque/pedidos/IDs em R2; sem IDs, repete efeito; sem domínio/acesso, não recupera. Cap23 separa réplica/histórico; cap24 compara ponto e tempo com RPO/RTO. |
+| Custo | Tarifas fictícias:5 UM/réplica+8 cópia remota+2 telemetria. Padrão25≤30; orçamento20 falha. Cópia local mais barata perde o evento regional. Componentes omitidos precisam ser estimados no projeto real. |
+
+Validação integrada: **214 testes locais Node/VM verdes (203 dos livros+11infra)**. Comando executado: `node --test _tools/*.test.mjs _shared/*.cjs dist_sys/lib/*.test.cjs dist_sys/capitulos/*/model.test.cjs dist_res/lib/*.test.cjs dist_res/capitulos/*/model.test.cjs dist_cons/lib/*.test.cjs dist_cons/capitulos/*/model.test.cjs dist_ops/lib/*.test.cjs dist_ops/capitulos/*/model.test.cjs`. Inclui84 apps clássicos em VM com campos reais/defaults/opções/fronteiras. Validação estática dos84, metadados/índices completos, navegação, recursos, gabaritos únicos finais fechados, sintaxe e manutenção dos quatro livros idempotente por SHA256.
+
+Limites: verificadores finitos e hipóteses de atomicidade, persistência, autoridade e isolamento; não certificam protocolos ou arquitetura de produção. Efeitos externos sobrevivem ao restore local e exigem consulta/reconciliação antes de repetir. Não há execução real de navegador, banco, rede, cluster ou cloud, contas pagas ou inspeção visual. Próximo passo curricular: planejar Fase6 de segurança com objetivos, dependências, slugs e critérios de aceite antes da autoria; nenhuma fase nova foi iniciada neste fechamento.

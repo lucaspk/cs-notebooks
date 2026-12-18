@@ -1,7 +1,7 @@
 # Plano — deduplicação shared (`_shared/`, `lab-kit`, partials)
 
 **Status:** Infra das fases 1–5 e revisão estrutural dos 61 capítulos concluídas. Em 2026-11-26: scaffold completo, componentes de laboratório, validação estática, consistência de metadados e quatro referências implementados. Testes reais de navegador excluídos por solicitação do usuário. Sem PR/push nesta sessão.
-**Progresso curricular atual:** Fase4 concluída: `db_sys`26/26 e `perf_eng`24/24,50 capítulos publicados e revisados; aceite integrado com137 testes locais verdes. Fase5 em andamento: dist_sys24/24 e dist_res16/16 aceitos, dist_cons18/18 publicados/revisados e aceitos (58/84 na fase); roteiro em FASE5.md, próximo dist_ops01–06. Evidências no fechamento ao final deste arquivo e no WORKBOARD. As ondas abaixo são registros históricos.
+**Progresso curricular atual:** Fases0–5 concluídas no escopo aprovado. Fase5:84/84 capítulos publicados/revisados — dist_sys24, dist_res16, dist_cons18 e dist_ops26 — com quatro aceites e cenário integrado.214 testes locais verdes; evidências e limites em FASE5.md e WORKBOARD. Fase6 planejada em FASE6.md:74 capítulos (sec_eng34, soft_eng20, th_cs20),0 publicados. Próximo: criar sec_eng e implementar01–06. As ondas abaixo são registros históricos.
 **Público:** agente que mantém a infraestrutura
 **Contexto:** análise 80/20 de duplicação em ~60 capítulos e 5 livros — ver conversa que originou este arquivo.
 
@@ -408,7 +408,7 @@ Próximo trabalho curricular: detalhar roteiros e critérios de aceite da Fase5 
 
 ## Fase 5 curricular — abertura (2026-12-14)
 
-Não altera as fases técnicas anteriores deste plano. Fases0–4 curriculares concluídas; Fase5 em andamento.
+Não altera as fases técnicas anteriores deste plano. Fases0–5 curriculares concluídas; fechamento da Fase5 registrado ao final.
 
 - [x] Roteiro detalhado em FASE5.md: quatro livros,84 slugs, objetivos, dependências, ondas e aceite integrado.
 - [x] Criar dist_sys com MAPEAMENTO de24 capítulos e sumário que distingue publicação de planejamento.
@@ -423,12 +423,16 @@ Não altera as fases técnicas anteriores deste plano. Fases0–4 curriculares c
 - [x] Criar dist_res e seu MAPEAMENTO de16 slugs.
 - [x] Publicar/revisar dist_res01–10 com labs, exercícios e gabaritos.
 - [x] Publicar dist_res11–16 e concluir aceite do livro.
-- [ ] Concluir dist_ops26 e aceite integrado da Fase5 (núcleo, resiliência e consenso já aceitos).
+- [x] Concluir dist_ops26 e aceite integrado da Fase5 (núcleo, resiliência e consenso já aceitos).
 - [x] Criar dist_cons e MAPEAMENTO de18 slugs; publicar/revisar01–07.
 - [x] Publicar/revisar dist_cons08–12 (Paxos e Raft).
 - [x] Publicar dist_cons13–18 e concluir aceite do livro.
-- [ ] Criar/publicar dist_ops26 conforme dependências do roteiro.
-- [ ] Concluir aceites dos quatro livros e cenário integrado de fechamento.
+- [x] Criar dist_ops e mapa/metadados26; publicar/revisar01–06.
+- [x] Publicar/revisar dist_ops07–10: orquestração e Kubernetes.
+- [x] Publicar/revisar dist_ops11–17: modelos cloud, domínios, computação, rede, armazenamento e acesso.
+- [x] Publicar/revisar dist_ops18–22: elasticidade, eventos, IaC e custos.
+- [x] Publicar/revisar dist_ops23–26 e concluir aceite do livro.
+- [x] Concluir aceites dos quatro livros e cenário integrado de fechamento.
 
 Modelo da abertura tem uma tentativa, efeito atômico durável e tempo global didático; não implementa recuperação/retries/RPC reais. Sem testes reais de navegador, cluster ou cloud. Nenhum commit/push executado nesta entrega.
 
@@ -476,3 +480,44 @@ Criado dist_cons com MAPEAMENTO/metadados18,01–07 publicados/revisados e08–1
 ## Fechamento de Coordenação e consenso — 2026-12-16
 
 Concluídos08–18; dist_cons18/18 publicados/revisados e aceite do livro concluído.49 testes locais verdes (38 livro+11infra),18 apps em VM com controles reais, validação estática, gabaritos únicos finais fechados, navegação/recursos, índice18/18 e manutenção idempotente. Modelo puro protocols.js cobre agendas e verificadores de Paxos, Raft, leituras, duas maiorias, snapshots, sessões, BFT e contrato composto; limites no README do livro. Não é simulador completo nem certificação de produção. Sem testes reais de navegador/rede/cluster/cloud. Hub/catálogo/PWA/quadro atualizados; Fase5:58/84,26 capítulos de dist_ops e aceite integrado pendentes. Próximo passo: criar roteiro local de operação/cloud e01–06. Registros anteriores são históricos.
+
+## Operação/cloud — abertura01–06 (2026-12-16)
+
+Dist_ops6/26 publicados/revisados, roteiro completo26 registrado antes da autoria. Seis laboratórios/exercícios/gabaritos e biblioteca pura de contratos operacionais.24 testes locais verdes (13 livro+11infra), seis apps em VM com campos reais/opções, matrizes de domínio, estática/recursos/navegação/índice6/26/gabaritos finais únicos fechados/sintaxe/manutenção idempotente. [Evidências e limites](dist_ops/README.md). Hub/catálogo/PWA/quadro atualizados; Fase5:64/84. Próximos07–10,20 capítulos e aceites de operação/integrado pendentes. Sem navegador ou serviços reais; sem commit/push. Registros anteriores são históricos.
+
+## Operação/cloud — onda07–10 (2026-12-16)
+
+Dist_ops10/26 publicados/revisados; reconciliação, pods/capacidade, rede/Service e rollouts. Quatro labs, exercícios e gabaritos completos;36 testes locais verdes (25 livro+11infra), dez apps clássicos em VM, matrizes de condições/saldos/busca de estados, estática10, navegação/recursos/índice10/26/gabaritos/sintaxe e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Roteiro/hub/PWAcachev8/quadro atualizados. Fase5:68/84; próximos11–17;16 capítulos e aceites de operação/integrado pendentes. Sem navegador, tráfego, API ou cluster reais; sem commit/push. Registros anteriores são históricos.
+
+
+## Operação/cloud — onda11–17 (2026-12-16)
+
+Dist_ops17/26 publicados/revisados: responsabilidade, regiões/zonas, computação, rede, armazenamento, IAM e rotação. Sete labs e gabaritos completos;51 testes locais verdes (40 livro+11infra),17 apps em VM, matrizes/agendas independentes, estática/recursos/navegação/gabaritos e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Fase5:75/84; próximos18–22;9 capítulos e aceites de operação/integrado pendentes. Hub/PWA/quadro atualizados. Sem navegador ou serviços cloud reais; sem commit/push. Registros anteriores são históricos.
+
+## Operação/cloud — onda18–22 (2026-12-16)
+
+Dist_ops22/26 publicados/revisados: autoscaling, serverless/eventos, IaC/estado, drift e custos/quotas. Cinco labs/gabaritos completos;64 testes locais verdes (53 livro+11infra),22 apps clássicos em VM, matrizes/agendas independentes, estática/recursos/navegação/gabaritos e manutenção idempotente. [Evidências e limites](dist_ops/README.md). Fase5:80/84; próximos23–26;4 capítulos e aceites de operação/integrado pendentes. Hub/PWA/quadro atualizados. Sem navegador ou serviços reais; sem commit/push. Registros anteriores são históricos.
+
+
+## Fase5 curricular — fechamento integrado (2026-12-16)
+
+**84/84 capítulos publicados/revisados e quatro livros aceitos:** dist_sys24, dist_res16, dist_cons18 e dist_ops26. Última onda23–26: backup/restore, disaster recovery, incidentes/runbooks e projeto cloud. Cenário integrado com reserva do último item, ACK perdido, restore de dados/IDs, fencing, acesso, compatibilidade de rollback, capacidade e custo fictício. [Evidências e limites](FASE5.md#aceite-integrado-da-fase5--2026-12-16):214 testes locais Node/VM verdes (203 livros+11infra),84 apps clássicos, validação estática dos84, recursos/navegação/metadados/gabaritos e manutenção idempotente dos quatro livros. Sem navegador, rede, banco, cluster ou cloud reais, sem contas pagas e sem inspeção visual. Não é certificação de produção. Nenhum slug obrigatório planejado; próximo passo é planejar a Fase6 de segurança antes da autoria. Sem commit/push.
+
+
+## Fase6 curricular — planejamento detalhado (2026-12-17)
+
+Não altera as fases técnicas1–5 deste plano. Fases0–5 curriculares concluídas. **Fase6:74 capítulos planejados,0 publicados**; três trilhas já previstas no catálogo, com segurança primeiro. [Roteiro, objetivos, experimentos, dependências, ondas e aceites](FASE6.md). Nenhum livro da fase foi criado nesta entrega.
+
+- [x] Definir sec_eng34: ameaças, cripto/identidade, browser/entradas, workloads/entrega, auditoria/privacidade e projeto.
+- [x] Definir soft_eng20: requisitos/invariantes, módulos/contratos, mudança/legado, revisão/entrega e projeto.
+- [x] Definir th_cs20: linguagens/autômatos, computabilidade e complexidade, com provas gerais separadas de simulação finita.
+- [x] Mapear74 slugs, objetivo e experimento por capítulo; dependências internas/externas e ondas.
+- [x] Definir aceites por livro e integrado, evidência local e limites; consultar fontes primárias para orientar autoria.
+- [ ] Criar sec_eng e MAPEAMENTO/metadados34; curar cap01 como referência.
+- [ ] Publicar/revisar sec_eng01–06 (primeira onda;6/74 esperados somente após validação).
+- [ ] Publicar/revisar sec_eng07–15,16–24,25–30 e31–34; concluir aceite de segurança.
+- [ ] Criar soft_eng e publicar/revisar01–06,07–12 e13–20; concluir aceite do livro.
+- [ ] Criar th_cs e publicar/revisar01–08,09–14 e15–20; concluir aceite do livro.
+- [ ] Concluir74/74 e cenário integrado: mudança segura no checkout multi-tenant, isolamento, autoridade, restore e limites do verificador.
+
+Validação desta entrega documental: contagem/numeração/unicidade dos74 slugs, distribuição34+20+20, correspondência das ondas/primeira entrega, dependências e links locais, diff sem erros. Sem execução de testes de modelos, navegador, cloud ou rede; nenhum capítulo novo, commit ou push. Catálogo, README e WORKBOARD atualizados; tabela gerada de publicação permanece com os livros existentes.

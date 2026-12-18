@@ -1,0 +1,3 @@
+(function(){'use strict';
+PlaygroundComponents.mount('#chapter-lab', {"id": "operations-03", "title": "Observabilidade", "description": "Altere uma hipótese por vez. Compare a evidência com sua previsão e com os limites declarados abaixo.", "fields": [{"id": "propagate", "label": "Propagar contexto de trace ao estoque", "type": "checkbox", "value": true}, {"id": "keep", "label": "Reter trace de R2", "type": "checkbox", "value": true}, {"id": "label", "label": "Dimensão da métrica", "type": "select", "value": "route", "options": [{"value": "route", "label": "Rota normalizada"}, {"value": "request", "label": "ID de requisição"}]}], "columns": ["Evento / condição", "Agenda / recurso", "Resultado / estado", "Regra / limite"], evaluate: OperationsChapter03.evaluate});
+})();

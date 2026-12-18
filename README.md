@@ -76,9 +76,9 @@ Base sólida como rocha: prática guiada por experimento, não enciclopédia. A 
 
 | Área | O que você deve conseguir fazer (evidência) | Livro / slug |
 | --- | --- | --- |
-| **Engenharia de software** | Requisitos, design, débito técnico, mudança segura, APIs | `soft_eng` (planejado) |
+| **Engenharia de software** | Requisitos, design, débito técnico, mudança segura, APIs | `soft_eng` — [roteiro20](FASE6.md) |
 | **Verificação e validação** | Pirâmide de testes, contratos, propriedades, revisão útil | [`vv_eng`](vv_eng/) |
-| **Segurança** | Ameaça → controle; authn/z; superfície de ataque em apps reais | `sec_eng` (planejado) |
+| **Segurança** | Ameaça → controle; authn/z; superfície de ataque em apps reais | `sec_eng` — [roteiro34](FASE6.md) |
 
 ### Transversal (capítulos ou “aprofundar” em vários livros)
 
@@ -112,7 +112,7 @@ Não é trilha única obrigatória — é a sequência que **menos quebra workin
 | | 8b | `soft_eng` | `paradigms`, `vv_eng` | Design e mudança sustentável (contínuo) |
 | | 8c | `th_cs` | `math_disc`, `dsa` | Autômatos/NP ficam mais leves com indução e complexidade |
 
-**Fases 0–4 concluídas no escopo aprovado.** A Fase2 reúne83 capítulos de arquitetura, compiladores e SO, com [aceite integrado](LIVROS.md#fase-2-curricular--concluída-e-revisada). A Fase3 reúne concorrência29/29 e redes31/31. A Fase4 reúne [bancos](db_sys/README.md)26/26 e [performance](perf_eng/README.md)24/24, com aceite integrado de50 capítulos e137 testes locais verdes. Fase5 iniciada: [sistemas distribuídos](dist_sys/README.md)24/24, com aceite do núcleo concluído; [roteiro detalhado](FASE5.md) de84 capítulos entre núcleo, resiliência, consenso e operação/cloud. [Resiliência](dist_res/README.md)16/16 publicados e aceitos: orçamento/repetição, mensageria/fluxo, isolamento, compensação e projeto. [Coordenação e consenso](dist_cons/README.md)18/18 publicados e aceitos. Fase5:58/84 capítulos publicados; próximo dist_ops (26 planejados), seguido do aceite integrado.
+**Fases0–5 concluídas no escopo aprovado.** Fase2:83 capítulos de arquitetura, compiladores e SO; Fase3:concorrência29 e redes31; Fase4:bancos26 e performance24. **Fase5:84/84 capítulos publicados/revisados e quatro livros aceitos** — [núcleo](dist_sys/README.md)24, [resiliência](dist_res/README.md)16, [consenso](dist_cons/README.md)18 e [operação/cloud](dist_ops/README.md)26. [Aceite integrado e limites](FASE5.md#aceite-integrado-da-fase5--2026-12-16): cenário de reserva, ACK perdido, restore coerente, fencing, capacidade e custo;214 testes locais verdes. Fase6 com [roteiro detalhado](FASE6.md):74 capítulos planejados (segurança34, engenharia20, teoria20),0 publicados. Próxima entrega: criar sec_eng e publicar01–06.
 
 **Paralelos seguros (se a base da fase já estiver ok):**
 

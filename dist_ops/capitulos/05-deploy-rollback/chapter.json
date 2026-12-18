@@ -1,0 +1,7 @@
+{
+  "status": "ready",
+  "book": "dist_ops",
+  "slug": "05-deploy-rollback",
+  "title": "Deploy e rollback",
+  "labType": "table"
+}

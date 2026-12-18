@@ -1,0 +1,3 @@
+(function(){'use strict';
+PlaygroundComponents.mount('#chapter-lab', {"id": "operations-06", "title": "Health checks", "description": "Altere uma hipótese por vez. Compare a evidência com sua previsão e com os limites declarados abaixo.", "fields": [{"id": "startup", "label": "Usar startup probe durante inicialização", "type": "checkbox", "value": true}, {"id": "coupled", "label": "Liveness depende da disponibilidade do banco", "type": "checkbox", "value": false}, {"id": "deadlock", "label": "Travar processo a partir de t10", "type": "checkbox", "value": false}], "columns": ["Evento / condição", "Agenda / recurso", "Resultado / estado", "Regra / limite"], evaluate: OperationsChapter06.evaluate});
+})();
